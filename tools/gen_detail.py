@@ -839,8 +839,8 @@ def level1():
         bx("Ground", (1, 0, 0), (15, 0.2, 16), "tarporange"), bx("Pole", (7.6, 0, 0.2), (8.4, 13, 1), "wood"),
         bx("Bedroll", (4.5, 0.2, 3), (11.5, 1.5, 14), "bedroll")], box=(0.06, 0, 0, 0.94, 0.85, 1), material="Cloth", sounds=CLOTH)
     prop("bedroll", "Bedroll", [
-        bx("Roll", (3, 0, 1.5), (13, 1.4, 14.5), "bedroll"), bx("Pillow", (3.5, 1.4, 2), (12.5, 3, 4.5), "bedrollpillow"),
-        bx("Fold", (3, 1.4, 8), (13, 2, 14.5), "bedroll")], box=(0.19, 0, 0.09, 0.81, 0.15, 0.91), material="Cloth", sounds=CLOTH,
+        bx("Roll", (2, 0, 0.5), (14, 1.4, 15.5), "bedroll"), bx("Pillow", (2.5, 1.4, 1), (13.5, 3, 3.8), "bedrollpillow"),
+        bx("Fold", (2, 1.4, 8), (14, 2, 15.5), "bedroll")], box=(0.19, 0, 0.09, 0.81, 0.15, 0.91), material="Cloth", sounds=CLOTH,
          extra={"class": "BackroomsBed", "entityClass": "BackroomsBed", "attributes": {"restQuality": 0.6}})
     camp_tent()
     sleeping_bag()
