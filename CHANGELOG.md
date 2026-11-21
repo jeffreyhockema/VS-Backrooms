@@ -1,5 +1,10 @@
 ﻿# Changelog
 
+## 0.701.3 — where they come from
+- Hunters no longer appear out of thin air behind you. Nothing that follows or hunts you is put down on ground you have walked in the last three minutes (within 8 blocks of your steps) or where you have just been looking; only when there is nowhere else may it come onto ground older than a minute, never the last minute's. In a party, everyone's ground counts.
+- What hears you comes for the noise, not for you. Run, break things open, mine or force a door, and what comes is put down further off (28 to 40 blocks rather than 14 to 24), cries out loud enough to carry, and goes to where it heard you, following you while you stay loud. Go quiet and slip away, and it reaches an empty place and searches. Before, a hunter always knew where you were for its first ten seconds.
+- The one-block bedroll is a little longer and wider, closer to a person's length (the carpet bedroll too).
+
 ## 0.701.2 — a light in the deep
 - Level 7's ways out are easier to find. A wanderer's note about the ring of standing stones or the cave mouth in the deep now marks the nearest one on your map, in every world. New worlds only (layout version 17): the tops of a stone circle's standing stones glow faintly, a cave mouth is ringed with faintly glowing rock with a glow at the bottom of its shaft, and the rope ladder down to a sunken room hangs beside the room's tunnel instead of in front of it. The handbook's Level 7 page says where to look: both lie shallower than the tar of the abyss.
 - The Hub is worth going back to. A carved door you have opened with its key knows you from then on, and opens for you again without one. The Tower forgets you an in-game month after you leave: then it lets you in again, and its keeper gives you another key. (Players who already visited in an earlier version are let in again.)

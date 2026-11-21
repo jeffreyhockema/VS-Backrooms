@@ -333,6 +333,29 @@ public class RigCommands : ModSystem
             case "sleep": return Sleep(player);
             case "face": return Face(player, arg);
             case "walk": return Walk(player, arg);
+            case "noise":
+            {
+                // (A noise the player makes, as a broken block or a run would: what comes for it comes from afar. "<loudness>@<blocks>":
+                // made that far off on a floor, as if they had made it there and slipped away)
+                string[] words = (arg ?? "").Split(new[] { ' ', '@' }, StringSplitOptions.RemoveEmptyEntries);
+                double amount = words.Length > 0 && double.TryParse(words[0], NumberStyles.Float, CultureInfo.InvariantCulture, out double n) ? n : 0.8;
+                int away = words.Length > 1 && int.TryParse(words[1], out int b) ? b : 0;
+                Vec3d at = player.Entity.Pos.XYZ;
+                if (away > 0)
+                {
+                    at = null;
+                    for (int i = 0; i < 16 && at == null; i++)
+                    {
+                        double angle = i * Math.PI / 8;
+                        int x = (int)Math.Floor(player.Entity.Pos.X + Math.Cos(angle) * away), z = (int)Math.Floor(player.Entity.Pos.Z + Math.Sin(angle) * away);
+                        int y = Backrooms.Entities.Senses.FindFloor(sapi.World, x, (int)Math.Floor(player.Entity.Pos.Y), z, 2, 6);
+                        if (y != int.MinValue) at = new Vec3d(x + 0.5, y, z + 0.5);
+                    }
+                    if (at == null) return TextCommandResult.Error("rig-noise no floor " + away + " blocks off");
+                }
+                sapi.ModLoader.GetModSystem<Backrooms.Entities.MenaceSystem>()?.MakeNoise(player.Entity, amount, at, amount, "rig");
+                return TextCommandResult.Success(string.Format(CultureInfo.InvariantCulture, "rig-noise {0} at {1:0} {2:0} {3:0}", amount, at.X, at.Y, at.Z));
+            }
             case "hurt":
             {
                 float amount = float.TryParse(arg, NumberStyles.Float, CultureInfo.InvariantCulture, out float a) ? a : 2f;

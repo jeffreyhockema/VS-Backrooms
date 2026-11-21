@@ -215,6 +215,10 @@ public class AiTaskMenace : AiTaskBase
     private long nextSentReseedMs, nextShareMs, nextPackCheckMs, noEdgeUntilMs, edgeComputedMs;
     private bool packNear = true;
     private readonly float sentHuntSeconds, sentHuntError;
+    /// <summary>Put down for someone's noise: where it heard them, until when (world ms) it follows the noise, and the latest noise taken (see <see cref="HeardStart"/>).</summary>
+    private Vec3d heardFrom;
+    private long heardUntilMs = -1, heardMs;
+    private bool heardRead;
 
     // ---- The AI overhaul's second batch (README 6.1); every key is optional and off by default ----
     /// <summary>The speed it runs from what faces it (a Duller's flight: 1.3 times a sprint); the run speed when not given.</summary>
@@ -399,6 +403,17 @@ public class AiTaskMenace : AiTaskBase
     public override void StartExecute()
     {
         base.StartExecute();
+        // (Put down for someone's noise: MenaceSystem.Cleared.cs. Senses only: one that knows where its target is has nothing to follow)
+        if (!heardRead)
+        {
+            heardRead = true;
+            if (senses != null && entity.Attributes.HasAttribute(MenaceSystem.HeardXKey))
+            {
+                heardFrom = new Vec3d(entity.Attributes.GetDouble(MenaceSystem.HeardXKey), entity.Attributes.GetDouble(MenaceSystem.HeardYKey), entity.Attributes.GetDouble(MenaceSystem.HeardZKey));
+                heardUntilMs = entity.World.ElapsedMilliseconds + (long)(MenaceSystem.HeardFollowSeconds * 1000);
+                heardMs = entity.World.ElapsedMilliseconds;
+            }
+        }
         if (!dangerRead)
         {
             dangerRead = true;
@@ -616,7 +631,8 @@ public class AiTaskMenace : AiTaskBase
             {
                 if (huntSound != null)
                 {
-                    PlaySound(huntSound);
+                    // (Drawn by a noise, it is further off, and its cry carries: something heard you, and is coming)
+                    PlaySound(huntSound, heardFrom != null && entity.World.ElapsedMilliseconds < heardUntilMs ? Math.Max(cryRange, HeardCryRange) : cryRange);
                     director.RaiseNoise(entity.Pos.XYZ, MenaceSystem.CryLoudness, "cry", entity);
                 }
                 RallyPack();
@@ -1113,8 +1129,12 @@ public class AiTaskMenace : AiTaskBase
     private void Perceive(Encounter kind, long now)
     {
         if (kind is not (Encounter.Glimpse or Encounter.Stalk or Encounter.Hunt or Encounter.Investigate or Encounter.Search)) return;
-        // Put down for them, it was sent to about where they are
-        if (belief.AtMs < 0) belief.Take(target.Pos.XYZ, SeedConfidence, Contact.Sensed, now, senses.MemorySeconds);
+        // Put down for them, it was sent to about where they are (drawn by their noise, to where it heard them)
+        if (belief.AtMs < 0)
+        {
+            if (heardFrom != null) belief.Take(heardFrom, SentHuntBelief, Contact.Heard, now, senses.MemorySeconds);
+            else belief.Take(target.Pos.XYZ, SeedConfidence, Contact.Sensed, now, senses.MemorySeconds);
+        }
         seen = Perception.Perceive(entity, target, senses, belief, director.Noises, now);
         // Struck, it knows where whoever hurt it is while they stay near (a grudge, bounded by retaliateSeconds): it does not lose them in a corner of the eye
         if (kind == Encounter.Hunt && huntProvoked && (retaliationStartMs >= 0 || turnedOnTarget) && entity.Pos.DistanceTo(target.Pos) < GrudgeRange)
@@ -1122,7 +1142,8 @@ public class AiTaskMenace : AiTaskBase
         ShareBelief(now);
         if (kind == Encounter.Stalk) Track(now);
         if (kind is Encounter.Stalk or Encounter.Hunt or Encounter.Investigate) TrackForSet(now);
-        if (kind == Encounter.Hunt && sentHunt) HeadStart(now);
+        if (heardFrom != null && now < heardUntilMs && kind is Encounter.Stalk or Encounter.Hunt) HeardStart(now);
+        else if (kind == Encounter.Hunt && sentHunt) HeadStart(now);
         if (seen.Contact == Contact.Seen && !sawTarget)
         {
             sawTarget = true;
@@ -1208,6 +1229,48 @@ public class AiTaskMenace : AiTaskBase
     }
 
     private const long SentReseedMs = 2000;
+
+    /// <summary>
+    /// Put down for someone's noise (MenaceSystem.Cleared.cs): for its first <see cref="MenaceSystem.HeardFollowSeconds"/>
+    /// it does not know where they are, only where it heard them. Every two seconds its belief is the place of their
+    /// latest loud sound (off by up to <c>sentHuntError</c>), so it follows them while they keep making noise; once they
+    /// have gone quiet it keeps making for where it heard them last, and finding no one there it searches, as anything
+    /// that has lost its prey. What it sees or hears for itself counts as always.
+    /// </summary>
+    private void HeardStart(long now)
+    {
+        if (now < nextSentReseedMs) return;
+        nextSentReseedMs = now + SentReseedMs;
+        if (seen.Contact == Contact.Seen) return;
+        Vec3d goal = null;
+        if (director.LastHeard(target) is { } heard && heard.Ms > heardMs)
+        {
+            heardMs = heard.Ms;
+            Random rand = entity.World.Rand;
+            double angle = rand.NextDouble() * Math.PI * 2, off = rand.NextDouble() * sentHuntError;
+            goal = heard.At.AddCopy(Math.Cos(angle) * off, 0, Math.Sin(angle) * off);
+            Log("follows the noise ({0:0.0} blocks off)", entity.Pos.DistanceTo(goal));
+        }
+        // (No newer noise: it keeps to where it heard them last, until it gets there)
+        else if (belief.Pos != null && entity.Pos.DistanceTo(belief.Pos) > HeardKeepGoingBeyond)
+        {
+            goal = belief.Pos;
+            Log("makes for where it heard them ({0:0.0} blocks off)", entity.Pos.DistanceTo(goal));
+        }
+        if (goal == null) return;
+        belief.Pos = goal;
+        belief.AtMs = now;
+        belief.Strength = SentHuntBelief;
+        belief.Source = Contact.Heard;
+        belief.HeardInARow = 0;
+        belief.Vague = false;
+    }
+
+    /// <summary>How near (blocks) where it heard them it stops being held to it (and may find no one there, and search).</summary>
+    private const double HeardKeepGoingBeyond = 6;
+
+    /// <summary>How far (blocks) the cry of something drawn by a noise carries as it comes: further than its usual <c>soundRange</c>.</summary>
+    private const float HeardCryRange = 48;
 
     /// <summary>How near (blocks) someone who struck it must stay for it to keep knowing where they are.</summary>
     private const double GrudgeRange = 16;
@@ -2287,9 +2350,11 @@ public class AiTaskMenace : AiTaskBase
         PlaySound(voices[entity.World.Rand.Next(voices.Length)]);
     }
 
-    private void PlaySound(AssetLocation sound)
+    private void PlaySound(AssetLocation sound) => PlaySound(sound, cryRange);
+
+    private void PlaySound(AssetLocation sound, float range)
     {
-        entity.World.PlaySoundAt(sound, entity.Pos.X, entity.Pos.Y + 1, entity.Pos.Z, null, true, cryRange);
+        entity.World.PlaySoundAt(sound, entity.Pos.X, entity.Pos.Y + 1, entity.Pos.Z, null, true, range);
     }
 
     /// <summary>A pack hunts together: the rest of it, put down for the same person, joins in.</summary>

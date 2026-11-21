@@ -85,6 +85,12 @@ public partial class MenaceSystem : ModSystem
         public long LastBodyMs = NeverMs, LastSoundMs = NeverMs;
         /// <summary>Where this one has been looking lately: (world ms, flat view direction), the last <see cref="RecentViewMs"/> or so.</summary>
         public readonly List<(long Ms, double X, double Z)> Views = new();
+        /// <summary>Where this one has walked lately (world ms, position), the last <see cref="ClearedMs"/>: cleared ground (MenaceSystem.Cleared.cs).</summary>
+        public readonly List<(long Ms, double X, double Y, double Z)> Trail = new();
+        public long NextStepMs;
+        /// <summary>Where this one was last heard (a loud sound of theirs), and when (world ms).</summary>
+        public Vec3d HeardAt;
+        public long HeardAtMs = NeverMs;
     }
 
     /// <summary>"Never": far enough back that every hard gap has passed.</summary>
@@ -228,6 +234,15 @@ public partial class MenaceSystem : ModSystem
                 {
                     CreativeHunted = args.Parsers[0].IsMissing ? !CreativeHunted : (bool)args[0];
                     return TextCommandResult.Success("Creative is hunted " + (CreativeHunted ? "on" : "off"));
+                })
+            .EndSubCommand()
+            .BeginSubCommand("cleared")
+                .WithDescription("Whether stalkers and hunters keep off cleared ground and come from afar for a noise (on/off; toggles without; on by default), for A/B tests with the walker")
+                .WithArgs(api.ChatCommands.Parsers.OptionalBool("on"))
+                .HandleWith(args =>
+                {
+                    ClearedRules = args.Parsers[0].IsMissing ? !ClearedRules : (bool)args[0];
+                    return TextCommandResult.Success("Cleared ground and heard arrivals " + (ClearedRules ? "on" : "off"));
                 })
             .EndSubCommand()
             .BeginSubCommand("ratecheck")
@@ -374,6 +389,7 @@ public partial class MenaceSystem : ModSystem
     {
         if (layout == null || at == null) return;
         Noises.Raise(at, loudness, source, who, sapi.World.ElapsedMilliseconds);
+        NoteHeard(at, loudness, who);
         NestHeard(at, loudness, who);
         CaveHeard(at, loudness, who);
         if (Logging && source != "run") sapi.Logger.Notification("[backrooms] noise {0} {1:0.00} at {2:0},{3:0},{4:0}{5}", source, loudness, at.X, at.Y, at.Z, who == null ? "" : " by " + who.Code.Path + " #" + who.EntityId);
@@ -961,6 +977,7 @@ public partial class MenaceSystem : ModSystem
         Vec3f view = who.Pos.GetViewVector();
         watch.Views.Add((now, view.X, view.Z));
         watch.Views.RemoveAll(v => now - v.Ms > RecentViewMs);
+        NoteStep(who, watch, now);
     }
 
     /// <summary>Whether someone looked towards a spot (within <see cref="RecentViewHalfAngle"/> degrees, <see cref="RecentViewRange"/> blocks) in the last few seconds: in the dark, it would be the same pop-in.</summary>
@@ -1114,18 +1131,30 @@ public partial class MenaceSystem : ModSystem
         if (minDistance > 0) (min, max) = (Math.Max(14, minDistance - 3 * Math.Min(failedTries, 3)), minDistance + FlickerSpread + 6 * Math.Min(failedTries, 4));
         // (A band given outright, a night visit's 12 to 18 blocks: taken as it is)
         if (minDistance > 0 && maxDistance > minDistance) (min, max) = (minDistance, maxDistance);
-        int refusedSeen = 0, refusedView = 0, refusedSpot = 0;
+        // What stalks or hunts comes from where no one has just been (cleared ground), and for someone who has been loud,
+        // from further off, going to where it heard them (MenaceSystem.Cleared.cs)
+        bool clearedRule = ClearedRules && kind is Encounter.Stalk or Encounter.Hunt && !entry.Ambush && !entry.Aquatic;
+        Vec3d heardAt = clearedRule && !setPiece && minDistance <= 0 && ComesHeard(target, a) ? LastHeard(target)?.At : null;
+        if (heardAt != null) (min, max) = (HeardMinDistance, HeardMaxDistance);
+        int refusedSeen = 0, refusedView = 0, refusedSpot = 0, refusedCleared = 0;
 
-        bool widened = false;
-        for (int attempt = 0; attempt < 2 * Looks; attempt++)
+        bool widened = false, eased = false;
+        for (int attempt = 0; attempt < 3 * Looks; attempt++)
         {
-            // Under the open sky a stalker or hunter often has no unseen spot within the usual band (every spot is in a clear line):
-            // after the usual looks all failed, look again 30 to 48 blocks out, where a hill crest or a house may stand between
+            // Every look on fresh ground failed for the cleared-ground rule alone: look again with it eased (only the last
+            // FreshMs of the trail, and no longer where they were just looking)
             if (attempt == Looks)
             {
+                if (!clearedRule || refusedCleared == 0) attempt = 2 * Looks;
+                else eased = true;
+            }
+            // Under the open sky a stalker or hunter often has no unseen spot within the usual band (every spot is in a clear line):
+            // after the usual looks all failed, look again 30 to 48 blocks out, where a hill crest or a house may stand between
+            if (attempt == 2 * Looks)
+            {
                 if (kind is not (Encounter.Stalk or Encounter.Hunt) || entry.Ambush || entry.Aquatic || minDistance > 0 || setPiece || !UnderOpenSky(target.Pos.X, target.Pos.Y, target.Pos.Z)) break;
-                (min, max) = (OpenMinDistance, OpenMaxDistance);
-                widened = true;
+                (min, max) = (Math.Max(min, OpenMinDistance), Math.Max(max, OpenMaxDistance));
+                widened = eased = true;
             }
             double angle = rand.NextDouble() * Math.PI * 2;
             if (ahead is double heading && attempt % 3 != 2) angle = heading + (rand.NextDouble() - 0.5) * 1.6;
@@ -1150,11 +1179,16 @@ public partial class MenaceSystem : ModSystem
                 refusedView++;
                 continue;
             }
-            LastTry = new SpawnTry { NoFloor = refusedSpot, InSight = refusedSeen, JustSeen = refusedView };
-            if (!dryRun) SpawnPack(target, entry, kind, type, spot, a, untilHours, setPiece);
+            if (clearedRule && (OnClearedGround(target, spot, eased ? FreshMs : ClearedMs) || !eased && minDistance <= 0 && InRecentView(target, spot)))
+            {
+                refusedCleared++;
+                continue;
+            }
+            LastTry = new SpawnTry { NoFloor = refusedSpot, InSight = refusedSeen, JustSeen = refusedView, Cleared = refusedCleared, Heard = heardAt != null ? 1 : 0 };
+            if (!dryRun) SpawnPack(target, entry, kind, type, spot, a, untilHours, setPiece, heardAt);
             return true;
         }
-        LastTry = new SpawnTry { NoFloor = refusedSpot, InSight = refusedSeen, JustSeen = refusedView };
+        LastTry = new SpawnTry { NoFloor = refusedSpot, InSight = refusedSeen, JustSeen = refusedView, Cleared = refusedCleared, Heard = heardAt != null ? 1 : 0 };
         if (!dryRun && minDistance <= 0 && !setPiece && kind != Encounter.Ambient) NoteFailedBody(a.Level, entry.Code, LastTry, min, max);
         if (Logging && minDistance > 0) sapi.Logger.Notification("[backrooms] {0}: no spot after 18 looks ({1} no floor/room, {2} in sight, {3} where they were just looking{4}); band {5:0}-{6:0} blocks", entry.Code, refusedSpot, refusedSeen, refusedView, failedTries >= RecentViewDroppedAfter ? "; recent view ignored" : "", min, max);
         return false;
@@ -1251,7 +1285,7 @@ public partial class MenaceSystem : ModSystem
     /// <summary>Whether the spawns being made now are a set piece (for the play telemetry).</summary>
     private bool telemetrySetPiece;
 
-    private void SpawnPack(Entity target, RosterEntry entry, Encounter kind, EntityProperties type, Vec3d spot, Assessment a, double untilHours, bool setPiece)
+    private void SpawnPack(Entity target, RosterEntry entry, Encounter kind, EntityProperties type, Vec3d spot, Assessment a, double untilHours, bool setPiece, Vec3d heardAt = null)
     {
         telemetrySetPiece = setPiece;
         int packMax = entry.PackMax + (entry.PackMax > 1 && Danger.OfLevel(a.Level) >= 0.5 ? 1 : 0);
@@ -1269,7 +1303,7 @@ public partial class MenaceSystem : ModSystem
         // (Clipped to the room under the cap: TrySpawn has refused a director's body at a full cap; a set piece still sends one)
         if (kind != Encounter.Ambient && !packUncapped) count = Math.Max(1, Math.Min(count, Roster.Cap(setPiece ? MenaceBand.Threshold : a.Band, a.Level) - CountMenacing(target)));
         lastPack.Clear();
-        if (Spawn(type, spot, target, kind, a.Passive, untilHours, entry.ShiftOnly, entry.Frenzy, fedChance: fedChance) is { } first) lastPack.Add(first);
+        if (Spawn(type, spot, target, kind, a.Passive, untilHours, entry.ShiftOnly, entry.Frenzy, fedChance: fedChance, heardAt: heardAt) is { } first) lastPack.Add(first);
         for (int i = 1; i < count; i++)
         {
             for (int attempt = 0; attempt < 6; attempt++)
@@ -1277,7 +1311,7 @@ public partial class MenaceSystem : ModSystem
                 int x = (int)Math.Floor(spot.X) + rand.Next(-3, 4), z = (int)Math.Floor(spot.Z) + rand.Next(-3, 4);
                 Vec3d near = entry.Aquatic ? FindWaterSpot(target, a, x, z) : FindSpot(target, a, entry, kind, x, z, (int)Math.Floor(spot.Y));
                 if (near == null || unseen && SeenBySomeone(target, near, type)) continue;
-                if (Spawn(type, near, target, kind, a.Passive, untilHours, entry.ShiftOnly, entry.Frenzy, fedChance: fedChance) is { } another) lastPack.Add(another);
+                if (Spawn(type, near, target, kind, a.Passive, untilHours, entry.ShiftOnly, entry.Frenzy, fedChance: fedChance, heardAt: heardAt) is { } another) lastPack.Add(another);
                 break;
             }
         }
@@ -1291,7 +1325,8 @@ public partial class MenaceSystem : ModSystem
                 sapi.Logger.Notification("[backrooms] placed {0} ({1}) {2:0} blocks off: {3}", member.Code.Path, kind, member.Pos.DistanceTo(target.Pos.XYZ), anyClear ? "CLEAR LINE to the eyes" : "no line to the eyes");
             }
         telemetrySetPiece = false;
-        if (Logging) sapi.Logger.Notification("[backrooms] {0} x{1} ({2}) for {3}, {4:0} blocks off, band {5}", entry.Code, count, kind, (target as EntityPlayer)?.Player?.PlayerName ?? target.Code.ToString(), spot.DistanceTo(target.Pos.XYZ), a.Band);
+        if (Logging) sapi.Logger.Notification("[backrooms] {0} x{1} ({2}) for {3}, {4:0} blocks off, band {5}{6}", entry.Code, count, kind, (target as EntityPlayer)?.Player?.PlayerName ?? target.Code.ToString(), spot.DistanceTo(target.Pos.XYZ), a.Band,
+            heardAt == null ? "" : string.Format(System.Globalization.CultureInfo.InvariantCulture, ", heard them {0:0} blocks from it", heardAt.DistanceTo(spot)));
     }
 
     /// <summary>
@@ -1309,7 +1344,7 @@ public partial class MenaceSystem : ModSystem
     /// <summary>The chance a Skin-Stealer the director puts down is fed (docile): in the heartland, and further out. The calendar hours a meal lasts.</summary>
     private const double SkinStealerFedHeartland = 0.5, SkinStealerFedOut = 0.2, SkinStealerFedHours = 24;
 
-    private Entity Spawn(EntityProperties type, Vec3d at, Entity target, Encounter kind, bool passive, double untilHours = -1, bool duringShift = false, bool frenzy = false, double? dangerOverride = null, double fedChance = 0)
+    private Entity Spawn(EntityProperties type, Vec3d at, Entity target, Encounter kind, bool passive, double untilHours = -1, bool duringShift = false, bool frenzy = false, double? dangerOverride = null, double fedChance = 0, Vec3d heardAt = null)
     {
         Entity entity = sapi.World.ClassRegistry.CreateEntity(type);
         if (frenzy) entity.Attributes.SetBool(AiTaskMenace.FrenzyKey, true);
@@ -1323,13 +1358,24 @@ public partial class MenaceSystem : ModSystem
         entity.Pos.SetPos(at.X, at.Y + 0.02, at.Z);
         entity.Pos.Yaw = (float)Math.Atan2(target.Pos.X - at.X, target.Pos.Z - at.Z);
         EntityBehaviorMenace.Prepare(entity, target, kind, passive, sapi.World.ElapsedMilliseconds, untilHours, duringShift);
+        // Drawn by their noise: it goes to where it heard them, not straight to them (AiTaskMenace.HeardStart)
+        if (heardAt != null && kind != Encounter.Ambient)
+        {
+            entity.Attributes.SetDouble(HeardXKey, heardAt.X);
+            entity.Attributes.SetDouble(HeardYKey, heardAt.Y);
+            entity.Attributes.SetDouble(HeardZKey, heardAt.Z);
+        }
         // (Headless tests: with no player about nothing would think)
         if (target.WatchedAttributes.GetBool("backrooms:testTarget")) entity.AlwaysActive = true;
         bool elder = ChooseLook(entity, at);
         double danger = dangerOverride ?? Danger.OfLevel(layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(at.X)), WorldLayout.MacroOf((int)Math.Floor(at.Z))));
         entity.Attributes.SetDouble(Danger.Key, danger);
         sapi.World.SpawnEntity(entity);
-        if (PlayTelemetry.Telemetry.On) PlayTelemetry.Telemetry.Spawn(entity, target, EntityBehaviorMenace.KindOf(entity).ToString(), AssessmentOf(target).Band.ToString(), telemetrySetPiece);
+        if (PlayTelemetry.Telemetry.On)
+        {
+            (double trailAge, double fromHeading) = PlacementStats(target, at);
+            PlayTelemetry.Telemetry.Spawn(entity, target, EntityBehaviorMenace.KindOf(entity).ToString(), AssessmentOf(target).Band.ToString(), telemetrySetPiece, trailAge, fromHeading, heardAt != null);
+        }
         if (entity.GetBehavior<Vintagestory.GameContent.EntityBehaviorHealth>() is { } health)
         {
             // Deeper down, harder to put down; an old Hound half as hard again
@@ -1502,6 +1548,9 @@ public partial class MenaceSystem : ModSystem
         if (!code.Contains(':')) code = "backrooms:" + code;
         if (!types.TryGetValue(code, out EntityProperties type)) return TextCommandResult.Error("No such entity: " + code);
         string kindWord = args.Parsers[1].IsMissing ? "hunt" : (string)args[1];
+        // ("hunt-heard", "stalk-heard": put down as the director would, not as a set piece, so a noise the target has just made draws it from afar)
+        bool asDirector = kindWord.EndsWith("-heard", StringComparison.OrdinalIgnoreCase);
+        if (asDirector) kindWord = kindWord[..^6];
         if (!Enum.TryParse(kindWord, true, out Encounter kind)) return TextCommandResult.Error("No such encounter: " + kindWord);
 
         Entity target = args.Caller.Entity;
@@ -1532,6 +1581,12 @@ public partial class MenaceSystem : ModSystem
             Ambush = code is Roster.Clump, // (the Giant Spider is not put in ambush by the roster either)
             Outdoors = code is Roster.NeighborhoodWatch or Roster.Watcher,
         };
+        if (asDirector)
+        {
+            if (watches.TryGetValue(target.EntityId, out Watch noisy)) a.Noise = noisy.Noise;
+            if (!TrySpawn(target, a, entry, kind)) return TextCommandResult.Error($"Found nowhere to put {code} ({kind}) as the director would (noise {a.Noise:0.00})");
+            return TextCommandResult.Success($"{code} ({kind}) put down for {target.Code} as the director would, {(LastTry.Heard > 0 ? "drawn by its noise" : "not heard")} (noise {a.Noise:0.00})");
+        }
         // Put it down at the right distance (or the one asked for); failing that, anywhere 14 blocks off
         int distance = args.Parsers[4].IsMissing ? 14 : (int)args[4];
         if (args.Parsers[4].IsMissing && TrySpawn(target, a, entry, kind, setPiece: true)) return TextCommandResult.Success($"{code} ({kind}) put down for {target.Code}");

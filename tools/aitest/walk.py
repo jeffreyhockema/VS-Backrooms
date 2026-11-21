@@ -175,6 +175,7 @@ def main():
     ap.add_argument("--port", type=int, default=42813)
     ap.add_argument("--data", default=None)
     ap.add_argument("--keep", action="store_true", help="keep the server's data folder")
+    ap.add_argument("--cmd", action="append", default=[], help="a server command to send before the walker starts (repeatable), e.g. \"/backrooms cleared off\" for an A/B run")
     a = ap.parse_args()
     out_dir = a.out or os.path.join(HERE, "..", "..", "review", "walk")
     os.makedirs(out_dir, exist_ok=True)
@@ -188,6 +189,9 @@ def main():
             print("FAIL server never became ready")
             return 2
         time.sleep(5)
+        for c in a.cmd:
+            srv.cmd(c)
+            time.sleep(1)
         mark, got = start_walker(srv, a.level, a.armour, a.light, a.minutes)
         if not got:
             print("FAIL the walker never got placed (see the log)")

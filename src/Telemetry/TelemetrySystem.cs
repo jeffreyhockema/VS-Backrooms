@@ -34,11 +34,14 @@ public static class Telemetry
     public static void Log(string ev, Entity who, params object[] kv) => Sys?.Record(ev, who, kv);
 
     /// <summary>An entity was put down for <paramref name="target"/> by the director (or a set piece).</summary>
-    public static void Spawn(Entity entity, Entity target, string kind, string band, bool setPiece)
+    /// <param name="trailAge">How long ago (s) the target last walked within 8 blocks of the spot (-1: not in the last three minutes).</param>
+    /// <param name="fromHeading">The angle (degrees) between the target's way of going (the last 10 s) and the spot: 180 is right behind them (-1: standing).</param>
+    /// <param name="heard">Drawn by the target's noise (put down further off, going to where it heard them).</param>
+    public static void Spawn(Entity entity, Entity target, string kind, string band, bool setPiece, double trailAge = -1, double fromHeading = -1, bool heard = false)
     {
         if (Sys is not { Enabled: true }) return;
         Log("spawn", target, "code", entity.Code.Path, "kind", kind, "band", band, "dist", target == null ? 0 : entity.Pos.DistanceTo(target.Pos.XYZ),
-            "setpiece", setPiece, "id", entity.EntityId);
+            "setpiece", setPiece, "id", entity.EntityId, "trail", Math.Round(trailAge, 1), "heading", Math.Round(fromHeading), "heard", heard);
     }
 
     /// <summary>An owned entity changed what it is doing.</summary>

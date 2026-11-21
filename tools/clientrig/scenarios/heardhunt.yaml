@@ -1,0 +1,21 @@
+description: A Hound drawn by a noise (0.701.3, MenaceSystem.Cleared.cs) is put down 28 to 40 blocks off, cries out, and goes to where it heard the player, not to the player. The noise is made 16 blocks from where the player stands still and silent (as if they had made it there and slipped away), so the Hound should reach the empty spot and search. The hound's path is in the server log (entitylog).
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 3
+  - bot: wait 4000
+  - bot: ready 48
+  - cmd: /gamemode survival
+  - cmd: /backrooms heal
+  - cmd: /backrooms entitylog on
+  - bot: wait 3000
+  - cmd: /backrooms rig noise 0.8@16
+  - cmd: /backrooms encounter hound hunt-heard
+  - expect_chat: drawn by its noise
+  - expect_log: makes for where it heard them timeout=20
+  - expect_log: Hunt -> Search timeout=60
+  - bot: wait 5000
+  - cmd: /gamemode creative
+  - expect_no_log: Unhandled exception

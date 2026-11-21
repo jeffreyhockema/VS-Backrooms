@@ -375,7 +375,7 @@ ERR_RE = re.compile(r"\[backrooms\].*(error|exception)|^\s+at \S+\(|Exception:",
 class Enc:
     """One entity put down for a dummy; reads its log lines out of the console."""
 
-    def __init__(self, c, code, kind, dist, light=0, level=LEVEL, min_band=None, ident=True, face=None):
+    def __init__(self, c, code, kind, dist, light=0, level=LEVEL, min_band=None, ident=True, face=None, pre=()):
         # (ident=False: the entity logs no "starts:" line (Watcher, Neighborhood Watch); lines() then reads every line of that code)
         self.c, self.srv, self.code = c, c.srv, code
         c.reset()
@@ -410,6 +410,9 @@ class Enc:
         self.mark = c.srv.mark()
         self.reply = None
         for attempt in range(6):
+            # (pre: commands sent just before each try, e.g. a noise the dummy makes)
+            for p in pre:
+                c.srv.cmd(p)
             m = c.srv.mark()
             c.srv.cmd("/backrooms encounter %s %s %d %d %d" % (code, kind, self.dummy[0], self.dummy[1], dist))
             r = c.srv.wait(lambda l: ("put down" in l and l) or ("Found nowhere" in l and l) or ("not loaded" in l and l) or ("No such" in l and l), m, 15)
@@ -585,7 +588,30 @@ def t_p1_legacy(c):
     return ok, "; ".join(out)
 
 
-P1_CASES = [("p1-hunt-to-search", t_p1_hunt_to_search), ("p1-stalk-to-investigate", t_p1_stalk_to_investigate),
+def t_p1_heard_hunt(c):
+    # 0.701.3 (MenaceSystem.Cleared.cs): a hunter drawn by a noise is put down 28 to 40 blocks off and makes for where it
+    # heard its target, not for the target: no "closing in on a sent hunt" head start to their true place. (Headless, the
+    # Hound does not move, so the walk to the spot and the search there are the client rig's: scenarios/heardhunt.yaml.)
+    last = None
+    for _ in range(5):
+        e = Enc(c, "hound", "hunt-heard", 0, pre=["/backrooms dummy noise 0.8"])
+        e.wait_for(lambda: e.dist() is not None, 8)
+        last = (e.reply or "").strip()[-110:], e.dist()
+        if "drawn by its noise" in (e.reply or "") and (e.dist() or 0) >= 24:
+            break
+        e.finish()
+    else:
+        return False, "never put down drawn by the noise 24+ blocks off (last reply %r, %s blocks)" % last
+    start = e.dist()
+    e.wait_for(lambda: e.count_lines("makes for where it heard") + e.count_lines("follows the noise") >= 2, 15)
+    goes = e.count_lines("makes for where it heard") + e.count_lines("follows the noise")
+    knows = e.count_lines("closing in on a sent hunt")
+    ev = "started %.0f blocks off; makes-for-the-noise lines %d; sent-hunt head starts %d; changes %s" % (start or -1, goes, knows, e.changes())
+    e.finish()
+    return goes >= 1 and knows == 0, ev
+
+
+P1_CASES = [("p1-hunt-to-search", t_p1_hunt_to_search), ("p1-heard-hunt", t_p1_heard_hunt), ("p1-stalk-to-investigate", t_p1_stalk_to_investigate),
             ("p1-sight-hunt", t_p1_sight_hunt), ("p1-glimpse-to-stalk", t_p1_glimpse_to_stalk),
             ("p1-vague-track", t_p1_vague_track), ("p1-legacy", t_p1_legacy), ("p1-no-errors", None)]
 

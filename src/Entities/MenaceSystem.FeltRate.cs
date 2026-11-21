@@ -23,6 +23,10 @@ public struct SpawnTry
     public int RatCap;
     /// <summary>1 when the band's cap of menacing things about was full, so nothing was sent.</summary>
     public int CapFull;
+    /// <summary>On ground someone had just walked, or where they had just looked (the cleared-ground rule, MenaceSystem.Cleared.cs).</summary>
+    public int Cleared;
+    /// <summary>1 when what came was drawn by the target's noise (put down further off, going to where it heard them).</summary>
+    public int Heard;
 }
 
 /// <summary>
@@ -40,7 +44,7 @@ public partial class MenaceSystem
 
     private sealed class FailedBodies
     {
-        public int Count, NoFloor, InSight, RatCap;
+        public int Count, NoFloor, InSight, RatCap, Cleared;
     }
 
     /// <summary>Per level (this session): ordinary body rolls that found no spot, and why.</summary>
@@ -53,14 +57,15 @@ public partial class MenaceSystem
         f.NoFloor += t.NoFloor;
         f.InSight += t.InSight;
         f.RatCap += t.RatCap;
+        f.Cleared += t.Cleared;
         if (Logging)
-            sapi.Logger.Notification("[backrooms] {0}: no spot after {6} looks ({1} no floor/room, {2} in sight{3}); band {4:0}-{5:0} blocks", code, t.NoFloor, t.InSight, t.RatCap > 0 ? ", rat packs at their cap" : "", min, max, t.NoFloor + t.InSight);
+            sapi.Logger.Notification("[backrooms] {0}: no spot after {6} looks ({1} no floor/room, {2} in sight, {7} on cleared ground{3}); band {4:0}-{5:0} blocks{8}", code, t.NoFloor, t.InSight, t.RatCap > 0 ? ", rat packs at their cap" : "", min, max, t.NoFloor + t.InSight + t.Cleared, t.Cleared, t.Heard > 0 ? " (heard)" : "");
     }
 
     private string FailedBodiesLine(int level)
     {
         if (!failedBodies.TryGetValue(level, out FailedBodies f)) return "Bodies rolled with no spot to put them (this session): none.";
-        return string.Format(CultureInfo.InvariantCulture, "Bodies rolled with no spot to put them (this session): {0} ({1} looks with no floor, {2} in sight, {3} refused for a rat pack at its cap).", f.Count, f.NoFloor, f.InSight, f.RatCap);
+        return string.Format(CultureInfo.InvariantCulture, "Bodies rolled with no spot to put them (this session): {0} ({1} looks with no floor, {2} in sight, {4} on cleared ground, {3} refused for a rat pack at its cap).", f.Count, f.NoFloor, f.InSight, f.RatCap, f.Cleared);
     }
 
     private static readonly Regex RatesPattern = new(@"glimpse ([\d.]+), stalk ([\d.]+), hunt ([\d.]+)\)", RegexOptions.Compiled);
