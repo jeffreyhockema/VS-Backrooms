@@ -522,17 +522,23 @@ def t_p1_sight_hunt(c):
     # Seen with its back turned (isolation round 2: sight alone no longer sets a Hound off; see the iso-hound cases), a
     # lit dummy within 16 blocks is hunted, with the growl first.
     # (The hound is put down at a random angle: the maze may not give a clear line, so try several spots)
-    for dist in (14, 14, 14, 10, 10, 8):
-        e = Enc(c, "hound", "stalk", dist, light=14, min_band=("Approach", "Threshold"), face="away")
-        ok = e.wait_for(lambda: e.has("Stalk", "Hunt"), 10)
-        t = time.time() - e.t0
-        growl = [l for l in e.lines() if "growl" in l]
-        ev = "%d blocks: changes %s after %.1f s; growl lines %s; sees-lines %d" % (dist, e.changes() or "none", t, growl, e.count_lines("sees its target"))
-        sees = e.count_lines("sees its target")
-        e.finish()
-        if sees:
-            return ok and bool(growl), ev
-    return False, "never saw the lit dummy at 14/10/8 blocks in 6 spots; last: " + ev
+    # (0.701.3's cleared ground would move the spots with wherever earlier cases left the dummy, and some spots it moved to
+    # see the dummy with no way through to it; this case is about sight, so the placement rules are off while it runs)
+    c.srv.cmd("/backrooms cleared off")
+    try:
+        for dist in (14, 14, 14, 10, 10, 8):
+            e = Enc(c, "hound", "stalk", dist, light=14, min_band=("Approach", "Threshold"), face="away")
+            ok = e.wait_for(lambda: e.has("Stalk", "Hunt"), 10)
+            t = time.time() - e.t0
+            growl = [l for l in e.lines() if "growl" in l]
+            ev = "%d blocks: changes %s after %.1f s; growl lines %s; sees-lines %d" % (dist, e.changes() or "none", t, growl, e.count_lines("sees its target"))
+            sees = e.count_lines("sees its target")
+            e.finish()
+            if sees:
+                return ok and bool(growl), ev
+        return False, "never saw the lit dummy at 14/10/8 blocks in 6 spots; last: " + ev
+    finally:
+        c.srv.cmd("/backrooms cleared on")
 
 
 def t_p1_glimpse_to_stalk(c):
