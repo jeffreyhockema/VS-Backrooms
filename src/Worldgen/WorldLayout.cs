@@ -537,6 +537,14 @@ public sealed partial class WorldLayout
     /// a stone circle's standing stones, and a ring of rock round a cave mouth and the bottom of its shaft, are glowing island rock
     /// (islandrockglow; WorldGenerator.Deep.cs Level7Block). And the line down to a sunken room hangs against its wall beside the
     /// tunnel's mouth, two tiles to the side, not in front of it, where its rope ladder was in a diver's way (AddSunkenRoom).</item>
+    /// <item><b>18</b>: two players' reports of 2026-11-23. Level 15 has about twice as many ways out: a wing rolls one half as often
+    /// again (<see cref="L15ExitShare"/>; the mix unchanged, the pane and the office stairs a quarter of their third), and a wing drawn
+    /// for an ESCAPE gateway whose lit control rooms have no ESCAPE panel turns one of their display wall's screens into one
+    /// (L15PlaceEscape; before, a third of those wings got no way out). Level 8's caves carry saltpeter (vanilla's deposits lay it
+    /// only some 150 blocks under the floor): vanilla's coating block crusts the rock of open cave blocks off the road in some dry
+    /// stretches (a noise; none where the bracket fungi grow, none below 18 under the floor or by tar), on the soft strata
+    /// (limestone, sandstone, chalk, claystone, halite), covering the faces that are rock (WorldGenerator.Caves.cs SaltpeterCrust,
+    /// called from Level8Block; blocks only, so <c>layouthash</c> outside Level 15 is as in 17).</item>
     /// </list>
     /// </summary>
     public const int CurrentVersion = 18;
