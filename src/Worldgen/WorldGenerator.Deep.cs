@@ -777,6 +777,8 @@ public sealed partial class WorldGenerator
             if (!open && CaveFeature(gx, y, gz, rel) is int feature and >= 0) return feature;
             // From layout version 9, a spider nest's webs where nothing else grows (WorldGenerator.Nests.cs)
             if (!open && layout.Version >= 9 && NestWeb(gx, y, gz) is int web and >= 0) return web;
+            // From layout version 18, a crust of saltpeter on the rock of some dry stretches (WorldGenerator.Caves.cs)
+            if (!open && layout.Version >= 18 && SaltpeterCrust(caveColumns.Get(gx, gz), gx, y, gz, rel) is int crust and >= 0) return crust;
             double spikeRoll = Hashing.Unit(Hashing.Hash(seed, gx, gz, SaltSpike + (ulong)(y & 255)));
             // (nothing over the road either, where it would lie on the road's air)
             return !open && spikeRoll > 0.97 ? CaveLitter(gx, y, gz, rel, (spikeRoll - 0.97) / 0.03) : 0;

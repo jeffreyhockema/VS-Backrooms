@@ -1475,27 +1475,29 @@ WANDERER_SITES = {
         "sellMax": 9, "buyMax": 7,
     },
     # Level 8, the 9th Road: an M.E.G. camp on the road, stocked by the B.N.T.G.'s caravans. Caving gear, light, food,
-    # weapons for the dark; water dearer. Buys what keeps people warm and what maps are drawn on, and spider silk.
+    # weapons for the dark; water dearer; saltpeter scraped off the caves' walls (blasting powder, and fertiliser: four
+    # make six powder, and a bomb takes four powder). Buys what keeps people warm and what maps are drawn on, and spider silk.
     "road": {
         "sells": [("game:gear-temporal", 6, 1, 1), ("backrooms:cannedbeans", 2, 3, 1), ("backrooms:crackers", 1, 3, 2), ("backrooms:almondwater", 2, 2, 1),
                   ("game:rope", 2, 2, 1), ("game:torch-basic-extinct-up", 1, 4, 2, "block"), ("game:lantern-small-up", 6, 1, 1, "block"),
                   ("game:pickaxe-tinbronze", 8, 1, 1), ("game:knife-generic-tinbronze", 6, 1, 1), ("game:spear-generic-tinbronze", 8, 1, 1),
-                  ("game:flaxtwine", 1, 3, 4), ("game:bandage-clean", 2, 2, 1), ("game:resin", 2, 3, 2)],
+                  ("game:flaxtwine", 1, 3, 4), ("game:bandage-clean", 2, 2, 1), ("game:resin", 2, 3, 2), ("game:saltpeter", 2, 2, 4)],
         "buys": [("game:hide-raw-medium", 2, 3, 1), ("game:hide-raw-large", 3, 2, 1), ("game:cloth-plain", 1, 4, 4),
                  ("backrooms:spidersilk", 2, 3, 1), ("game:paper-parchment", 1, 4, 8), ("backrooms:metalbracket", 1, 4, 4)],
-        "sellMax": 9, "buyMax": 6,
+        "sellMax": 10, "buyMax": 6,
     },
     # Level 11: a B.N.T.G. street vendor. The city has food and Almond Water for the taking, so it sells what the city
-    # lacks: B.N.T.G. candy, the coloured waters, Firesalt, bronze, lanterns, chalk. Buys rare things from far levels.
+    # lacks: B.N.T.G. candy, the coloured waters, Firesalt, bronze, lanterns, chalk, saltpeter (dearer than on the road).
+    # Buys rare things from far levels.
     "city": {
         "sells": [("game:gear-temporal", 6, 1, 1), ("backrooms:candybar", 1, 3, 1), ("backrooms:chips", 1, 3, 1), ("backrooms:soda", 1, 3, 1),
                   ("backrooms:almondwaterblue", 2, 2, 1), ("backrooms:almondwatergreen", 2, 2, 1), ("backrooms:firesalt", 4, 2, 1, "block"),
                   ("game:knife-generic-tinbronze", 6, 1, 1), ("game:lantern-small-up", 6, 1, 1, "block"),
-                  ("game:flaxtwine", 1, 3, 4), ("backrooms:chalk", 2, 2, 1)],
+                  ("game:flaxtwine", 1, 3, 4), ("backrooms:chalk", 2, 2, 1), ("game:saltpeter", 3, 2, 4)],
         "buys": [("game:metalbit-silver", 2, 4, 3), ("game:metalbit-brass", 1, 4, 4), ("backrooms:l3999-ticket", 1, 4, 5),
                  ("backrooms:almondmilk", 2, 2, 1), ("backrooms:epsomsalt", 2, 2, 2), ("backrooms:mothquill", 2, 2, 1),
                  ("game:hide-raw-large", 3, 2, 1), ("backrooms:l3999-circuitboard", 2, 2, 1)],
-        "sellMax": 8, "buyMax": 7,
+        "sellMax": 9, "buyMax": 7,
     },
     # The End: a Junkie, at home in the library (trades only with someone carrying Memory Juice: the dialogue). Sells
     # what the library holds and what was brought from home; buys juice above all, and food, which The End has none of.
