@@ -408,5 +408,10 @@
 			}
 		],
 		"*": []
-	}
+	},
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

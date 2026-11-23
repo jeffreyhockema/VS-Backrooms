@@ -166,5 +166,10 @@
 		}
 	},
 	"collisionbox": null,
-	"drops": []
+	"drops": [],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

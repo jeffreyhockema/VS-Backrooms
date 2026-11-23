@@ -127,5 +127,10 @@
 			"z2": 1,
 			"rotateY": 90
 		}
-	}
+	},
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

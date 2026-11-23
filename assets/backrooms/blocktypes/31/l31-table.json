@@ -58,5 +58,13 @@
 			"y2": 0.75,
 			"z2": 0.95
 		}
-	}
+	},
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle",
+			"properties": {
+				"tool": "hammer"
+			}
+		}
+	]
 }

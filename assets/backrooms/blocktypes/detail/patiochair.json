@@ -128,5 +128,10 @@
 			"rotateY": 90
 		}
 	},
-	"drops": []
+	"drops": [],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

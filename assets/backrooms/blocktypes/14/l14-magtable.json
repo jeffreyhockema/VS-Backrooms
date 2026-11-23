@@ -44,5 +44,10 @@
 		"y2": 0.44,
 		"z2": 0.88
 	},
-	"drops": []
+	"drops": [],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

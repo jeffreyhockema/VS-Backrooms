@@ -146,6 +146,33 @@ DISMANTLE = ["desk", "conferencetable", "officechair", "officebookshelf", "round
 # Metal furniture comes away whole under a hammer (the bolts knocked out), by the same behaviour with tool = hammer
 DISMANTLE_HAMMER = ["filingcabinet", "cafechair", "foldingtable", "foldingchair", "chairstack", "luggagecart", "servicetrolley"]
 
+# Pieces of the newer levels (and the older props the item pass left) that come away whole too, by block type file
+# (relative to blocktypes/, without .json) and the tool: "saw" for wood and cloth, "hammer" for metal. These files are
+# written by the levels' own generators (gen_14_props.py and the like), which do not know of the behaviour, so
+# apply() adds it afterwards: run `python tools/salvage.py` after regenerating any of them. Left out on purpose: lamps,
+# machines, pieces over several blocks (a part, kind or half that is one end of a run), beds that can be slept in,
+# Level 73's castle and Level 3999's structure (never broken), the Hub's key cabinet, Level !, The End, Level 188
+# and Level 974 (the handbook keeps those whole).
+DISMANTLE_FILES = {
+    "14/l14-bench": "saw", "14/l14-desk2": "saw", "14/l14-magtable": "saw", "14/l14-waitchair": "saw",
+    "14/l14-overbed": "hammer", "14/l14-wheelchair": "hammer", "14/l14-trgdesk": "hammer",
+    "15/l15-ctable": "hammer", "15/l15-labbench": "hammer", "15/l15-stool": "hammer",
+    "23/l23-campbed": "saw", "23/l23-bedroll": "saw",
+    "31/l31-bench": "hammer", "31/l31-chair": "hammer", "31/l31-cinemabench": "hammer", "31/l31-table": "hammer",
+    "31/l31-skatebench": "saw", "31/l31-skateshelf": "saw",
+    "36/l36-bench": "saw", "36/l36-mealtable": "saw", "36/l36-stool": "hammer",
+    "47/l47-shelf": "saw",
+    "52/l52-desk": "saw", "52/l52-labbench": "hammer",
+    "basement/basement-stool": "hammer",
+    "fun/fun-chair": "saw", "fun/fun-chairtipped": "saw", "fun/fun-deckchair": "saw", "fun/fun-magazinetable": "saw",
+    "fun/fun-waitingchair": "saw",
+    "detail/bench": "saw", "detail/cafetable": "hammer", "detail/curiocabinet": "saw", "detail/kitchencabinet": "saw",
+    "detail/kitchencabinetbare": "saw", "detail/medcabinet": "hammer", "detail/officechairtipped": "saw",
+    "detail/pantryshelf": "saw", "detail/pantryshelfbare": "saw", "detail/patiochair": "saw", "detail/radiocabinet": "saw",
+    "detail/receptiondesk": "saw", "detail/snackshelf": "hammer", "detail/toolshelf": "hammer", "detail/workbench": "saw",
+    "level1/metalshelf": "hammer", "level1/metalshelfbare": "hammer",
+}
+
 # The leading part of a block's code that the salvage system checks (bed-head and bed-foot are both "bed")
 FILES = {"bed-head": "level5/bed-head.json", "bed-foot": "level5/bed-foot.json"}
 
@@ -199,5 +226,47 @@ def apply():
     print(f"salvage: {done} block types given drops" + (f"; skipped {', '.join(skipped)}" if skipped else ""))
 
 
+
+def apply_files():
+    """Gives DISMANTLE_FILES their behaviour (the files are strict JSON after an optional leading comment, as above)."""
+    added = 0
+    for rel, tool in DISMANTLE_FILES.items():
+        path = os.path.join(BLOCKTYPES, rel + ".json")
+        if not os.path.exists(path):
+            raise SystemExit("DISMANTLE_FILES names " + rel + ", which does not exist")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        if "\r\n" in text or "code:" in text:
+            # A hand-written file (CRLF, or JSON5 with bare keys): add the property by hand, in its own style
+            if "BackroomsDismantle" in text:
+                continue
+            if "behaviors" in text:
+                raise SystemExit(rel + " has behaviors of its own: add BackroomsDismantle by hand")
+            eol = "\r\n" if "\r\n" in text else "\n"
+            props = ', properties: { tool: "hammer" }' if tool != "saw" else ""
+            body = text.rstrip()
+            assert body.endswith("}")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(body[:-1].rstrip() + "," + eol + '\tbehaviors: [ { name: "BackroomsDismantle"' + props + " } ]" + eol + "}" + eol)
+            added += 1
+            continue
+        m = re.match(r"((?:\s*//[^\n]*\n)*)(.*)", text, re.S)
+        head, body = m.group(1), m.group(2)
+        data = json.loads(body)
+        behaviors = data.setdefault("behaviors", [])
+        found = [b for b in behaviors if b.get("name") == "BackroomsDismantle"]
+        want = {"name": "BackroomsDismantle"}
+        if tool != "saw":
+            want["properties"] = {"tool": tool}
+        if found == [want]:
+            continue
+        behaviors[:] = [b for b in behaviors if b.get("name") != "BackroomsDismantle"] + [want]
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(head + json.dumps(data, indent="\t", ensure_ascii=False) + "\n")
+        added += 1
+    print(f"salvage: {added} furniture files given the dismantle behaviour")
+
+
 if __name__ == "__main__":
     apply()
+    apply_files()
