@@ -566,6 +566,7 @@ public partial class CheatSystem : ModSystem
         for (int i = 0; i < 12 && blocks.GetBlock(at).Id != 0; i++) at = at.UpCopy();
         if (blocks.GetBlock(at).Id != 0) return TextCommandResult.Error("No air to put the blocks in here");
         int tried = 0;
+        dismantlePieces = 0;
         var failed = new List<string>();
         foreach (Block block in world.Blocks)
         {
@@ -577,6 +578,7 @@ public partial class CheatSystem : ModSystem
                 block.GetPlacedBlockName(world, at);
                 block.OnPickBlock(world, at);
                 block.GetDrops(world, at, null, 1f);
+                CheckDismantle(world, block, failed);
             }
             catch (Exception e)
             {
@@ -588,10 +590,35 @@ public partial class CheatSystem : ModSystem
             }
         }
         foreach (string f in failed) sapi.Logger.Warning("[backrooms] blocksweep: {0}", f);
-        string summary = $"blocksweep: {tried} blocks tried, {failed.Count} threw" + (failed.Count > 0 ? ": " + string.Join(" | ", failed.Take(20)) : "");
+        string summary = $"blocksweep: {tried} blocks tried, {dismantlePieces} take-whole pieces checked, {failed.Count} threw" + (failed.Count > 0 ? ": " + string.Join(" | ", failed.Take(20)) : "");
         sapi.Logger.Notification("[backrooms] " + summary);
         return failed.Count == 0 ? TextCommandResult.Success(summary) : TextCommandResult.Error(summary);
     }
+
+    /// <summary>
+    /// For a block that comes away whole (<c>BackroomsDismantle</c>): the right tool in hand gives exactly one block of the
+    /// same piece (its own, or its north or we form), any other gives none of it (the normal salvage runs instead).
+    /// </summary>
+    private void CheckDismantle(IWorldAccessor world, Block block, List<string> failed)
+    {
+        foreach (BlockBehavior behavior in block.BlockBehaviors ?? System.Array.Empty<BlockBehavior>())
+        {
+            if (behavior is not Salvage.BlockBehaviorDismantle dismantle) continue;
+            dismantlePieces++;
+            string name = dismantle.Tool == EnumTool.Hammer ? "game:hammer-copper" : "game:saw-copper";
+            Item item = world.GetItem(new AssetLocation(name));
+            if (item == null) { failed.Add($"{block.Code}: no {name} to test with"); return; }
+            if (!dismantle.TakesWhole(new DummySlot(new ItemStack(item)))) failed.Add($"{block.Code}: {name} does not take it whole");
+            Item other = world.GetItem(new AssetLocation(dismantle.Tool == EnumTool.Hammer ? "game:saw-copper" : "game:hammer-copper"));
+            if (other != null && dismantle.TakesWhole(new DummySlot(new ItemStack(other)))) failed.Add($"{block.Code}: the wrong tool takes it whole");
+            if (dismantle.TakesWhole(new DummySlot(null))) failed.Add($"{block.Code}: bare hands take it whole");
+            ItemStack whole = dismantle.Whole(world);
+            if (whole?.Block == null || whole.Block.FirstCodePart() != block.FirstCodePart() || whole.StackSize != 1)
+                failed.Add($"{block.Code}: comes away as {whole?.Collectible?.Code}");
+        }
+    }
+
+    private int dismantlePieces;
 
     /// <summary>
     /// Dev test for the empty-harvest report: spawns the creature three blocks ahead, kills it a second later in the

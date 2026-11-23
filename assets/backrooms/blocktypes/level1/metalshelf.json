@@ -22,5 +22,6 @@
 		{ type: "item", code: "game:candle", quantity: { avg: 0.2, var: 0.2 } },
 		{ type: "item", code: "metalbracket", quantity: { avg: 1, var: 0.5 } }
 	],
-	sounds: { place: "game:block/anvil1", break: "game:block/heavymetal-hit", hit: "game:block/heavymetal-hit" }
+	sounds: { place: "game:block/anvil1", break: "game:block/heavymetal-hit", hit: "game:block/heavymetal-hit" },
+	behaviors: [ { name: "BackroomsDismantle", properties: { tool: "hammer" } } ]
 }

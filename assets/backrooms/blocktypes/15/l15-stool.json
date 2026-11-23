@@ -53,5 +53,13 @@
 				"var": 0.3
 			}
 		}
+	],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle",
+			"properties": {
+				"tool": "hammer"
+			}
+		}
 	]
 }

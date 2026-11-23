@@ -127,5 +127,13 @@
 			"z2": 0.82,
 			"rotateY": 90
 		}
-	}
+	},
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle",
+			"properties": {
+				"tool": "hammer"
+			}
+		}
+	]
 }

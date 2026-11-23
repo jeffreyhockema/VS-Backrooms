@@ -40,11 +40,16 @@ public class BlockBehaviorDismantle : BlockBehavior
         if (name != null && Enum.TryParse(name, true, out EnumTool parsed)) tool = parsed;
     }
 
-    private bool Sawing(IPlayer byPlayer)
-    {
-        ItemSlot slot = byPlayer?.InventoryManager?.ActiveHotbarSlot;
-        return slot?.Itemstack?.Collectible?.GetTool(slot) == tool;
-    }
+    /// <summary>The tool that takes this piece away whole.</summary>
+    public EnumTool Tool => tool;
+
+    /// <summary>Whether what is in this slot takes the piece away whole (the dev sweep asks it without a player).</summary>
+    public bool TakesWhole(ItemSlot slot) => slot?.Itemstack?.Collectible?.GetTool(slot) == tool;
+
+    /// <summary>The piece as it comes away.</summary>
+    public ItemStack Whole(IWorldAccessor world) => new ItemStack(Carried(world), 1);
+
+    private bool Sawing(IPlayer byPlayer) => TakesWhole(byPlayer?.InventoryManager?.ActiveHotbarSlot);
 
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, ref float dropQuantityMultiplier, ref EnumHandling handled)
     {

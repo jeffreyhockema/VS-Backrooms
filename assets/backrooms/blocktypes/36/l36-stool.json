@@ -44,5 +44,13 @@
 		"y2": 0.8,
 		"z2": 0.75
 	},
-	"drops": []
+	"drops": [],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle",
+			"properties": {
+				"tool": "hammer"
+			}
+		}
+	]
 }

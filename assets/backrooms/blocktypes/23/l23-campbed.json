@@ -93,5 +93,10 @@
 			"rotateY": 90
 		}
 	},
-	"collisionbox": null
+	"collisionbox": null,
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
+	]
 }

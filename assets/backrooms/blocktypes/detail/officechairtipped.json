@@ -145,5 +145,10 @@
 				"var": 0.6
 			}
 		}
+	],
+	"behaviors": [
+		{
+			"name": "BackroomsDismantle"
+		}
 	]
 }
