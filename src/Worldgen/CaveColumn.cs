@@ -84,7 +84,8 @@ internal sealed class CaveColumn
     /// (NaN until worked out), and flags (0 until worked out, then 1 false or 2 true). Written without a lock: every
     /// thread works out the same value.
     /// </summary>
-    public double Density = double.NaN, RubbleNoise = double.NaN, GlowcapNoise = double.NaN, LichenNoise = double.NaN, FungusNoise = double.NaN;
+    public double Density = double.NaN, RubbleNoise = double.NaN, GlowcapNoise = double.NaN, LichenNoise = double.NaN, FungusNoise = double.NaN,
+        CrustNoise = double.NaN;
     public byte GlowSlotState, PoolCell;
 
     /// <summary>From layout version 9, how deep into a spider nest the column lies (1 at its heart, 0 outside one: WorldLayout.L8NestNear).</summary>

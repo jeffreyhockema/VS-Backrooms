@@ -17,7 +17,7 @@ namespace Backrooms.Cheats;
 
 /// <summary>
 /// Dev tests of the 2026-11 feedback round's small package (headless, from the console):
-/// <c>smalltest ore &lt;level&gt; [sites] [radius]</c> counts the ore blocks round some spots of a level (the borax of Level 8 and the rest);
+/// <c>smalltest ore &lt;level&gt; [sites] [radius]</c> counts the ore blocks round some spots of a level (the borax of Level 8 and the rest, and the saltpeter crust by band);
 /// <c>smalltest sip &lt;liquid code&gt; [sips]</c> has the first straw dummy drink a bowl or jug of a vanilla liquid through the
 /// game's own drinking code (with the vanilla drinks patch in place) and reports the water bar before and after.
 /// </summary>
@@ -27,7 +27,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -70,6 +70,7 @@ public partial class CheatSystem
         if (notReady > 0) return TextCommandResult.Success($"smalltest ore: {notReady} of {columns.Count} chunk columns are loading; run it again in a moment");
         var counts = new SortedDictionary<string, int>();
         long total = 0, rock = 0;
+        int saltLow = int.MaxValue, saltHigh = int.MinValue;
         var pos = new BlockPos(0);
         int ceiling = sapi.WorldManager.MapSizeY;
         foreach (var (sx, sz) in spots)
@@ -82,14 +83,28 @@ public partial class CheatSystem
                         if (block.Id == 0) continue;
                         string path = block.Code.Path;
                         if (path.StartsWith("rock-")) { rock++; continue; }
+                        // Saltpeter, a crust on cave rock: by where it is against the level's floor (over it, in the cave
+                        // band Level 8's own generator carves, down to 41 under the lit band, or under that, vanilla's ground)
+                        if (path.StartsWith("saltpeter-") && block.Code.Domain == "game")
+                        {
+                            int rel = y - probeY + 1;
+                            string band = rel > 0 ? "saltpeter over the floor" : rel >= -(WorldGeometry.ShaftDepth + 41) ? "saltpeter in the cave band" : "saltpeter under the band";
+                            counts["saltpeter"] = counts.GetValueOrDefault("saltpeter") + 1;
+                            counts[band] = counts.GetValueOrDefault(band) + 1;
+                            saltLow = Math.Min(saltLow, rel);
+                            saltHigh = Math.Max(saltHigh, rel);
+                            continue;
+                        }
                         if (!path.StartsWith("ore-") && !path.StartsWith("looseores-")) continue;
                         total++;
                         string family = path.StartsWith("ore-borax") ? "borax" : "other";
                         counts[family] = counts.GetValueOrDefault(family) + 1;
                         if (family == "borax") counts[path] = counts.GetValueOrDefault(path) + 1;
                     }
+        counts.TryAdd("saltpeter", 0);
         string line = $"smalltest ore: Level {levelText}, {spots.Length} sites of radius {radius}, layout version {layout.Version}: rock {rock}, ore {total}; "
-            + string.Join(", ", counts.Select(k => $"{k.Key} {k.Value}"));
+            + string.Join(", ", counts.Select(k => $"{k.Key} {k.Value}"))
+            + (saltHigh >= saltLow ? $" (saltpeter from {saltLow} to {saltHigh} against the floor)" : "");
         sapi.Logger.Notification("[backrooms] " + line);
         return TextCommandResult.Success(line);
     }

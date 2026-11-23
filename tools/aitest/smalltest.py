@@ -5,6 +5,7 @@
 Starts a dedicated server on a fresh world (layout version --layout, default the current one) and prints:
 - the average drops of the icebox, washer, dryer, torn supply box and emptied crate over many rolls (`/backrooms classdrops`);
 - Level 8's ore round some spots (`/backrooms smalltest ore`): borax in a version 16 world, none (vanilla's only) in a version 15 one;
+  and the saltpeter crust on its caves' rock in a version 18 world, none in or over its cave band before (vanilla's lies far under it);
 - a bowl or jug of each vanilla liquid drunk through the game's own code by a straw dummy (`/backrooms smalltest sip`).
 """
 import argparse
@@ -44,7 +45,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mods", required=True)
     ap.add_argument("--port", type=int, default=43280)
-    ap.add_argument("--layout", type=int, default=0, help="layout version of the new world (passed as backroomsLayoutVersion; 0 = the build's CurrentVersion): 15 for a world without borax ore, 16 for one with")
+    ap.add_argument("--layout", type=int, default=0, help="layout version of the new world (passed as backroomsLayoutVersion; 0 = the build's CurrentVersion): 15 for a world without borax ore, 16 for one with; 17 for one without the saltpeter crust, 18 for one with")
     ap.add_argument("--washers", type=int, default=600)
     ap.add_argument("--skip-ore", action="store_true")
     ap.add_argument("--only-ore", action="store_true")
@@ -82,6 +83,12 @@ def main():
                     fails.append("ore: no borax in Level 8 of a layout %s world" % v.group(1))
                 elif int(v.group(1)) < 16 and borax > 0:
                     fails.append("ore: %d borax in Level 8 of a layout %s world" % (borax, v.group(1)))
+                # The saltpeter crust in (and over) the cave band comes with layout 18 and not before
+                crust = sum(int(c) for c in re.findall(r"saltpeter (?:in the cave band|over the floor) (\d+)", ore))
+                if int(v.group(1)) >= 18 and crust == 0:
+                    fails.append("ore: no saltpeter crust in Level 8's caves of a layout %s world" % v.group(1))
+                elif int(v.group(1)) < 18 and crust > 0:
+                    fails.append("ore: %d saltpeter in Level 8's caves of a layout %s world" % (crust, v.group(1)))
         if a.only_ore:
             for f in fails:
                 print("FAIL:", f)

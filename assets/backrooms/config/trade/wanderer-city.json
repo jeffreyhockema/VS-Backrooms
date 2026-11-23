@@ -4,7 +4,7 @@
 		"var": 6
 	},
 	"selling": {
-		"maxItems": 8,
+		"maxItems": 9,
 		"list": [
 			{
 				"code": "game:gear-temporal",
@@ -147,6 +147,19 @@
 				"price": {
 					"avg": 2,
 					"var": 0.5
+				}
+			},
+			{
+				"code": "game:saltpeter",
+				"type": "item",
+				"stacksize": 4,
+				"stock": {
+					"avg": 2,
+					"var": 0.5
+				},
+				"price": {
+					"avg": 3,
+					"var": 0.75
 				}
 			}
 		]

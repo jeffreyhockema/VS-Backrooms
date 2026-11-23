@@ -1,19 +1,23 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Vintagestory.API.Common;
 
 namespace Backrooms.Worldgen;
 
 /// <summary>
 /// The living detail of Level 8's caves and Level 7's sea, all vanilla blocks. Level 8: speleothems tapering from a
 /// thick root to a thin tip, hanging lichen, bracket fungi on the walls, a few rare colonies of glowworms in the
-/// biggest chambers, cave-ins of loose boulders and larger crystal clusters deep down. Level 7: waterweed in the
+/// biggest chambers, cave-ins of loose boulders, larger crystal clusters deep down and (from layout version 18) a crust
+/// of saltpeter on the rock of some dry stretches. Level 7: waterweed in the
 /// shallows, a dead reef among the kelp of the twilight zone, shells on the islands' rims.
 /// Every choice is made from a hash of where it is, so it agrees from block to block and from chunk to chunk.
 /// </summary>
 public sealed partial class WorldGenerator
 {
     private const ulong SaltSpeleoDown = 0xC410, SaltSpeleoUp = 0xC411, SaltSpeleoDensity = 0xC412, SaltGlowColony = 0xC413,
-        SaltGlowSlot = 0xC414, SaltLichen = 0xC415, SaltFungus = 0xC416, SaltRubble = 0xC417, SaltCrystalKind = 0xC418, SaltGlowcap = 0xC419;
+        SaltGlowSlot = 0xC414, SaltLichen = 0xC415, SaltFungus = 0xC416, SaltRubble = 0xC417, SaltCrystalKind = 0xC418, SaltGlowcap = 0xC419,
+        SaltCrust = 0xC41A;
     private const ulong SaltShallows = 0x7C10, SaltReef = 0x7C11, SaltShore = 0x7C12;
 
     /// <summary>How far up or down a speleothem span is looked for; spans taller than this never need clamping.</summary>
@@ -27,6 +31,11 @@ public sealed partial class WorldGenerator
     private readonly int[,] lichenIds = new int[2, 4]; // oldmans, lace; top, segment, bottom, short
     private readonly int[,] fungusIds = new int[3, 4]; // tinderhoof, dryadsaddle, whiteoyster; facing the wall N, E, S, W
     private int[] bigCrystalUpIds = Array.Empty<int>(), bigCrystalDownIds = Array.Empty<int>();
+    // Vanilla's saltpeter coating, by the faces of the block it lies on (bits: 1 north, 2 east, 4 south, 8 west, 16 up, 32 down); 0 where none
+    private readonly int[] crustIds = new int[64];
+    // The strata it forms on: the soft, porous ones (limestone, sandstone, chalk, claystone, halite)
+    private bool[] crustStrata = Array.Empty<bool>();
+    private static readonly HashSet<string> CrustRocks = new() { "limestone", "sandstone", "chalk", "claystone", "halite" };
 
     // Level 7
     private int[] seagrassIds = Array.Empty<int>(), lowWeedIds = Array.Empty<int>(), deadCoralIds = Array.Empty<int>(), shellIds = Array.Empty<int>();
@@ -68,6 +77,14 @@ public sealed partial class WorldGenerator
             }
         bigCrystalUpIds = up.ToArray();
         bigCrystalDownIds = down.ToArray();
+        // A coating block's code names the faces it covers, letters in no fixed order (saltpeter-nwd, saltpeter-esd...)
+        foreach (Block block in api.World.SearchBlocks(new AssetLocation("game", "saltpeter-*")))
+        {
+            int mask = 0;
+            foreach (char c in block.Code.Path.Substring("saltpeter-".Length)) mask |= CrustFace(c);
+            if (mask > 0 && mask < 64) crustIds[mask] = block.BlockId;
+        }
+        crustStrata = strata.Select(CrustRocks.Contains).ToArray();
 
         seagrassIds = Present("game:aquatic-seagrass-green-section", "game:aquatic-seagrass-yellow-section",
             "game:aquatic-seagrass-orange-section", "game:aquatic-seagrass-red-section");
@@ -85,7 +102,8 @@ public sealed partial class WorldGenerator
         shellIds = Present(shells.ToArray());
         shoreBoulderId = OptionalId("game:looseboulders-basalt-free");
         int missing = (seagrassIds.Length < 4 ? 1 : 0) + (lowWeedIds.Length < 3 ? 1 : 0) + (deadCoralIds.Length < 15 ? 1 : 0) + (bigCrystalUpIds.Length < 16 ? 1 : 0)
-            + (glowBaseIds[0] == 0 || glowEndIds[1] == 0 ? 1 : 0) + (lichenIds[1, 3] == 0 ? 1 : 0) + (fungusIds[2, 3] == 0 ? 1 : 0) + (seaweedTopId == 0 ? 1 : 0);
+            + (glowBaseIds[0] == 0 || glowEndIds[1] == 0 ? 1 : 0) + (lichenIds[1, 3] == 0 ? 1 : 0) + (fungusIds[2, 3] == 0 ? 1 : 0) + (seaweedTopId == 0 ? 1 : 0)
+            + (crustIds[63] == 0 ? 1 : 0);
         if (missing > 0) api.Logger.Warning("[backrooms] {0} groups of vanilla cave and sea blocks are missing; Levels 7 and 8 will be barer", missing);
     }
 
@@ -347,6 +365,32 @@ public sealed partial class WorldGenerator
     {
         int mx = Hashing.FloorDiv(gx, WorldLayout.MacroSize), mz = Hashing.FloorDiv(gz, WorldLayout.MacroSize);
         return Macro(mx, mz)[WorldLayout.TileIndex(gx - mx * WorldLayout.MacroSize, gz - mz * WorldLayout.MacroSize)];
+    }
+
+    private static int CrustFace(char c) => c switch { 'n' => 1, 'e' => 2, 's' => 4, 'w' => 8, 'u' => 16, 'd' => 32, _ => 64 };
+
+    /// <summary>
+    /// From layout version 18, saltpeter (vanilla's coating block; vanilla's own deposits lay it only in the deep caves
+    /// some 150 to 190 blocks under Level 8's floor, out of anyone's reach) crusting the rock of an open cave
+    /// block of Level 8 off the road: in some dry stretches (none where the bracket fungi grow, nor down among the
+    /// flooded pockets or by tar), on the soft strata, coating whichever of the block's six faces are rock. -1 where none is.
+    /// </summary>
+    private int SaltpeterCrust(CaveColumn col, int gx, int y, int gz, int rel)
+    {
+        if (rel < -18 || col.Tar || crustIds[63] == 0) return -1;
+        if (ColNoise(ref col.CrustNoise, gx / 40.0, gz / 40.0, SaltCrust) < 0.55) return -1;
+        if (ColNoise(ref col.FungusNoise, gx / 20.0, gz / 20.0, SaltFungus + 1) >= 0.2) return -1;
+        if (!crustStrata[StratumAt(col, gx, y, gz, out _, out _)]) return -1;
+        if (Hashing.Unit(Hashing.Hash(seed, gx, gz, SaltCrust + 1 + (ulong)(y & 1023))) > 0.5) return -1;
+        int mask = 0;
+        for (int side = 0; side < 4; side++) // north, east, south, west
+        {
+            int nx = gx + (side == 1 ? 1 : side == 3 ? -1 : 0), nz = gz + (side == 2 ? 1 : side == 0 ? -1 : 0);
+            if (SolidRock(nx, y, nz, rel)) mask |= 1 << side;
+        }
+        if (!col.IsCave(y + 1)) mask |= 16;
+        if (!col.IsCave(y - 1)) mask |= 32;
+        return mask == 0 || crustIds[mask] == 0 ? -1 : crustIds[mask];
     }
 
     /// <summary>A large crystal cluster deep down, on the floor or hanging from the ceiling, by its spot.</summary>
