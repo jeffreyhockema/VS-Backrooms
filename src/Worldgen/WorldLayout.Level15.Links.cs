@@ -21,7 +21,9 @@ namespace Backrooms.Worldgen;
 /// <item><b>Where those come out</b>: in a lit main hall, beside one of the reinforced doors in the halls' walls that do not
 /// open (one in most wings: <see cref="L15Plan.HasSealed"/>).</item>
 /// <item><b>Out</b> (Fandom; all one-way, and rare: one wing in about sixty-four has each, and from layout 16's balance (every world: ExpVersion) one in
-/// 256 the pane and the stairs, the ways deeper): a control room whose ESCAPE panel works (pressed, the locked gateway in the
+/// 256 the pane and the stairs, the ways deeper; from layout version 18 half as many again of each, and where no lit control
+/// room has an ESCAPE panel one of their screens is one, so about twice as many are placed: <see cref="L15ExitShare"/>): a
+/// control room whose ESCAPE panel works (pressed, the locked gateway in the
 /// room's side wall rolls up onto the dark, and through it is Level 3); a machine room's pane of thick glass with a street's
 /// orange light behind it (broken, or climbed through once broken: Level 11); an office out of place, Level 4's carpet and
 /// filing cabinets, with a staircase going down through its floor (Level 4).</item>
@@ -41,9 +43,18 @@ public sealed partial class WorldLayout
     /// <summary>
     /// How often: a square of the fields has a wall (if one fits: about half do); a cell of Level 3 has a door to Level 15;
     /// a wing of Level 15 has a way out (each of the three a third of it; from layout 16's balance (every world: ExpVersion) the pane and the stairs a
-    /// quarter of their third: <see cref="L15PlaceExit"/>).
+    /// quarter of their third: <see cref="L15PlaceExit"/>; from layout version 18 half as much again: <see cref="L15ExitShare"/>).
     /// </summary>
     private const double L15WallChance = 0.5, L15Door3Chance = 1 / 1500.0, L15ExitChance = 3 / 64.0;
+
+    /// <summary>
+    /// The share of wings that roll a way out in this world: <see cref="L15ExitChance"/>, and from layout version 18 half as
+    /// much again (a player searched two or three hours and found none, 2026-11-23). With the ESCAPE panel that is always found
+    /// from 18 (<see cref="L15PlaceEscape"/>; before it a third of the wings drawn for one had no panel to work) about twice
+    /// as many ways out are placed: tools/mapgen 15links. The mix stays: each kind a third of the roll, the two ways deeper a
+    /// quarter of their third.
+    /// </summary>
+    private double L15ExitShare => Version >= 18 ? L15ExitChance * 1.5 : L15ExitChance;
 
     /// <summary>A white wall's dress (<see cref="Tile.Detail"/> of a <see cref="Unders.L15Wall10"/> tile): a steel pilaster, a door's lit jamb.</summary>
     public const byte L15WallPilasterBit = 1, L15WallJambBit = 2;
@@ -287,25 +298,36 @@ public sealed partial class WorldLayout
         L14PlaceMedDoor(plan);
     }
 
-    /// <summary>Now and then a way out of the wing.</summary>
-    private void L15PlaceExit(L15Plan plan)
+    /// <summary>
+    /// The way out a wing is drawn for (<see cref="L15ExitEscape"/> ...), by its hash alone, or <see cref="L15ExitNone"/>: it
+    /// may find no room for it (<see cref="L15Plan.Exit"/> says whether it did). Cheap, so the notes can look far
+    /// (<see cref="NearestL15WayOut"/>) and build only the wings drawn for one.
+    /// </summary>
+    public byte L15ExitDrawn(int hx, int hz)
     {
-        ulong h = Hashing.Hash(seed, plan.Hx, plan.Hz, SaltL15Exit);
-        double r = Hashing.Unit(h);
-        if (r >= L15ExitChance) return;
-        var rng = new Rng(Hashing.Hash(seed, plan.Hx, plan.Hz, SaltL15ExitPick));
+        double r = Hashing.Unit(Hashing.Hash(seed, hx, hz, SaltL15Exit)), chance = L15ExitShare;
+        if (r >= chance) return L15ExitNone;
         // The middle of the region stays as it was (where people are put down): no way out within a wing or so of it
-        var (cx, cz) = plan.World(60, 60);
-        if (Math.Abs(cx - L15CentreX * MacroSize) < 200 && Math.Abs(cz - L15CentreZ * MacroSize) < 200) return;
-        int kind = (int)(r / L15ExitChance * 3);
+        int cx = hx * L15Period + 7 + 60, cz = hz * L15Period + 7 + 60;
+        if (Math.Abs(cx - L15CentreX * MacroSize) < 200 && Math.Abs(cz - L15CentreZ * MacroSize) < 200) return L15ExitNone;
+        int kind = (int)(r / chance * 3);
         // From layout 16's balance (every world: ExpVersion) the two ways deeper (the pane to Level 11, the office stairs to Level 4) are a quarter as
         // common, the ESCAPE gateway back to Level 3 as it was (the progression rule, decision 20): of the wings that roll a
         // pane or stairs, only the lowest quarter of the roll keeps it, so the kept ones are the same wings
-        if (ExpVersion >= 16 && kind >= 1 && r / L15ExitChance * 3 - kind >= 0.25) return;
+        if (ExpVersion >= 16 && kind >= 1 && r / chance * 3 - kind >= 0.25) return L15ExitNone;
+        return (byte)(kind + 1);
+    }
+
+    /// <summary>Now and then a way out of the wing.</summary>
+    private void L15PlaceExit(L15Plan plan)
+    {
+        byte kind = L15ExitDrawn(plan.Hx, plan.Hz);
+        if (kind == L15ExitNone) return;
+        var rng = new Rng(Hashing.Hash(seed, plan.Hx, plan.Hz, SaltL15ExitPick));
         switch (kind)
         {
-            case 0: L15PlaceEscape(plan, ref rng); break;
-            case 1: L15PlaceWindow(plan, ref rng); break;
+            case L15ExitEscape: L15PlaceEscape(plan, ref rng); break;
+            case L15ExitWindow: L15PlaceWindow(plan, ref rng); break;
             default: L15PlaceOffice(plan, ref rng); break;
         }
     }
@@ -380,20 +402,38 @@ public sealed partial class WorldLayout
 
     /// <summary>
     /// A lit control room's ESCAPE panel that works, and the locked gateway it opens: two tiles of a side wall (or the back
-    /// wall), where it can be with more wall behind them (a service passage's), so the gateway is a deep doorway.
+    /// wall), where it can be with more wall behind them (a service passage's), so the gateway is a deep doorway. From layout
+    /// version 18, where no lit control room has an ESCAPE panel (a third of the wings drawn for one), one of their display
+    /// wall's screens (a display, a radar, a view) is one.
     /// </summary>
     private void L15PlaceEscape(L15Plan plan, ref Rng rng)
     {
         var panels = new List<(int A, int B)>();
+        bool InLitControl(in Tile t, int a, int b)
+        {
+            var (dx, dz) = FacingStep(t.Pier);
+            Tile inside = plan.AtAB(a + dx, b + dz);
+            return inside.Kind == TileKind.Floor && L15ZoneOf(inside) == L15Zone.Control && !L15IsDark(inside);
+        }
         for (int b = 0; b < L15WingSize; b++)
             for (int a = 0; a < L15WingSize; a++)
             {
                 Tile t = plan.AtAB(a, b);
                 if (t.Kind != TileKind.Wall || t.Detail != L15WallEscape || t.Under != 0) continue;
-                var (dx, dz) = FacingStep(t.Pier);
-                Tile inside = plan.AtAB(a + dx, b + dz);
-                if (inside.Kind == TileKind.Floor && L15ZoneOf(inside) == L15Zone.Control && !L15IsDark(inside)) panels.Add((a, b));
+                if (InLitControl(t, a, b)) panels.Add((a, b));
             }
+        bool screens = false;
+        if (panels.Count == 0 && Version >= 18)
+        {
+            for (int b = 0; b < L15WingSize; b++)
+                for (int a = 0; a < L15WingSize; a++)
+                {
+                    Tile t = plan.AtAB(a, b);
+                    if (t.Kind != TileKind.Wall || t.Detail is not (L15WallDisplay or L15WallRadar or L15WallView) || t.Under != 0) continue;
+                    if (InLitControl(t, a, b)) panels.Add((a, b));
+                }
+            screens = true;
+        }
         // (Each in turn from one picked by hash, until one has room for its gateway)
         int start = panels.Count == 0 ? 0 : rng.Range(0, panels.Count - 1);
         for (int n = 0; n < panels.Count; n++)
@@ -404,6 +444,12 @@ public sealed partial class WorldLayout
             var room = L15RoomRound(plan, pa + dx, pb + dz);
             if (!L15PlanInLevel(plan, room.X0 - 1, room.Z0 - 1, room.X1 + 1, room.Z1 + 1)) continue;
             if (L15FindGateway(plan, room, panel.Pier) is not { } gate) continue;
+            if (screens)
+            {
+                // (The screen made an ESCAPE panel: it has no view of its own)
+                plan.AtAB(pa, pb).Detail = L15WallEscape;
+                plan.AtAB(pa, pb).Stack = 0;
+            }
             plan.AtAB(pa, pb).Under = Unders.L15Escape;
             var (sx, sz) = L15Along(gate.Face);
             for (int i = 0; i < 2; i++)

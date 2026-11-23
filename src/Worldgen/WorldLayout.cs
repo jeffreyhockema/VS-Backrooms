@@ -539,7 +539,7 @@ public sealed partial class WorldLayout
     /// tunnel's mouth, two tiles to the side, not in front of it, where its rope ladder was in a diver's way (AddSunkenRoom).</item>
     /// </list>
     /// </summary>
-    public const int CurrentVersion = 17;
+    public const int CurrentVersion = 18;
 
     /// <summary>The layout version this world was made with (see <see cref="CurrentVersion"/>).</summary>
     public readonly int Version;

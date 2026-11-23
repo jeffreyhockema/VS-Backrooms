@@ -322,7 +322,7 @@ static partial class LevelModes
         const int P = WorldLayout.L15Period, rings = 14;
         int cx = layout.L15CentreX * 32 + 16, cz = layout.L15CentreZ * 32 + 16;
         int hcx = Hashing.FloorDiv(cx, P), hcz = Hashing.FloorDiv(cz, P);
-        int wings = 0, sealedDoors = 0;
+        int wings = 0, sealedDoors = 0, medDoors = 0;
         var exits = new SortedDictionary<int, List<(double D, int X, int Z, int Hx, int Hz)>>();
         for (int hz = hcz - rings; hz <= hcz + rings; hz++)
             for (int hx = hcx - rings; hx <= hcx + rings; hx++)
@@ -332,6 +332,7 @@ static partial class LevelModes
                 if (layout.LevelAt(WorldLayout.MacroOf(wx), WorldLayout.MacroOf(wz)) != WorldLayout.Level15) continue;
                 wings++;
                 if (plan.HasSealed) sealedDoors++;
+                if (layout.L14MedDoorIn(hx, hz) is { } med && WorldLayout.IsL14MedDoor(layout.TileAt(med.X, med.Z))) medDoors++;
                 if (plan.Exit == 0) continue;
                 var (x, z) = plan.World(plan.ExitA, plan.ExitB);
                 if (!exits.TryGetValue(plan.Exit, out var list)) exits[plan.Exit] = list = new();
@@ -346,9 +347,45 @@ static partial class LevelModes
             Console.WriteLine($"  {names[kind]}: {list.Count}, one per {a15 / list.Count:0.00} km2 ({list.Count * 100.0 / Math.Max(1, wings):0.0}% of wings)");
             foreach (var (d, x, z, hx, hz) in list.Take(4)) Console.WriteLine($"    {x},{z} (wing {hx},{hz}), {d:0} blocks from the middle");
         }
+        int ways = exits.Values.Sum(l => l.Count) + medDoors;
+        Console.WriteLine($"  MEDICAL CENTER doors (to 14): {medDoors}; ways out in all {ways}, one wing in {wings / (double)Math.Max(1, ways):0}");
         int found = 0;
-        for (ulong key = 1; key <= 40; key++) if (layout.L15SealedArrival(key * 7919UL) is { } a && layout.TileAt(a.X, a.Z).Level == WorldLayout.Level15) found++;
+        var arrivals = new List<(int X, int Z)>();
+        for (ulong key = 1; key <= 40; key++)
+            if (layout.L15SealedArrival(key * 7919UL) is { } a && layout.TileAt(a.X, a.Z).Level == WorldLayout.Level15) { found++; arrivals.Add(a); }
         Console.WriteLine($"  arrivals beside a door that does not open: {found}/40");
+        // What a note read marks (MarkResolver's Level 15 door, 1500 blocks; the ESCAPE notice's, ESCAPE panels only): from those
+        // arrivals, and from a main hall beside each of 40 wings picked across the middle, on a layout of its own (as the
+        // notes' worker has: nothing built yet)
+        var spots = new List<(string Where, List<(int X, int Z)> At)> { ("arrivals", arrivals), ("halls", new List<(int X, int Z)>()) };
+        var pick = new Rng((ulong)long.Parse(args[0]) ^ 0x15A0);
+        while (spots[1].At.Count < 40)
+        {
+            int hx = hcx + pick.Range(-rings, rings), hz = hcz + pick.Range(-rings, rings), hx3 = hx * P + 3, hz60 = hz * P + 60;
+            if (layout.TileAt(hx3, hz60).Level == WorldLayout.Level15) spots[1].At.Add((hx3, hz60));
+        }
+        var fresh = new WorldLayout(long.Parse(args[0]), smx, smz, layout.Version);
+        foreach (var (where, at) in spots)
+            foreach (bool escapeOnly in new[] { false, true })
+            {
+                var dists = new List<double>();
+                var to = new SortedDictionary<int, int>();
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                long slowest = 0;
+                foreach (var (ax, az) in at)
+                {
+                    long t0 = watch.ElapsedMilliseconds;
+                    var w = fresh.NearestL15WayOut(ax, az, 1500, escapeOnly);
+                    slowest = Math.Max(slowest, watch.ElapsedMilliseconds - t0);
+                    if (w is not { } way) continue;
+                    dists.Add(Math.Sqrt((double)(way.X - ax) * (way.X - ax) + (double)(way.Z - az) * (way.Z - az)));
+                    to[way.To] = to.GetValueOrDefault(way.To) + 1;
+                }
+                dists.Sort();
+                string median = dists.Count > 0 ? $"{dists[dists.Count / 2]:0}" : "-";
+                Console.WriteLine($"  a note's mark from {at.Count} {where} ({(escapeOnly ? "ESCAPE panels" : "any way out")}): {dists.Count} within 1500 blocks, median {median}, furthest {(dists.Count > 0 ? dists[^1] : 0):0}; to "
+                    + string.Join(", ", to.Select(p => $"{WorldLayout.DisplayNumber(p.Key)} x{p.Value}")) + $"; {watch.ElapsedMilliseconds / Math.Max(1, at.Count)} ms a search, slowest {slowest}");
+            }
         // Through each: the nearest of every kind, gone through in the network (as the game does), where it puts you down
         var net = new Backrooms.Thresholds.ThresholdNetwork(layout, new WorldGeometry(256), long.Parse(args[0]));
         int tripsBad = 0;

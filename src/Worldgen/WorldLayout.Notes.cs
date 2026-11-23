@@ -139,6 +139,52 @@ public sealed partial class WorldLayout
         return null;
     }
 
+    /// <summary>
+    /// The nearest way out of Level 15 that is there (an ESCAPE panel that works, the orange pane, an office's first step
+    /// down, a MEDICAL CENTER door), within <paramref name="radius"/> blocks, and the level it leads to (3, 11, 4, or
+    /// <see cref="Level14"/>); only ESCAPE panels if <paramref name="escapeOnly"/>. Wing by wing outward, building only the
+    /// wings whose hash draws them for one (<see cref="L15ExitDrawn"/>, <see cref="L14MedWingDrawn"/>): one in twenty-five
+    /// or fewer, so it can look a long way. Layout only (worker-thread safe on a layout of its own). Reads each world's own rates.
+    /// </summary>
+    public (int X, int Z, int To)? NearestL15WayOut(int gx, int gz, int radius, bool escapeOnly, Func<int, int, bool> skip = null)
+    {
+        int hx0 = Hashing.FloorDiv(gx, L15Period), hz0 = Hashing.FloorDiv(gz, L15Period), rings = radius / L15Period + 1;
+        (int X, int Z, int To)? best = null;
+        long bestD = (long)radius * radius + 1;
+        void Consider(int x, int z, int to)
+        {
+            long d = (long)(x - gx) * (x - gx) + (long)(z - gz) * (z - gz);
+            if (d >= bestD || skip != null && skip(x, z)) return;
+            bestD = d;
+            best = (x, z, to);
+        }
+        for (int r = 0; r <= rings; r++)
+        {
+            // (A wing r rings out is at least r - 1 wings away)
+            if (best != null && (long)(r - 1) * L15Period * (r - 1) * L15Period > bestD) break;
+            for (int j = -r; j <= r; j++)
+                for (int i = -r; i <= r; i++)
+                {
+                    if (Math.Max(Math.Abs(i), Math.Abs(j)) != r) continue;
+                    int hx = hx0 + i, hz = hz0 + j;
+                    byte kind = L15ExitDrawn(hx, hz);
+                    if (kind != L15ExitNone && (!escapeOnly || kind == L15ExitEscape))
+                    {
+                        L15Plan plan = L15PlanOf(hx, hz);
+                        if (plan.Exit == kind)
+                        {
+                            var (x, z) = plan.World(plan.ExitA, plan.ExitB);
+                            Tile t = TileAt(x, z);
+                            ushort under = kind switch { L15ExitEscape => Unders.L15Escape, L15ExitWindow => Unders.L15Window, _ => Unders.L15Stairs };
+                            if (t.Level == Level15 && t.Under == under) Consider(x, z, kind switch { L15ExitEscape => 3, L15ExitWindow => 11, _ => 4 });
+                        }
+                    }
+                    if (!escapeOnly && L14MedDoorIn(hx, hz) is { } d && IsL14MedDoor(TileAt(d.X, d.Z))) Consider(d.X, d.Z, Level14);
+                }
+        }
+        return best;
+    }
+
     /// <summary>The nearest stretch of barn wall in Level 10 that isn't quite there (the way into the city).</summary>
     public (int X, int Z)? NearestBarnWall(int gx, int gz, int radius, Func<int, int, bool> skip = null)
     {

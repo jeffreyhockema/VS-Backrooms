@@ -102,8 +102,18 @@ public sealed class MarkResolver
                 break;
             }
             case "way":
-                at = (slow ? layout.NearestThreshold(x, z, level, 320 * k, skip) : null) ?? (world ? NearestThresholdBlock(x, z, level, 96 * k, skip) : Defer(ref defer, MarkDefer.World));
-                title = Lang.Get("backrooms:waypoint-note-way");
+                if (level == WorldLayout.Level15)
+                {
+                    // (Level 15's threshold blocks nearby are the doors that do not open: its own ways out instead, as for a door)
+                    var l15 = slow ? L15WayOut(x, z, L15WayOutReach * k, false, skip) : null;
+                    at = l15?.At;
+                    title = l15?.Title;
+                }
+                else
+                {
+                    at = (slow ? layout.NearestThreshold(x, z, level, 320 * k, skip) : null) ?? (world ? NearestThresholdBlock(x, z, level, 96 * k, skip) : Defer(ref defer, MarkDefer.World));
+                    title = Lang.Get("backrooms:waypoint-note-way");
+                }
                 icon = "spiral";
                 ps = "way";
                 break;
@@ -178,6 +188,16 @@ public sealed class MarkResolver
                 icon = "spiral";
                 ps = "way";
                 break;
+            case "l15escape":
+            {
+                // (Level 15: the nearest ESCAPE panel that works; the M.E.G. notice about them, 2026-11-23)
+                var way = level == WorldLayout.Level15 && search != MarkSearch.World ? L15WayOut(x, z, L15WayOutReach * k, true, skip) : null;
+                at = way?.At;
+                title = way?.Title;
+                icon = "spiral";
+                ps = "way";
+                break;
+            }
             case "party":
                 at = level == WorldLayout.FunLevel ? layout.NearestParty(x, z, 320, skip) : null;
                 title = Lang.Get("backrooms:waypoint-note-party");
@@ -259,6 +279,17 @@ public sealed class MarkResolver
                 }
                 break;
             }
+            case WorldLayout.Level15:
+            {
+                // The nearest way out that is there, from the layout alone (they are rare: one wing in twenty-five or fewer has
+                // one, in a room of it, 2026-11-23); nothing if none is within reach (the halls' threshold blocks nearby are the
+                // doors that do not open, so no fallback to them)
+                searchedWays = true;
+                if (search == MarkSearch.World) return null;
+                var way = L15WayOut(x, z, L15WayOutReach, false, skip);
+                title = way?.Title;
+                return way?.At;
+            }
             case WorldLayout.Level188:
             {
                 // The nearest fire exit (one per upper storey, at the corridor's bends), counting the storeys between
@@ -283,6 +314,23 @@ public sealed class MarkResolver
         searchedWays = true;
         return (search != MarkSearch.World ? layout.NearestThreshold(x, z, level, 320, skip) : null)
             ?? (search != MarkSearch.Layout ? NearestThresholdBlock(x, z, level, 128, skip) : Defer(ref defer, MarkDefer.World));
+    }
+
+    /// <summary>
+    /// How far (blocks) a note in Level 15 looks for the nearest way out (doubled for a folded note). The halls have few:
+    /// from layout version 18 about one wing in twenty-five, one in forty-five before. From a main hall the nearest is a
+    /// median 270 to 450 blocks off and at most about 1100: found within 1500 from every one of 40 arrivals and 40 halls of
+    /// seeds 12345, 777 and 4242 at layouts 17 and 18 (tools/mapgen 15links). Only the wings drawn for one are built
+    /// (WorldLayout.NearestL15WayOut), a few milliseconds a search.
+    /// </summary>
+    private const int L15WayOutReach = 1500;
+
+    /// <summary>Level 15's nearest way out (<see cref="WorldLayout.NearestL15WayOut"/>) and its waypoint's title, or null.</summary>
+    private ((int X, int Z) At, string Title)? L15WayOut(int x, int z, int radius, bool escapeOnly, System.Func<int, int, bool> skip)
+    {
+        if (layout.NearestL15WayOut(x, z, radius, escapeOnly, skip) is not { } w) return null;
+        string key = w.To switch { 3 => "l15escape", 11 => "l15pane", 4 => "l15stairs", _ => "l15medical" };
+        return ((w.X, w.Z), Lang.Get("backrooms:waypoint-note-" + key));
     }
 
     /// <summary>

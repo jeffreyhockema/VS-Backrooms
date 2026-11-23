@@ -43,7 +43,7 @@ POOLROOMS, MOTION, RUN, FUN, END, HUB, L974, L3999, L188, SNACKROOMS = 12, 13, 1
 LEVEL_IDS = set(range(0, 12)) | {POOLROOMS, MOTION, RUN, FUN, END, HUB, L974, L3999, L188, SNACKROOMS}
 
 # What an entry may mark besides its paper's own mark (src/Notes/MarkResolver.cs)
-MARKS = {"door", "way", "cache", "refuge", "manila", "den", "manhole", "barnwall", "endexit", "hubdoor", "redroom", "party", "sunken", "l7circle", "l7cave"}
+MARKS = {"door", "way", "cache", "refuge", "manila", "den", "manhole", "barnwall", "endexit", "hubdoor", "redroom", "party", "sunken", "l7circle", "l7cave", "l15escape"}
 
 # The recurring writers (for the catalogue only; the signatures are part of each text)
 WRITERS = {
@@ -1262,7 +1262,7 @@ it before I saw it. Go round.
 M.E.G. FIELD NOTICE, UNCONFIRMED. In a few control rooms one panel on the display wall has its button lit, red, under
 the word ESCAPE, a green lamp beside it. Pressed, a locked security gateway in the same room rolls up onto dark. Two
 personnel who went through were later met in Level 3. One way. Every other ESCAPE panel is dead.
-— Field Team 9""", w="meg"),
+— Field Team 9""", mark="l15escape", w="meg"),
     E("l15-9", "An office", """
 Found an office in here. Carpet, filing cabinets, a desk, like somebody cut a piece out of Level 4 and set it down in
 the white. In the middle of it a staircase goes down through the floor. I went down it. I'm writing this in Level 4.
@@ -1731,6 +1731,10 @@ def write_lang():
         "waypoint-note-hubopen": "A carved door that opens (a note)",
         "waypoint-note-staffdoor": "STAFF ONLY: one in six opens (a note)",
         "waypoint-note-fireexit": "Fire exit to {0}, storey {1} (a note)",
+        "waypoint-note-l15escape": "ESCAPE panel: to Level 3 (a note)",
+        "waypoint-note-l15pane": "Orange glass: to Level 11 (a note)",
+        "waypoint-note-l15stairs": "Office stairs: to Level 4 (a note)",
+        "waypoint-note-l15medical": "MEDICAL CENTER: to Level 14 (a note)",
         "item-wanderernote-folded": "Wanderer's Note",
         "itemdesc-wanderernote-folded": "Folded small and kept dry, written in ink. Whoever wrote it meant it to last. Right-click to read it.",
         "block-loosenote-door": "Wanderer's Note (a way through)", "block-loosenote-way": "Wanderer's Note (a way out)",
