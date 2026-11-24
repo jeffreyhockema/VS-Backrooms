@@ -1,0 +1,28 @@
+description: A player's report (2026-11-23) that a Wretch lunged and lunged at them in carpet armour and did no harm until the cap and jerkin came off. The carpet set had no per-tier protection losses, which vanilla's armour code indexes for every blow, so it threw and the blow was lost (fixed in 0.701.3; the gate's generators stage now checks every armour item). A Wretch hunts the player at Level 1 in the carpet set, then with nothing on; the chat's damage log should show about 3.7 hp a blow in carpet and 6.2 bare (armourtest wretch 1), and the server log no "Exception while ticking".
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /backrooms director off
+  - cmd: /backrooms entitylog on
+  - cmd: /backrooms goto 1
+  - bot: wait 4000
+  - bot: ready 48
+  - cmd: /backrooms rig equip none
+  - cmd: /backrooms rig equip backrooms:armor-carpet-head,backrooms:armor-carpet-body,backrooms:armor-carpet-legs
+  - expect_chat: rig-equip pieces 3
+  - cmd: /gamemode survival
+  - cmd: /backrooms heal
+  - cmd: /backrooms encounter wretch hunt
+  - {expect_chat: "Lost 3.", timeout: 40}
+  - cmd: /backrooms clear 64
+  - cmd: /backrooms heal
+  - cmd: /gamemode creative
+  - cmd: /backrooms rig equip none
+  - cmd: /gamemode survival
+  - cmd: /backrooms encounter wretch hunt
+  - {expect_chat: "Lost 6.", timeout: 40}
+  - cmd: /backrooms clear 64
+  - cmd: /backrooms heal
+  - cmd: /gamemode creative
+  - expect_no_log: Exception while ticking

@@ -355,7 +355,11 @@ def carpet_armour():
     # (The jerkin hides less of the body than the leather set: its own element list)
     attrs["attachableToEntity"]["disableElementsByType"][bodies] = ["Waist", "hideupperarm", "ShirtFrontTile", "ShirtBackTile", "coatFrontTile",
                                                                   "coatBackTile", "shouldertextureFrontTile", "shouldertextureBackTile"]
-    attrs["protectionModifiers"] = {"relativeProtection": CARPET_RELATIVE, "flatDamageReduction": CARPET_FLAT, "protectionTier": 1}
+    # (The per-tier losses must be there: vanilla's armour code (ModSystemWearableStats.handleDamaged) indexes them for every
+    # blow of tier 1 or more, and without them it throws, so a blow that lands on the piece does nothing at all (a player's
+    # report, 2026-11-23: a Wretch could not hurt them in carpet). The jerkin's own, vanilla's defaultProtLoss)
+    attrs["protectionModifiers"] = {"relativeProtection": CARPET_RELATIVE, "flatDamageReduction": CARPET_FLAT, "protectionTier": 1,
+                                    "perTierRelativeProtectionLoss": [0.03, 0.15], "perTierFlatDamageReductionLoss": [0.1, 0.2]}
     attrs["statModifiers"] = dict(CARPET_STATS)
     data["creativeinventory"] = {"general": ["*"], "items": ["*"], "clothing": ["*"]}
     data["durability"] = CARPET_DURABILITY

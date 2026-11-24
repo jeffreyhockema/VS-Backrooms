@@ -86,7 +86,15 @@
 		"protectionModifiers": {
 			"relativeProtection": 0.4,
 			"flatDamageReduction": 0.25,
-			"protectionTier": 1
+			"protectionTier": 1,
+			"perTierRelativeProtectionLoss": [
+				0.03,
+				0.15
+			],
+			"perTierFlatDamageReductionLoss": [
+				0.1,
+				0.2
+			]
 		},
 		"statModifiers": {
 			"walkSpeed": -0.01,

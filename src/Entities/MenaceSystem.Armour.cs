@@ -104,6 +104,9 @@ public partial class MenaceSystem
     private static float AfterPiece(float damage, int damageTier, ProtectionModifiers p)
     {
         if (p == null) return damage;
+        // (Vanilla indexes both per-tier losses for any blow of tier 1 or more and throws without them, so the blow is lost:
+        // modelled as it plays, not with a default, which once hid carpet armour making its wearer unhurtable)
+        if (damageTier >= 1 && (p.PerTierFlatDamageReductionLoss == null || p.PerTierRelativeProtectionLoss == null)) return 0;
         float flat = p.FlatDamageReduction, relative = p.RelativeProtection;
         for (int i = 1; i <= damageTier; i++)
         {

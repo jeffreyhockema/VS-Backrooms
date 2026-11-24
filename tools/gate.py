@@ -247,9 +247,19 @@ def stage_generators(st, ctx):
     if git_status() != before:
         bad.append("the checks changed the tree")
         st.note("git status differs after the checks")
+    # Every armour item names both per-tier losses: vanilla's armour code indexes them for every blow and throws without
+    # them, so the blow does nothing (0.701.3: carpet armour made its wearer unhurtable)
+    unarmed = []
+    for path in glob.glob(os.path.join(REPO, "assets", "backrooms", "itemtypes", "**", "*.json"), recursive=True):
+        text = open(path, encoding="utf-8-sig").read()
+        if "protectionModifiers" in text and ("perTierRelativeProtectionLoss" not in text or "perTierFlatDamageReductionLoss" not in text):
+            unarmed.append(os.path.relpath(path, REPO))
+    st.note("armour items without both per-tier losses: %s" % (", ".join(unarmed) or "none"))
+    if unarmed:
+        bad.append("armour without per-tier losses (%s)" % ", ".join(unarmed))
     if bad:
         return FAIL, "failed: " + ", ".join(bad)
-    return PASS, "gen_guide, gen_notes, gen_dialogue --check clean"
+    return PASS, "gen_guide, gen_notes, gen_dialogue --check clean; every armour item has its per-tier losses"
 
 
 def _no_dup_hook(pairs):
