@@ -78,6 +78,15 @@ public class BackroomsModSystem : ModSystem
     private volatile float clientMangledFog;
     private long clientFogListener;
 
+    /// <summary>The watched attribute the server keeps each player's air temperature (the level's, before the Mangled's cold) in, for the client's climate.</summary>
+    public const string AirTempKey = "backrooms:airTemp";
+    // The client's copy: the temperature and where the player stood (read by the climate callback on any thread; a torn read is harmless)
+    private volatile float clientAirTemp = LobbyTemperature;
+    private volatile int clientAirX, clientAirY, clientAirZ;
+    private volatile bool clientAirKnown;
+    private float clientAirLogged = -1000f;
+    private const int ClientAirRadius = 24, ClientAirRadiusY = 16;
+
     // Run after the weather systems so our climate override has the final say
     public override double ExecuteOrder() => 1.0;
 
@@ -146,10 +155,36 @@ public class BackroomsModSystem : ModSystem
         // The world config arrives from the server after StartClientSide; resolve the world kind here, on the main
         // thread, so the climate callback (any thread) never reads the config's attribute tree
         api.Event.LevelFinalize += () => clientWorldKind = BackroomsWorld.IsBackroomsClimate(capi.World.Config) ? 1 : 2;
+        // (What the character dialog's environment tab reads: the client's own climate at the player, and the server's value it was sent)
+        api.ChatCommands.Create("bktemp").WithDescription("The air temperature this client sees where you stand, and the one the server sent")
+            .HandleWith(_ =>
+            {
+                var entity = capi.World.Player?.Entity;
+                if (entity == null) return TextCommandResult.Error("no player");
+                var climate = capi.World.BlockAccessor.GetClimateAt(entity.Pos.AsBlockPos, EnumGetClimateMode.NowValues);
+                string sent = entity.WatchedAttributes.HasAttribute(AirTempKey) ? entity.WatchedAttributes.GetFloat(AirTempKey).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "none";
+                string text = "bktemp client climate " + (climate?.Temperature ?? float.NaN).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " sent " + sent;
+                capi.Logger.Notification("[backrooms] " + text);
+                return TextCommandResult.Success(text);
+            });
         clientFogListener = api.Event.RegisterGameTickListener(_ =>
         {
             if (clientWorldKind != 1) return;
-            clientMangledFog = capi.World.Player?.Entity?.WatchedAttributes.GetFloat(Entities.MangledEvent.FogKey) ?? 0f;
+            var entity = capi.World.Player?.Entity;
+            clientMangledFog = entity?.WatchedAttributes.GetFloat(Entities.MangledEvent.FogKey) ?? 0f;
+            if (entity == null || !entity.WatchedAttributes.HasAttribute(AirTempKey)) return;
+            clientAirTemp = entity.WatchedAttributes.GetFloat(AirTempKey);
+            clientAirX = (int)Math.Floor(entity.Pos.X);
+            clientAirY = (int)Math.Floor(entity.Pos.Y);
+            clientAirZ = (int)Math.Floor(entity.Pos.Z);
+            clientAirKnown = true;
+            if (Math.Abs(clientAirTemp - clientAirLogged) >= 1f)
+            {
+                // (For the client rig, which reads the client log: what the client's climate says at the player against what the server sent)
+                clientAirLogged = clientAirTemp;
+                var here = capi.World.BlockAccessor.GetClimateAt(entity.Pos.AsBlockPos, EnumGetClimateMode.NowValues);
+                capi.Logger.Notification("[backrooms] air temperature: client climate {0:0.0}, sent {1:0.0}", here?.Temperature ?? float.NaN, clientAirTemp);
+            }
         }, 250);
     }
 
@@ -194,6 +229,8 @@ public class BackroomsModSystem : ModSystem
         generator = new WorldGenerator(sapi, layout);
         // (Last: the climate callbacks take the flag to mean that layout and generator exist)
         isBackroomsWorld = true;
+        // Each player's air temperature goes to their client (which has no layout), for its climate and the character dialog
+        sapi.Event.RegisterGameTickListener(PublishAirTemperatures, 250, 100);
 
         // Y coordinates on the HUD are shown relative to sea level, so this makes the Level 0 floor read as y=0
         sapi.WorldManager.SetSeaLevel(generator.Geometry.FloorY);
@@ -515,7 +552,27 @@ public class BackroomsModSystem : ModSystem
     private void OnGetClimateClient(ref ClimateCondition climate, BlockPos pos, EnumGetClimateMode mode, double totalDays)
     {
         // The client only uses climate for visuals; body temperature is worked out on the server
-        if (clientWorldKind == 1) ApplyIndoorClimate(climate, LobbyTemperature - Entities.MangledEvent.ColdDegrees * clientMangledFog);
+        if (clientWorldKind != 1) return;
+        // The server's air temperature at the player, for places round them; the lobby's elsewhere
+        float air = LobbyTemperature;
+        if (clientAirKnown && Math.Abs(pos.X - clientAirX) <= ClientAirRadius && Math.Abs(pos.Z - clientAirZ) <= ClientAirRadius && Math.Abs(pos.Y - clientAirY) <= ClientAirRadiusY)
+            air = clientAirTemp;
+        ApplyIndoorClimate(climate, air - Entities.MangledEvent.ColdDegrees * clientMangledFog);
+    }
+
+    private void PublishAirTemperatures(float dt)
+    {
+        WorldLayout layout = this.layout;
+        WorldGenerator generator = this.generator;
+        if (layout == null || generator == null) return;
+        foreach (IPlayer online in sapi.World.AllOnlinePlayers)
+        {
+            if (online.Entity is not { } entity) continue;
+            float temperature = layout.TemperatureAt((int)Math.Floor(entity.Pos.X), (int)Math.Floor(entity.Pos.Y), (int)Math.Floor(entity.Pos.Z), generator.Geometry.FloorY);
+            // (Only touched when it moves: it is synced to the client)
+            if (entity.WatchedAttributes.HasAttribute(AirTempKey) && Math.Abs(entity.WatchedAttributes.GetFloat(AirTempKey) - temperature) < 0.5f) continue;
+            entity.WatchedAttributes.SetFloat(AirTempKey, temperature);
+        }
     }
 
     private static void ApplyIndoorClimate(ClimateCondition climate, float temperature)

@@ -1,0 +1,25 @@
+description: The client shows the level's air temperature (the character dialog's environment tab reads the client climate), not the lobby's 22 degrees. For the Hub, Level 2 and Level 0, the server's air temperature at the player and what the client's climate returns (.bktemp) are reported.
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 0
+  - bot: wait 4000
+  - bot: ready 48
+  - cmd: /backrooms rig airtemp
+  - bot: wait 1500
+  - expect_log: "air temperature: client climate"
+  - cmd: /backrooms goto hub
+  - bot: wait 4000
+  - bot: ready 48
+  - cmd: /backrooms rig airtemp
+  - bot: wait 1500
+  - expect_log: "air temperature: client climate"
+  - cmd: /backrooms goto 2
+  - bot: wait 4000
+  - bot: ready 48
+  - cmd: /backrooms rig airtemp
+  - bot: wait 1500
+  - expect_log: "air temperature: client climate"
+  - expect_no_log: Unhandled exception

@@ -333,6 +333,14 @@ public class RigCommands : ModSystem
             case "sleep": return Sleep(player);
             case "face": return Face(player, arg);
             case "walk": return Walk(player, arg);
+            case "airtemp":
+            {
+                var layout = sapi.ModLoader.GetModSystem<Backrooms.Entities.MenaceSystem>()?.Layout;
+                if (layout == null) return TextCommandResult.Error("rig-error: not a Backrooms world");
+                var e = player.Entity;
+                float t = layout.TemperatureAt((int)Math.Floor(e.Pos.X), (int)Math.Floor(e.Pos.Y), (int)Math.Floor(e.Pos.Z), BackroomsWorld.CreateGeometry(sapi.World).FloorY);
+                return TextCommandResult.Success("rig-airtemp server " + t.ToString("0.0", CultureInfo.InvariantCulture));
+            }
             case "noise":
             {
                 // (A noise the player makes, as a broken block or a run would: what comes for it comes from afar. "<loudness>@<blocks>":
