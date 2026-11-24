@@ -139,7 +139,7 @@ public class ArsenalBridge : ModSystem
         string[] disabled = (tree["disabledGuns"] as StringArrayAttribute)?.value ?? Array.Empty<string>();
         string[] calibers = (tree["calibers"] as StringArrayAttribute)?.value ?? Array.Empty<string>();
         return new Info(bridge, tree.GetString("version", "?"), tree.GetBool("rustedLoot", true), tree.TryGetFloat("lootMult") ?? 1f,
-            new HashSet<string>(disabled.Select(s => s?.Trim().ToLowerInvariant()), StringComparer.Ordinal), tree.GetBool("corroded"), calibers);
+            new HashSet<string>(disabled.Select(s => s?.Trim().ToLowerInvariant()), StringComparer.Ordinal), tree.GetBool("corrodedAmmo", tree.GetBool("corroded")), calibers);
     }
 
     // ================= Noise =================
