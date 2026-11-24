@@ -420,6 +420,14 @@ Fountains, coolers, vending machines, seeps and carts give with {rightmouse}. Mo
 A [Level Key](item-backrooms:hub-key-l5) opens one door once, and is used up{{level:hub}}: its level's door in the Hub{{/level}}. Nowhere else does it open anything. The carved symbol on its bow is the one over its door. Each is found only in its own level: in sealed boxes and crates broken open there (likeliest at the heart of a den, behind a forced door, and in the level's worst places: Level 0's Red Rooms, Level 3's Sanctums and tunnels{{level:37}}, the Sanguine Reservoir{{/level}}{{level:94}}, the King's castle{{/level}}){{level:!}}, on the remains of runners in Level !{{/level}}{{level:end}}, in The End's desks and card catalogues{{/level}}. {{level:hub}}The M.E.G.'s wanderer in the Hub sells two at a time (30 to 45 rusty gears, only for levels someone has been to){{met:keymaster}}, and the Keymaster gives one{{/met}}.{{/level}} Levels 1 and 11 and the Snackrooms need none{{level:974}}; Kitty's House has a pink door instead{{/level}}{{level:188}}; Level 188 has a window{{/level}}.
 """)
 
+# Shown under the Salvage page only when Modern Arsenal is installed and new enough to answer the bridge (src/GuideSystem.cs Plain,
+# src/Entities/ArsenalBridge.cs): guns are relics here, washed in from elsewhere, and a shot is the loudest thing a player can do
+SALVAGE_ARSENAL = """
+**Guns (Modern Arsenal)**
+From Level 4 down, a cache now and then holds something from Modern Arsenal: a rusted gun, a rusted part, a handful of spent brass, a few corroded rounds, and the better guns only deeper. Nothing down here was made for them, and no one has found one that still works. At a Gunsmith Bench, found parts restore only the simpler iron guns; the rest need parts forged of steel. Corroded rounds misfire about one time in six. A shot is the loudest thing you can do: whatever hunts by sound hears it from far off, and comes for it. The 9th Road's camps now and then sell a repair kit, a lens or a few old rounds, dearly, and the road and the city buy spent brass. No one sells a gun.
+"""
+
+
 PAGES["food"] = ("Game Mechanic: Food and Water", """
 **Food and Water**
 *Nothing grows here. Everything you eat and drink was left behind by someone else.*
@@ -1842,6 +1850,7 @@ def fill():
                 LANG[f"guide-{page}-s{s}-{n}"] = to_vtml(line)
     for code, text in BRIDGES.items():
         LANG[f"guide-bridge-{code}"] = to_vtml(text)
+    LANG["guide-salvage-arsenal"] = to_vtml(SALVAGE_ARSENAL)
     for n, text in enumerate(TUTORIAL, 1):
         LANG[f"tutorial-backrooms-{n}"] = text
     for n, text in TUTORIAL_MAP.items():

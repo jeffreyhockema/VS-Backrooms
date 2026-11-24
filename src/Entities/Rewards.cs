@@ -23,6 +23,8 @@ namespace Backrooms.Entities;
 /// <item>Schematics from other mods (BetterRuins' blueprints, say), which the ruins that would hold them never generate
 /// here: the game's ruin loot list is read at startup, and a cache from Level 4 down may hold one, the rarer kinds only
 /// from Level 7. With no such mod nothing changes.</item>
+/// <item>Modern Arsenal's rusted guns, parts, brass and corroded rounds, from Level 4 down, when that mod is installed and
+/// answers the bridge (<see cref="ArsenalBridge"/>).</item>
 /// </list>
 /// </summary>
 public class Rewards : ModSystem
@@ -80,6 +82,7 @@ public class Rewards : ModSystem
     private static ICoreServerAPI sapi;
     private readonly List<Schematic> schematics = new();
     private MenaceSystem director;
+    private ArsenalBridge arsenal;
     private readonly HashSet<int> caches = new();
     /// <summary>The shared floor's height: Level 7's water surface, for how deep a cache on its seabed lay.</summary>
     private int floorY = int.MinValue;
@@ -95,6 +98,7 @@ public class Rewards : ModSystem
         {
             if (api.WorldManager.SaveGame.WorldType != BackroomsWorld.WorldTypeCode) return;
             director = api.ModLoader.GetModSystem<MenaceSystem>();
+            arsenal = api.ModLoader.GetModSystem<ArsenalBridge>();
             floorY = BackroomsWorld.CreateGeometry(api.World).FloorY;
             foreach (Block block in api.World.Blocks)
             {
@@ -178,7 +182,7 @@ public class Rewards : ModSystem
 
     /// <summary>
     /// What a cache broken at <paramref name="pos"/> in <paramref name="level"/> gives besides its drops: its contents again, an extra
-    /// from the level's pool, a schematic. Each is handed to <paramref name="give"/> (with whether it is the pool's extra); also the rig's
+    /// from the level's pool, a schematic, Modern Arsenal's loot. Each is handed to <paramref name="give"/> (with whether it is the pool's extra); also the rig's
     /// (balance tests, /backrooms rig bal), which counts them instead of spawning them.
     /// </summary>
     internal void RollCache(IServerPlayer byPlayer, int level, BlockPos pos, Block block, Action<ItemStack, bool> give)
@@ -221,6 +225,8 @@ public class Rewards : ModSystem
             }
             if (Make(pick.Code, 1) is { } schematic) give(schematic, true);
         }
+        // And, with Modern Arsenal, now and then a rusted gun or what goes with one (nothing without it)
+        arsenal?.RollCache(byPlayer, level, d, rand, give);
     }
 
     private static (string, int, int, double) Pick((string Code, int Min, int Max, double Weight)[] pool, Random rand)

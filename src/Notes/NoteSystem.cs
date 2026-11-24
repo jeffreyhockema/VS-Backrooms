@@ -256,7 +256,8 @@ public partial class NoteSystem : ModSystem
             player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:note-read-already"), EnumChatType.Notification);
             return;
         }
-        if (!Read(player, note.Kind)) return;
+        // (A folded note may carry a track of its own: Modern Arsenal's gunshot note, ArsenalBridge)
+        if (!Read(player, note.Kind, slot.Itemstack.Attributes.GetString(Entities.ArsenalBridge.NoteTrackKey))) return;
         ItemStack one = slot.StackSize > 1 ? slot.TakeOut(1) : slot.Itemstack;
         ItemWandererNote.MarkRead(one, uid);
         slot.MarkDirty();
@@ -293,12 +294,12 @@ public partial class NoteSystem : ModSystem
     /// worker and added a moment later (<see cref="FindMarks"/>). A note that only gives directions waits for its marks,
     /// and is handed back if it told nothing. Returns false only where notes are not running.
     /// </summary>
-    public bool Read(IServerPlayer player, string kind)
+    public bool Read(IServerPlayer player, string kind, string special = null)
     {
         if (layout == null || Catalog == null || player?.Entity == null) return false;
         EntityPos pos = player.Entity.Pos;
         MarkVisited(player.Entity);
-        NoteResolution res = ResolveAt(player.PlayerUID, pos.X, pos.Z, kind, l => HasVisited(player.Entity, l), out NoteLog log, out int key, out int level);
+        NoteResolution res = ResolveAt(player.PlayerUID, pos.X, pos.Z, kind, l => HasVisited(player.Entity, l), out NoteLog log, out int key, out int level, special);
         var request = new MarkRequest
         {
             Uid = player.PlayerUID, Kind = kind, X = pos.X, Y = geometry.FloorFor(level) + 1, Z = pos.Z, Level = level, Key = key,
@@ -503,7 +504,7 @@ public partial class NoteSystem : ModSystem
     }
 
     /// <summary>What a note of this kind read at (x, z) says for this log (null: nothing due, directions only).</summary>
-    private NoteResolution ResolveAt(string uid, double x, double z, string kind, System.Func<int, bool> visited, out NoteLog log, out int key, out int level)
+    private NoteResolution ResolveAt(string uid, double x, double z, string kind, System.Func<int, bool> visited, out NoteLog log, out int key, out int level, string special = null)
     {
         key = LevelKey(x, z, out level);
         log = LogOf(uid);
@@ -511,6 +512,8 @@ public partial class NoteSystem : ModSystem
         // (Level Fun's altered paper says its lie only once main 1 is read: the very first note is always main 1)
         bool firstRead = Catalog.Main?.Entries.Count > 0 && !log.Has(Catalog.Main.Entries[0].Key);
         NoteResolution res = kind == "altered" && level == WorldLayout.FunLevel && !firstRead ? NoteSequencer.ResolveSpecial(Catalog, log, "fun-altered") : null;
+        // (A special track a paper carries is read first, once; after that the paper reads as any folded note)
+        if (res == null && special != null && !firstRead) res = NoteSequencer.ResolveSpecial(Catalog, log, special);
         return res ?? NoteSequencer.Resolve(Catalog, log, key, rare, visited);
     }
 

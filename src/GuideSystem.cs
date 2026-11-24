@@ -196,6 +196,10 @@ public class GuideSystem : ModSystem
     private GuiHandbookTextPage Plain(string guide)
     {
         var page = new DiscoveryPage { pageCode = "backrooms-" + guide, Title = Title(guide), Text = Text(guide), Filter = discovery.Resolve };
+        // With Modern Arsenal (new enough to have its corroded rounds, which is when the server's caches hold its loot), the
+        // Salvage page says so in one more paragraph
+        if (guide == "salvage" && capi.ModLoader.IsModEnabled(Entities.ArsenalBridge.ModId) && capi.World.GetItem(new AssetLocation(Entities.ArsenalBridge.ModId, "ammocorroded-9mm")) != null)
+            page.Text = Lang.Get(Text(guide)) + "<br><br>" + Lang.Get("backrooms:guide-salvage-arsenal");
         page.Init(capi);
         return page;
     }
