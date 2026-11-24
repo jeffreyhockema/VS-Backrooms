@@ -155,18 +155,6 @@ public class BackroomsModSystem : ModSystem
         // The world config arrives from the server after StartClientSide; resolve the world kind here, on the main
         // thread, so the climate callback (any thread) never reads the config's attribute tree
         api.Event.LevelFinalize += () => clientWorldKind = BackroomsWorld.IsBackroomsClimate(capi.World.Config) ? 1 : 2;
-        // (What the character dialog's environment tab reads: the client's own climate at the player, and the server's value it was sent)
-        api.ChatCommands.Create("bktemp").WithDescription("The air temperature this client sees where you stand, and the one the server sent")
-            .HandleWith(_ =>
-            {
-                var entity = capi.World.Player?.Entity;
-                if (entity == null) return TextCommandResult.Error("no player");
-                var climate = capi.World.BlockAccessor.GetClimateAt(entity.Pos.AsBlockPos, EnumGetClimateMode.NowValues);
-                string sent = entity.WatchedAttributes.HasAttribute(AirTempKey) ? entity.WatchedAttributes.GetFloat(AirTempKey).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "none";
-                string text = "bktemp client climate " + (climate?.Temperature ?? float.NaN).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " sent " + sent;
-                capi.Logger.Notification("[backrooms] " + text);
-                return TextCommandResult.Success(text);
-            });
         clientFogListener = api.Event.RegisterGameTickListener(_ =>
         {
             if (clientWorldKind != 1) return;
