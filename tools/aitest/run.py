@@ -1541,7 +1541,7 @@ def t_prog_armour(c):
     return ok, "; ".join(ev)
 
 
-PACE_RE = re.compile(r"pace: danger ([\d.]+), run ([\d.]+), walk ([\d.]+), hit ([\d.]+) tier (\d+)")
+PACE_RE = re.compile(r"pace: danger ([\d.]+), run ([\d.]+), walk ([\d.]+), hit ([\d.]+) tier (\d+)(?: look ([\d.]+))?")
 SPRINT = 0.05
 
 
@@ -1558,7 +1558,8 @@ def _pace(c, code, level):
         found = [f for f in found if f]
         if found:
             g = found[0]
-            return dict(danger=float(g.group(1)), run=float(g.group(2)), walk=float(g.group(3)), hit=float(g.group(4)), tier=int(g.group(5)))
+            return dict(danger=float(g.group(1)), run=float(g.group(2)), walk=float(g.group(3)), hit=float(g.group(4)), tier=int(g.group(5)),
+                        look=float(g.group(6) or 1))
     return None
 
 
@@ -1579,7 +1580,9 @@ def t_prog_speed(c):
             continue
         f = floor(p["danger"])
         # (the pace line prints four decimals)
-        good = p["run"] >= f - 0.00006 if floored else p["run"] < max(f, SPRINT * 1.15) - 0.00006 or f == 0
+        # (a creature with looks of their own pace, the Wretch's 0.9 / 1.0 / 1.2, runs at its look's share of its pace: the
+        # unfloored check divides it out, or the fast look fails it one time in three)
+        good = p["run"] >= f - 0.00006 if floored else p["run"] / p["look"] < max(f, SPRINT * 1.15) - 0.00006 or f == 0
         good = good and (not floored or f > 0)
         ok &= good
         ev.append("%s L%s danger %.2f run %.4f (%.2f sprints; floor %.4f), hit %.1f%s" % (code, level, p["danger"], p["run"], p["run"] / SPRINT, f, p["hit"], "" if good else " BAD"))

@@ -436,9 +436,9 @@ public class AiTaskMenace : AiTaskBase
         }
         Log("starts: {0}", menace.Kind);
         if (director.Logging)
-            Log("{0}", string.Format(System.Globalization.CultureInfo.InvariantCulture, "pace: danger {0:0.00}, run {1:0.0000}, walk {2:0.0000}, hit {3:0.0} tier {4}", Danger.Of(entity),
+            Log("{0}", string.Format(System.Globalization.CultureInfo.InvariantCulture, "pace: danger {0:0.00}, run {1:0.0000}, walk {2:0.0000}, hit {3:0.0} tier {4} look {5:0.00}", Danger.Of(entity),
                 Math.Max(runSpeed * speedMul * lookSpeed, runFloor), walkSpeed * speedMul * lookSpeed,
-                damage * damageMul * (float)director.Setting.Damage * GlobalConstants.CreatureDamageModifier, damageTier + tierBonus));
+                damage * damageMul * (float)director.Setting.Damage * GlobalConstants.CreatureDamageModifier, damageTier + tierBonus, lookSpeed));
         if (Perceives) Log("senses: {0}", senses);
         think = 0;
         sinceThink = 0;
