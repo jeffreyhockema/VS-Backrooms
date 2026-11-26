@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 0.701.5 — the steel chain's stones
+- Bauxite, ilmenite and chromite can be had. Every refractory brick needs crushed bauxite (a tier 3 brick crushed ilmenite as well), and chromium-tanned leather needs crushed chromite, but the game's own deposits of them lie eighty blocks and more under Level 8's floor (chromite hardly anywhere). In every world, the 9th Road's camps now sell crushed bauxite sixteen at a time, and the city's vendors crushed ilmenite and chromite.
+- New worlds only (layout version 19): a layer of bauxite runs through Level 8's rock in about half of the level, and ilmenite and chromite are in its caves' granite, andesite, basalt and peridotite (ilmenite in its slate too), rarer than copper or tin. The handbook's Progression Guide says where to look.
+
 ## 0.701.4 — what you feel
 - Carpet armour no longer makes you unhurtable. The carpet cap, jerkin and leggings were missing part of the game's armour data, so any blow that landed on one of them did nothing at all (creatures lunged and lunged and never hurt you). A blow on carpet now does what the handbook says: a Wretch's bite at Level 1 takes about 3.7 health in carpet instead of 6.2.
 - The temperature you read is the level's. The character dialog's environment tab (and anything else the game draws from the air temperature) showed 22 degrees everywhere, so the cold Hub and the hot Levels 2 and 5 looked like any other place; it now shows the temperature where you stand (how cold or hot you actually get was always right).

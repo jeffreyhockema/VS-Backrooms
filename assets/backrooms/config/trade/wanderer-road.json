@@ -4,7 +4,7 @@
 		"var": 6
 	},
 	"selling": {
-		"maxItems": 10,
+		"maxItems": 11,
 		"list": [
 			{
 				"code": "game:gear-temporal",
@@ -182,6 +182,19 @@
 				"stock": {
 					"avg": 2,
 					"var": 0.5
+				},
+				"price": {
+					"avg": 2,
+					"var": 0.5
+				}
+			},
+			{
+				"code": "game:crushed-bauxite",
+				"type": "item",
+				"stacksize": 16,
+				"stock": {
+					"avg": 3,
+					"var": 0.75
 				},
 				"price": {
 					"avg": 2,

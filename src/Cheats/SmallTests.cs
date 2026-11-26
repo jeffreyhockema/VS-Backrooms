@@ -17,7 +17,8 @@ namespace Backrooms.Cheats;
 
 /// <summary>
 /// Dev tests of the 2026-11 feedback round's small package (headless, from the console):
-/// <c>smalltest ore &lt;level&gt; [sites] [radius]</c> counts the ore blocks round some spots of a level (the borax of Level 8 and the rest, and the saltpeter crust by band);
+/// <c>smalltest ore &lt;level&gt; [sites] [radius]</c> counts the ore blocks round some spots of a level (the borax of Level 8 and the rest, and by band the saltpeter crust,
+/// and the bauxite rock, ilmenite and chromite of refractory bricks and chromium leather, with how many of those in the cave band face open air);
 /// <c>smalltest sip &lt;liquid code&gt; [sips]</c> has the first straw dummy drink a bowl or jug of a vanilla liquid through the
 /// game's own drinking code (with the vanilla drinks patch in place) and reports the water bar before and after.
 /// </summary>
@@ -71,6 +72,12 @@ public partial class CheatSystem
         var counts = new SortedDictionary<string, int>();
         long total = 0, rock = 0;
         int saltLow = int.MaxValue, saltHigh = int.MinValue;
+        // The late game's minerals (layout version 19 puts them in Level 8's caves): bauxite rock, ilmenite, chromite, by band, and their shallowest
+        string[] late = { "bauxite", "ilmenite", "chromite" };
+        var lateHigh = late.ToDictionary(f => f, _ => int.MinValue);
+        // A hash of every block's code in order (FNV-1a over the codes, so two builds whose block ids differ still compare)
+        ulong hash = 14695981039346656037UL;
+        var codeHashes = new Dictionary<int, ulong>();
         var pos = new BlockPos(0);
         int ceiling = sapi.WorldManager.MapSizeY;
         foreach (var (sx, sz) in spots)
@@ -80,8 +87,29 @@ public partial class CheatSystem
                     {
                         pos.Set(x, y, z);
                         Block block = ba.GetBlock(pos);
+                        if (!codeHashes.TryGetValue(block.Id, out ulong codeHash))
+                        {
+                            codeHash = 14695981039346656037UL;
+                            foreach (char ch in block.Code?.ToString() ?? "air") codeHash = (codeHash ^ ch) * 1099511628211UL;
+                            codeHashes[block.Id] = codeHash;
+                        }
+                        hash = (hash ^ codeHash) * 1099511628211UL;
                         if (block.Id == 0) continue;
                         string path = block.Code.Path;
+                        string lateFamily = block.Code.Domain != "game" ? null
+                            : path == "rock-bauxite" ? "bauxite" : path.StartsWith("ore-") && path.Contains("-ilmenite-") ? "ilmenite"
+                            : path.StartsWith("ore-") && path.Contains("-chromite-") ? "chromite" : null;
+                        if (lateFamily != null)
+                        {
+                            int rel = y - probeY + 1;
+                            string band = rel > 0 ? "over the floor" : rel >= -(WorldGeometry.ShaftDepth + 41) ? "in the cave band" : "under the band";
+                            counts[lateFamily] = counts.GetValueOrDefault(lateFamily) + 1;
+                            counts[$"{lateFamily} {band}"] = counts.GetValueOrDefault($"{lateFamily} {band}") + 1;
+                            if (band != "under the band" && FacesAir(ba, x, y, z))
+                                counts[$"{lateFamily} facing a cave"] = counts.GetValueOrDefault($"{lateFamily} facing a cave") + 1;
+                            lateHigh[lateFamily] = Math.Max(lateHigh[lateFamily], rel);
+                            if (lateFamily == "bauxite") { rock++; continue; }
+                        }
                         if (path.StartsWith("rock-")) { rock++; continue; }
                         // Saltpeter, a crust on cave rock: by where it is against the level's floor (over it, in the cave
                         // band Level 8's own generator carves, down to 41 under the lit band, or under that, vanilla's ground)
@@ -97,16 +125,43 @@ public partial class CheatSystem
                         }
                         if (!path.StartsWith("ore-") && !path.StartsWith("looseores-")) continue;
                         total++;
+                        // (For comparison, the copper and tin in and over the cave band)
+                        if (y - probeY + 1 >= -(WorldGeometry.ShaftDepth + 41))
+                        {
+                            string metal = path.Contains("-nativecopper-") || path.Contains("-malachite-") ? "copper in or over the band"
+                                : path.Contains("-cassiterite-") ? "tin in or over the band" : null;
+                            if (metal != null) counts[metal] = counts.GetValueOrDefault(metal) + 1;
+                        }
                         string family = path.StartsWith("ore-borax") ? "borax" : "other";
                         counts[family] = counts.GetValueOrDefault(family) + 1;
                         if (family == "borax") counts[path] = counts.GetValueOrDefault(path) + 1;
                     }
         counts.TryAdd("saltpeter", 0);
+        foreach (string f in late)
+        {
+            counts.TryAdd(f, 0);
+            counts.TryAdd($"{f} in the cave band", 0);
+            counts.TryAdd($"{f} facing a cave", 0);
+        }
         string line = $"smalltest ore: Level {levelText}, {spots.Length} sites of radius {radius}, layout version {layout.Version}: rock {rock}, ore {total}; "
             + string.Join(", ", counts.Select(k => $"{k.Key} {k.Value}"))
-            + (saltHigh >= saltLow ? $" (saltpeter from {saltLow} to {saltHigh} against the floor)" : "");
+            + (saltHigh >= saltLow ? $" (saltpeter from {saltLow} to {saltHigh} against the floor)" : "")
+            + string.Concat(late.Where(f => lateHigh[f] > int.MinValue).Select(f => $" ({f} up to {lateHigh[f]} against the floor)"))
+            + $"; blocks hash {hash:x16}";
         sapi.Logger.Notification("[backrooms] " + line);
         return TextCommandResult.Success(line);
+    }
+
+    /// <summary>Whether a block has open air on any of its six sides (a cave wall, floor or roof).</summary>
+    private static bool FacesAir(IBlockAccessor ba, int x, int y, int z)
+    {
+        var p = new BlockPos(0);
+        foreach (BlockFacing face in BlockFacing.ALLFACES)
+        {
+            p.Set(x + face.Normali.X, y + face.Normali.Y, z + face.Normali.Z);
+            if (ba.GetBlockId(p) == 0) return true;
+        }
+        return false;
     }
 
     private TextCommandResult SmallSip(string liquid, int sips, string container)

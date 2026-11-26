@@ -4,7 +4,7 @@
 		"var": 6
 	},
 	"selling": {
-		"maxItems": 9,
+		"maxItems": 11,
 		"list": [
 			{
 				"code": "game:gear-temporal",
@@ -153,6 +153,32 @@
 				"code": "game:saltpeter",
 				"type": "item",
 				"stacksize": 4,
+				"stock": {
+					"avg": 2,
+					"var": 0.5
+				},
+				"price": {
+					"avg": 3,
+					"var": 0.75
+				}
+			},
+			{
+				"code": "game:crushed-ilmenite",
+				"type": "item",
+				"stacksize": 8,
+				"stock": {
+					"avg": 2,
+					"var": 0.5
+				},
+				"price": {
+					"avg": 3,
+					"var": 0.75
+				}
+			},
+			{
+				"code": "game:crushed-chromite",
+				"type": "item",
+				"stacksize": 6,
 				"stock": {
 					"avg": 2,
 					"var": 0.5

@@ -542,7 +542,7 @@ def level5():
 
 # The rocks of Level 8's strata, in WorldGenerator.Deep's order: a seep wears the rock it seeps out of
 SEEP_ROCKS = ("granite", "limestone", "andesite", "shale", "basalt", "sandstone", "chalk", "slate", "claystone", "peridotite", "chert",
-              "halite")
+              "halite", "bauxite")
 
 
 def seep_textures():

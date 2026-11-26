@@ -545,9 +545,15 @@ public sealed partial class WorldLayout
     /// stretches (a noise; none where the bracket fungi grow, none below 18 under the floor or by tar), on the soft strata
     /// (limestone, sandstone, chalk, claystone, halite), covering the faces that are rock (WorldGenerator.Caves.cs SaltpeterCrust,
     /// called from Level8Block; blocks only, so <c>layouthash</c> outside Level 15 is as in 17).</item>
+    /// <item><b>19</b>: a player's report of 2026-11-26: the steel chain's minerals are in Level 8's caves (vanilla's deposits lay
+    /// bauxite and ilmenite only some 80 to 130 blocks under the floor, and chromite nowhere in reach). The second granite of the
+    /// strata's order is bauxite in about half of the 160-block regions (WorldGenerator.Deep.cs StratumAt; the order's own picks
+    /// are as before), and the start of hematite's share of the ore cells is ilmenite, then chromite, in the rocks vanilla lays
+    /// them in (granite, andesite, basalt, peridotite, and slate for ilmenite; hematite as before in the rest: RockAt). Blocks
+    /// only, so <c>layouthash</c> is as in 18.</item>
     /// </list>
     /// </summary>
-    public const int CurrentVersion = 18;
+    public const int CurrentVersion = 19;
 
     /// <summary>The layout version this world was made with (see <see cref="CurrentVersion"/>).</summary>
     public readonly int Version;

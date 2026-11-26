@@ -36,10 +36,11 @@ public sealed partial class WorldGenerator
     /// <summary>The Almond Water seep in each of the strata's rocks.</summary>
     private int[] seepIds;
     /// <summary>The ores that come in grades, and the minerals that don't, as vanilla names them.</summary>
-    private static readonly string[] GradedOres = { "nativecopper", "malachite", "cassiterite", "limonite", "hematite", "magnetite", "quartz_nativegold", "galena", "galena_nativesilver", "sphalerite", "bismuthinite" };
+    private static readonly string[] GradedOres = { "nativecopper", "malachite", "cassiterite", "limonite", "hematite", "magnetite", "quartz_nativegold", "galena", "galena_nativesilver", "sphalerite", "bismuthinite",
+        "ilmenite", "chromite" }; // (these two from layout version 19, only in the rocks vanilla lays them in)
     private static readonly string[] Minerals = { "bituminouscoal", "lignite", "anthracite", "sulfur", "quartz", "lapislazuli", "olivine", "fluorite", "graphite", "cinnabar" };
     private const int OreNativeCopper = 0, OreMalachite = 1, OreCassiterite = 2, OreLimonite = 3, OreHematite = 4, OreMagnetite = 5,
-        OreGold = 6, OreGalena = 7, OreSphalerite = 9, OreBismuthinite = 10;
+        OreGold = 6, OreGalena = 7, OreSphalerite = 9, OreBismuthinite = 10, OreIlmenite = 11, OreChromite = 12;
     private const int MineralCoal = 0, MineralLignite = 1, MineralSulfur = 3, MineralQuartz = 4, MineralLapis = 5, MineralOlivine = 6, MineralGraphite = 8;
     /// <summary>Ore blocks by stratum (index into <see cref="strata"/>), ore and grade (poor to bountiful), 0 where vanilla has none.</summary>
     private int[,,] gradedOreIds;
@@ -165,8 +166,10 @@ public sealed partial class WorldGenerator
         for (int f = 0; f < 4; f++) ropeLadderIds[f] = GameId($"game:ladder-rope-{Sides[f]}", $"game:ladder-wood-{Sides[f]}");
 
         // Level 8: rock types in order of the strata (deliberately not geological order), with their ores. Limestone,
-        // chalk and halite are there for the quern: lime for mortar and leather, salt for curing meat
-        strata = new[] { "granite", "limestone", "andesite", "shale", "basalt", "sandstone", "chalk", "granite", "slate", "claystone", "peridotite", "chert", "halite" };
+        // chalk and halite are there for the quern: lime for mortar and leather, salt for curing meat. Bauxite (layout
+        // version 19, for refractory bricks) comes after them: never picked by the order itself (StrataCycle), only in
+        // place of the second granite (see StratumAt)
+        strata = new[] { "granite", "limestone", "andesite", "shale", "basalt", "sandstone", "chalk", "granite", "slate", "claystone", "peridotite", "chert", "halite", "bauxite" };
         strataIds = new int[strata.Length];
         for (int i = 0; i < strata.Length; i++) strataIds[i] = GameId($"game:rock-{strata[i]}", "game:rock-granite");
         seepIds = new int[strata.Length];
@@ -863,13 +866,27 @@ public sealed partial class WorldGenerator
     /// <summary>The name of the stratum at a point: the same one <see cref="StratumAt"/> picks, so loose stones match their rock.</summary>
     private string StrataName(int gx, int y, int gz) => strata[StratumAt(caveColumns.Get(gx, gz), gx, y, gz, out _, out _)];
 
-    /// <summary>Which of the strata a block of Level 8's rock is in (the order shifts from place to place).</summary>
+    /// <summary>How many strata the order runs through: the first 13 of <see cref="strata"/>, as in every version (bauxite, after them, is picked only by <see cref="StratumAt"/>).</summary>
+    private const int StrataCycle = 13;
+    /// <summary>The second granite of the order, which is bauxite in half of the 160-block regions from layout version 19, and bauxite's own index.</summary>
+    private const int StratumSecondGranite = 7, StratumBauxite = 13;
+
+    /// <summary>
+    /// Which of the strata a block of Level 8's rock is in (the order shifts from place to place). From layout version 19
+    /// the second granite of the order is bauxite in about half of the 160-block regions (a region's own hash).
+    /// </summary>
     private int StratumAt(CaveColumn column, int gx, int y, int gz, out int layer, out int region)
     {
+        int rx = Hashing.FloorDiv(gx, 160), rz = Hashing.FloorDiv(gz, 160);
         layer = Hashing.FloorDiv(y + column.StrataShift, 7);
-        region = Hashing.FloorDiv(gx, 160) * 7 + Hashing.FloorDiv(gz, 160) * 3;
-        return Hashing.Mod(layer + region, strata.Length);
+        region = rx * 7 + rz * 3;
+        int index = Hashing.Mod(layer + region, StrataCycle);
+        if (index == StratumSecondGranite && layout.Version >= 19 && Hashing.Unit(Hashing.Hash(seed, rx, rz, SaltStrata + 7)) < BauxiteRegionShare) return StratumBauxite;
+        return index;
     }
+
+    /// <summary>The share of Level 8's 160-block regions whose second granite is bauxite (layout version 19).</summary>
+    private const double BauxiteRegionShare = 0.5;
 
     private int SeepAt(int gx, int y, int gz)
     {
@@ -903,8 +920,11 @@ public sealed partial class WorldGenerator
         {
             ulong h = Hashing.Hash(seed, Hashing.FloorDiv(gx, 12), Hashing.FloorDiv(gz, 12), SaltOre + (ulong)Hashing.FloorDiv(y, 8));
             double pick = Hashing.Unit(h);
-            // (galena with native silver is never picked)
-            int ore = pick < 0.22 ? OreNativeCopper : pick < 0.3 ? OreMalachite : pick < 0.42 ? OreCassiterite : pick < 0.54 ? OreLimonite
+            // (galena with native silver is never picked.) From layout version 19, the start of hematite's share is
+            // ilmenite and chromite, in the rocks that have them (hematite as before in the rest)
+            int ore = layout.Version >= 19 && pick >= 0.54 && pick < LateOresEnd && gradedOreIds[index, pick < IlmeniteEnd ? OreIlmenite : OreChromite, 0] != 0
+                ? (pick < IlmeniteEnd ? OreIlmenite : OreChromite)
+                : pick < 0.22 ? OreNativeCopper : pick < 0.3 ? OreMalachite : pick < 0.42 ? OreCassiterite : pick < 0.54 ? OreLimonite
                 : pick < 0.6 ? OreHematite : pick < 0.64 ? OreMagnetite : pick < 0.68 ? OreGold : pick < 0.72 ? OreGalena
                 : pick < 0.75 ? OreSphalerite : pick < 0.77 ? OreBismuthinite : -1;
             if (ore >= 0)
@@ -924,6 +944,9 @@ public sealed partial class WorldGenerator
         }
         return strataIds[index];
     }
+
+    /// <summary>Layout version 19: the ore picks from 0.54 (hematite's start) to these are ilmenite, then chromite, where the rock has them.</summary>
+    private const double IlmeniteEnd = 0.549, LateOresEnd = 0.555;
 
     /// <summary>The ores of Level 8's rich deposits (layout version 9), by the deposit's kind: copper, tin, iron, zinc, bismuth or coal.</summary>
     private static readonly int[] DepositOres = { OreNativeCopper, OreMalachite, OreCassiterite, OreLimonite, OreHematite, OreSphalerite, OreBismuthinite, -1 };
