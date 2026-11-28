@@ -2066,8 +2066,79 @@ def t_bal_l52_dispenser(c):
     return ok, "L52: %s | L9 control: %s" % (res["52"][8:], res["9"][8:])
 
 
+def _arsenal(c, args="", timeout=60):
+    """/backrooms arsenal [args]: its whole answer (several lines for sim)."""
+    m = c.srv.mark()
+    c.srv.cmd("/backrooms arsenal " + args)
+    hit = c.srv.wait(lambda l: re.search(r"^(?!>>>).*(Modern Arsenal|arsenal sim level|unknown level).*", l), m, timeout)
+    time.sleep(1)
+    return hit.group(0) if hit else None, "\n".join(c.srv.since(m))
+
+
+def t_arsenal_bridge(c):
+    """Without Modern Arsenal nothing changes: no answer over the bridge and no modernarsenal: loot in the deepest caches.
+    With it (a Modern Arsenal 0.500.0-pre.3+ zip in the mods folder), the bridge answers and the depth rules hold."""
+    first, text = _arsenal(c)
+    if first is None:
+        return False, "no reply to /backrooms arsenal"
+    if "not installed" in text or "did not answer" in text:
+        r = _bal(c, "cache 9 supplybox 3000", timeout=60)
+        if not r:
+            return False, "no reply to the cache roll"
+        ok = "modernarsenal:" not in r.group(0)
+        return ok, "%s; Level 9, 3000 cache rolls: %s" % (first.strip()[:120], "no Modern Arsenal loot" if ok else "Modern Arsenal loot without the mod <- FAIL")
+    return None, "Modern Arsenal is installed (%s): see arsenal-sim" % first.strip()[:120]
+
+
+def t_arsenal_sim(c):
+    """With Modern Arsenal: nothing above Level 4 nor in Level 15; Level 4 gives only iron guns, about one per 80 caches;
+    Level 9 gives steel guns and, rarely, the heavies and grenades."""
+    first, text = _arsenal(c)
+    if first is None or "not installed" in text or "did not answer" in text:
+        return None, "Modern Arsenal not installed"
+    out, ok = [], True
+    sims = {}
+    for level, n in (("3", 3000), ("15", 3000), ("4", 40000), ("9", 40000)):
+        _, t = _arsenal(c, "sim %s %d" % (level, n), timeout=120)
+        sims[level] = t
+        m = re.search(r"(\d+) gave something.*?guns (\d+)", t)
+        out.append("L%s: %s" % (level, m.group(0) if m else "no sim line"))
+    iron = ("m1911", "marlin39a", "r870", "win21")
+    shallow = [g for g in re.findall(r"gun (\w+):", sims["4"]) if g not in iron]
+    deep = re.findall(r"gun (\w+):", sims["9"])
+    g4 = re.search(r"guns (\d+)", sims["4"])
+    g4 = int(g4.group(1)) if g4 else 0
+    ok = ok and " 0 gave something" in sims["3"] and " 0 gave something" in sims["15"]
+    ok = ok and not shallow and 40000 / 140 < g4 < 40000 / 45
+    ok = ok and any(g in deep for g in ("m9", "mp5", "sw27", "marlin336", "model70", "spas12", "deagle", "ump45"))
+    out.append("L4 non-iron guns: %s; L4 one gun per %s caches; L9 guns: %s" % (shallow or "none", 40000 // g4 if g4 else "-", ", ".join(sorted(set(deep)))))
+    return ok, "; ".join(out)
+
+
+def t_arsenal_noise(c):
+    """With Modern Arsenal: its /arsenal noisetest pushes the real shot/blast noise event, and the Backrooms noise bus logs it
+    at loudness radius / 32 (an M1911 1.00, suppressed at most 0.19, a frag grenade 2.00)."""
+    first, text = _arsenal(c)
+    if first is None or "not installed" in text or "did not answer" in text:
+        return None, "Modern Arsenal not installed"
+    c.reset()
+    c.place(None, "4")
+    _, x, y, z = _dummy_full(c)
+    c.srv.cmd("/backrooms entitylog on")
+    got = {}
+    for name, args in (("m1911", "m1911"), ("suppressed", "m1911 suppressed"), ("frag", "frag")):
+        m = c.srv.mark()
+        c.srv.cmd("/arsenal noisetest %d %d %d %s" % (x + 3, y, z, args))
+        hit = c.srv.wait(lambda l: re.search(r"\[backrooms\] noise (gunshot|blast) ([\d.]+) at", l), m, 15)
+        got[name] = (hit.group(1), float(hit.group(2))) if hit else None
+    c.srv.cmd("/backrooms entitylog off")
+    ok = got["m1911"] == ("gunshot", 1.0) and got["frag"] == ("blast", 2.0) and got["suppressed"] is not None and got["suppressed"][1] <= 0.2
+    return ok, "; ".join("%s: %s" % (k, "%s %.2f" % v if v else "nothing on the bus") for k, v in got.items())
+
+
 BAL_CASES = [("bal-l73-table", t_bal_l73_table), ("bal-coran", t_bal_coran), ("bal-drops", t_bal_drops), ("bal-l14-cache", t_bal_l14_cache),
-             ("bal-l23-water", t_bal_l23_water), ("bal-l52-dispenser", t_bal_l52_dispenser)]
+             ("bal-l23-water", t_bal_l23_water), ("bal-l52-dispenser", t_bal_l52_dispenser),
+             ("arsenal-bridge", t_arsenal_bridge), ("arsenal-sim", t_arsenal_sim), ("arsenal-noise", t_arsenal_noise)]
 
 
 def main():

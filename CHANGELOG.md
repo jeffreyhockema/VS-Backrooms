@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 0.701.6-pre.1 — relics (pre-release, for testing with Modern Arsenal 0.510.0-pre.1)
+- With Modern Arsenal installed (0.500.0-pre.3 or later, the same author's firearms mod), its guns turn up in the Backrooms as relics, rarely. From Level 4 down, a cache broken open now and then holds a rusted gun, a rusted part, a handful of spent brass or a few corroded rounds (which misfire about one time in six). The iron guns that found parts can restore come from Level 4; steel pistols, shotguns, hunting rifles and submachine guns from Level 8; military rifles very rarely there; the heaviest weapons and old grenades only in the deepest, most dangerous levels. Nothing turns up in Level 15. Modern Arsenal's own settings are followed: its rusted-loot switch and multiplier, and the guns its server owner disabled.
+- Gunshots are heard. Every shot, launch and blast is a noise as loud as the gun (a pistol about as loud as forcing a door with a pry bar, a heavy rifle nearly three times that, a suppressed or subsonic shot hardly at all), and what hunts by sound comes for it from far off, as for any loud noise. Before, a shot made no sound to anything in the Backrooms except Facelings.
+- The 9th Road's camps now and then sell a Gun Repair Kit, a lens or a few corroded 9 mm, .22 or 12 gauge rounds, dearly; the road and the city buy spent brass and corroded rounds. No one sells a gun.
+- A new folded note turns up in the deep caches until you have read it, and the handbook's Salvage page has a paragraph on guns, both only with Modern Arsenal.
+- Without Modern Arsenal, or with an older one that does not answer the bridge, nothing changes. No layout change: existing worlds get all of it.
+- For developers: `src/Entities/ArsenalBridge.cs` (event-bus bridge, no assembly reference either way: `modernarsenal:bridge` query, `modernarsenal:noise` per shot or blast); `/backrooms arsenal`, `/backrooms arsenal sim <level> <caches>` and `/backrooms arsenal note`.
+
 ## 0.701.5 — the steel chain's stones
 - Bauxite, ilmenite and chromite can be had. Every refractory brick needs crushed bauxite (a tier 3 brick crushed ilmenite as well), and chromium-tanned leather needs crushed chromite, but the game's own deposits of them lie eighty blocks and more under Level 8's floor (chromite hardly anywhere). In every world, the 9th Road's camps now sell crushed bauxite sixteen at a time, and the city's vendors crushed ilmenite and chromite.
 - New worlds only (layout version 19): a layer of bauxite runs through Level 8's rock in about half of the level, and ilmenite and chromite are in its caves' granite, andesite, basalt and peridotite (ilmenite in its slate too), rarer than copper or tin. The handbook's Progression Guide says where to look.
