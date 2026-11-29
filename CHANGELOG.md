@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-## 0.701.6 — dry weather, turned furniture
+## 0.707.0 — dry weather, turned furniture
 - No more rain nobody can see. Under the open sky of Level 10's fields (and anywhere else without a roof) the game still let a little rain fall now and then, though none was ever drawn: pit kilns and campfires went out, barrels filled and other mods' machines got wet. It never rains in the Backrooms now.
 - Furniture and props turn to face you when you set them down. Only the north-facing form is in the creative inventory, and most of the mod's blocks were placed facing north whichever way you stood; now they turn, front toward you, as a chest does. (Two-block pieces such as lockers, doors and racks are still set down one half at a time.)
 - Furniture taken away whole with a saw or a hammer, and the Level 3999 plushes and neon signs, were set down with their backs to you: they now face you too. Beds still lie with the head away from you, and the building blocks (walls, facades, roofs) are placed as before.
