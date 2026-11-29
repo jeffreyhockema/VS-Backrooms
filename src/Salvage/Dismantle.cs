@@ -69,7 +69,7 @@ public class BlockBehaviorDismantle : BlockBehavior
         string group = Group;
         if (group == null) return false;
         handling = EnumHandling.PreventDefault;
-        BlockFacing facing = Block.SuggestedHVOrientation(byPlayer, blockSel)[0];
+        BlockFacing facing = PlaceFacing.For(block, byPlayer, blockSel);
         string value = group == "side" ? facing.Code : facing.Axis == EnumAxis.Z ? "we" : "ns";
         Block turned = world.GetBlock(BlockCodes.WithVariant(block, group, value)) ?? block;
         if (!turned.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode)) return false;

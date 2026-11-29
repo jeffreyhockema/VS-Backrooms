@@ -9,8 +9,9 @@ namespace Backrooms;
 /// The game's own rebuilds every code it needs (the north block to pick or drop, the block facing the player to
 /// place, the rotated and flipped blocks) from the first code part, so for l3999-neonlamp-magenta-north it looked for
 /// a block called l3999-north: looking at a lamp or a plush crashed the client, and neither could be placed.
+/// It is set down facing the player (<see cref="PlaceFacing"/>: front toward you; a bed, or a built twin, the way you look).
 /// </summary>
-public class BlockBehaviorOrientable : BlockBehaviorHorizontalOrientable
+public class BlockBehaviorOrientable : BlockBehaviorHorizontalOrientable, ILookAwarePlacement
 {
     public BlockBehaviorOrientable(Block block) : base(block)
     {
@@ -23,12 +24,15 @@ public class BlockBehaviorOrientable : BlockBehaviorHorizontalOrientable
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, ref EnumHandling handling, ref string failureCode)
     {
         handling = EnumHandling.PreventDefault;
-        BlockFacing[] facings = Block.SuggestedHVOrientation(byPlayer, blockSel);
-        Block oriented = Facing(world, facings[0].Code);
+        Block oriented = Facing(world, PlaceFacing.For(block, byPlayer, blockSel).Code);
         if (!oriented.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode)) return false;
         oriented.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
         return true;
     }
+
+    /// <summary>The block as it would be set down (the game's own base method is not virtual: this takes its place for the interface).</summary>
+    public new Block GetLookAwareBlockVariant(IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel)
+        => Facing(byPlayer.Entity.World, PlaceFacing.For(block, byPlayer, blockSel).Code);
 
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, ref float dropQuantityMultiplier, ref EnumHandling handled)
     {

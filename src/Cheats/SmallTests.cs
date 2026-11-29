@@ -28,7 +28,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -43,7 +43,9 @@ public partial class CheatSystem
         {
             "ore" => SmallOre(a, b, c),
             "sip" => SmallSip(a, b, args[4] as string),
-            _ => TextCommandResult.Error("ore or sip"),
+            "rain" => SmallRain(a, b, c),
+            "turn" => SmallTurn(),
+            _ => TextCommandResult.Error("ore, sip, rain or turn"),
         };
     }
 
@@ -148,6 +150,78 @@ public partial class CheatSystem
             + (saltHigh >= saltLow ? $" (saltpeter from {saltLow} to {saltHigh} against the floor)" : "")
             + string.Concat(late.Where(f => lateHigh[f] > int.MinValue).Select(f => $" ({f} up to {lateHigh[f]} against the floor)"))
             + $"; blocks hash {hash:x16}";
+        sapi.Logger.Notification("[backrooms] " + line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary>
+    /// The game's rain amount (what a fire, a barrel or another mod asks) at a level's floor, sampled at some spots every
+    /// hour for some days from now: how often and how hard it rains with the no-rain patch, and as the game alone would have it.
+    /// </summary>
+    private TextCommandResult SmallRain(string levelText, int sites, int days)
+    {
+        if (layout == null) return TextCommandResult.Error("This is not a Backrooms world");
+        int level = WorldLayout.FromDisplayName(levelText);
+        if (level < 0) return TextCommandResult.Error("no such level");
+        sites = Math.Clamp(sites > 0 ? sites : 8, 1, 24);
+        days = Math.Clamp(days > 0 ? days : 30, 1, 365);
+        var weather = sapi.ModLoader.GetModSystem<WeatherSystemServer>();
+        if (weather == null) return TextCommandResult.Error("no weather system");
+        var spots = StairScanSites(level, sites, 16);
+        int y = geometry.FloorFor(level) + 1;
+        double now = sapi.World.Calendar.TotalDays;
+        string Sample(bool dry)
+        {
+            bool was = NoRainSystem.ServerDry;
+            NoRainSystem.ServerDry = dry;
+            try
+            {
+                int samples = 0, raining = 0;
+                float most = 0, sum = 0;
+                foreach (var (x, z) in spots)
+                    for (int h = 0; h < days * 24; h++)
+                    {
+                        float p = weather.GetPrecipitation(x + 0.5, y, z + 0.5, now + h / 24.0);
+                        samples++;
+                        if (p > 0.04f) raining++;
+                        most = Math.Max(most, p);
+                        sum += p;
+                    }
+                return string.Create(CultureInfo.InvariantCulture, $"raining {raining} of {samples} hours ({100.0 * raining / samples:0.#}%), most {most:0.###}, mean {sum / samples:0.####}");
+            }
+            finally { NoRainSystem.ServerDry = was; }
+        }
+        string line = $"smalltest rain: Level {levelText}, {spots.Length} sites, {days} days: with the patch {Sample(true)}; the game alone {Sample(false)}";
+        sapi.Logger.Notification("[backrooms] " + line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary>How many of this mod's block types turn to face whoever sets them down, and how many turned forms of them a placer can reach.</summary>
+    private TextCommandResult SmallTurn()
+    {
+        int turning = 0, turnedForms = 0, sideOnly = 0, own = 0;
+        var examples = new List<string>();
+        var neither = new SortedDictionary<string, int>();
+        foreach (Block block in sapi.World.Blocks)
+        {
+            if (block?.Code == null || block.Code.Domain != "backrooms" || block.Variant == null) continue;
+            bool sided = block.Variant.ContainsKey("side") || block.Variant.ContainsKey("axis");
+            if (!sided) continue;
+            if (block.BlockBehaviors?.OfType<Props.BlockBehaviorTurnToPlacer>().Any() == true)
+            {
+                turning++;
+                if (block.Variant.TryGetValue("side", out string side) ? side == "north" : block.Variant["axis"] == "we") turnedForms++;
+                if (examples.Count < 4 && turning % 150 == 1) examples.Add(block.Code.Path);
+            }
+            else if (block.BlockBehaviors?.Any(b => b is BlockBehaviorHorizontalOrientable or Salvage.BlockBehaviorDismantle) == true) own++;
+            else
+            {
+                sideOnly++;
+                string why = block.GetType().Name + " " + string.Join("+", (block.BlockBehaviors ?? Array.Empty<BlockBehavior>()).Select(b => b.GetType().Name));
+                neither[why] = neither.GetValueOrDefault(why) + 1;
+            }
+        }
+        string line = $"smalltest turn: {turning} blocks ({turnedForms} of them north or we forms) turn to face whoever sets them down (e.g. {string.Join(", ", examples)}); {own} blocks turn by their own orientable or take-whole behaviour; {sideOnly} turned blocks do neither (their own block code places them, or their turned forms are not all there: {string.Join("; ", neither.Select(k => $"{k.Key} {k.Value}"))})";
         sapi.Logger.Notification("[backrooms] " + line);
         return TextCommandResult.Success(line);
     }

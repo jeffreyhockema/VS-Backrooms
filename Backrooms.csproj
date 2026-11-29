@@ -61,7 +61,7 @@
   </Target>
 
   <PropertyGroup>
-    <Version>0.701.5</Version>
+    <Version>0.701.6</Version>
   </PropertyGroup>
 
 </Project>

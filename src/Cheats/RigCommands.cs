@@ -30,7 +30,7 @@ public class RigCommands : ModSystem
         var parsers = api.ChatCommands.Parsers;
         api.ChatCommands.Get("backrooms")?
             .BeginSubCommand("rig")
-                .WithDescription("Client test rig helpers: equip <set> (wear game:armor-head/body/legs-<set>, e.g. sewn-leather; or a comma list of item codes with their domain, each put on in a slot that takes it; or none, to take everything off), sleep (put a hotel bed beside you if there is none and lie down in it), face <text> (reports the heading and pitch to the nearest block whose code contains text, within 16 blocks), walk <blocks> (moves you that far along the way you face, one block at a time, over a floor and through free air), hurt <amount> (a blow from nothing in particular), classdrops <block> (the drops of a block such as supplybox rolled 400 times as if it stood where you do), place <code@dx,dz> (sets a block at your feet height dx, dz off, clearing the one above), use <text> (right-clicks the nearest block whose code contains text, within 16 blocks, as you would: its own behaviours run, so a door opens or takes you through), pry <text> (leans a pry bar on the nearest such block: says whether it gave, or why not), itemshow <code> [n] (the item in your selected hotbar slot and one at rest on the floor 2 blocks ahead, for item shots), worn (what you wear, with durability, and your health, stability and thirst rate)")
+                .WithDescription("Client test rig helpers: equip <set> (wear game:armor-head/body/legs-<set>, e.g. sewn-leather; or a comma list of item codes with their domain, each put on in a slot that takes it; or none, to take everything off), sleep (put a hotel bed beside you if there is none and lie down in it), face <text> (reports the heading and pitch to the nearest block whose code contains text, within 16 blocks), walk <blocks> (moves you that far along the way you face, one block at a time, over a floor and through free air), hurt <amount> (a blow from nothing in particular), classdrops <block> (the drops of a block such as supplybox rolled 400 times as if it stood where you do), place <code@dx,dz> (sets a block at your feet height dx, dz off, clearing the one above), setdown <code> (sets a block down two blocks ahead the way you face, as you would by hand: its own placing code turns it), use <text> (right-clicks the nearest block whose code contains text, within 16 blocks, as you would: its own behaviours run, so a door opens or takes you through), pry <text> (leans a pry bar on the nearest such block: says whether it gave, or why not), itemshow <code> [n] (the item in your selected hotbar slot and one at rest on the floor 2 blocks ahead, for item shots), worn (what you wear, with durability, and your health, stability and thirst rate)")
                 .RequiresPlayer()
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("arg"))
                 .HandleWith(Handle)
@@ -378,6 +378,7 @@ public class RigCommands : ModSystem
                 return r.Status == EnumCommandStatus.Success ? TextCommandResult.Success("rig-classdrops " + r.StatusMessage) : r;
             }
             case "place": return Place(player, arg);
+            case "setdown": return SetDown(player, arg);
             case "use": return Use(player, arg);
             case "pry": return PryAt(player, arg);
             case "cut": return Cut(player, arg);
@@ -556,6 +557,26 @@ public class RigCommands : ModSystem
         sapi.World.BlockAccessor.SetBlock(block.Id, pos);
         sapi.World.BlockAccessor.SetBlock(0, pos.UpCopy());
         return TextCommandResult.Success($"rig-place {block.Code} at {pos.X} {pos.Y} {pos.Z}");
+    }
+
+    /// <summary>
+    /// Sets a block down two blocks ahead along the way the player faces (the nearer horizontal axis), on the floor at their
+    /// feet height, through the block's own <c>TryPlaceBlock</c> as a right-click with it in hand does, and says what was set down.
+    /// </summary>
+    TextCommandResult SetDown(IServerPlayer player, string arg)
+    {
+        Block block = sapi.World.GetBlock(new AssetLocation(arg?.Contains(':') == true ? arg : "backrooms:" + arg));
+        if (block == null || block.Id == 0) return TextCommandResult.Error("rig-error: no block " + arg);
+        Vec3f view = player.Entity.Pos.GetViewVector();
+        int dx = Math.Abs(view.X) >= Math.Abs(view.Z) ? Math.Sign(view.X) * 2 : 0, dz = dx == 0 ? Math.Sign(view.Z) * 2 : 0;
+        BlockPos pos = player.Entity.Pos.AsBlockPos.AddCopy(dx, 0, dz);
+        sapi.World.BlockAccessor.SetBlock(0, pos);
+        sapi.World.BlockAccessor.SetBlock(0, pos.UpCopy());
+        var sel = new BlockSelection { Position = pos, Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 0, 0.5) };
+        string failure = "";
+        bool placed = block.TryPlaceBlock(sapi.World, player, new ItemStack(block), sel, ref failure);
+        Block now = sapi.World.BlockAccessor.GetBlock(pos);
+        return TextCommandResult.Success($"rig-setdown {(placed ? "placed" : "refused " + failure)} {now.Code} at {pos.X} {pos.Y} {pos.Z} (held {block.Code}, facing {BlockFacing.HorizontalFromYaw(player.Entity.Pos.Yaw).Code})");
     }
 
     /// <summary>The nearest block (within 16 blocks of the player, 4 down to 6 up) whose code contains the text, or null.</summary>

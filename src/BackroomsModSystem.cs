@@ -154,7 +154,11 @@ public class BackroomsModSystem : ModSystem
         api.Event.OnGetClimate += OnGetClimateClient;
         // The world config arrives from the server after StartClientSide; resolve the world kind here, on the main
         // thread, so the climate callback (any thread) never reads the config's attribute tree
-        api.Event.LevelFinalize += () => clientWorldKind = BackroomsWorld.IsBackroomsClimate(capi.World.Config) ? 1 : 2;
+        api.Event.LevelFinalize += () =>
+        {
+            clientWorldKind = BackroomsWorld.IsBackroomsClimate(capi.World.Config) ? 1 : 2;
+            NoRainSystem.ClientDry = clientWorldKind == 1;
+        };
         clientFogListener = api.Event.RegisterGameTickListener(_ =>
         {
             if (clientWorldKind != 1) return;
@@ -178,9 +182,14 @@ public class BackroomsModSystem : ModSystem
 
     public override void Dispose()
     {
-        if (sapi != null) sapi.Event.OnGetClimate -= OnGetClimateServer;
+        if (sapi != null)
+        {
+            sapi.Event.OnGetClimate -= OnGetClimateServer;
+            NoRainSystem.ServerDry = false;
+        }
         if (capi != null)
         {
+            NoRainSystem.ClientDry = false;
             capi.Event.OnGetClimate -= OnGetClimateClient;
             capi.Event.UnregisterGameTickListener(clientFogListener);
         }
@@ -217,6 +226,8 @@ public class BackroomsModSystem : ModSystem
         generator = new WorldGenerator(sapi, layout);
         // (Last: the climate callbacks take the flag to mean that layout and generator exist)
         isBackroomsWorld = true;
+        // No rain, not even the kind nobody sees (NoRainSystem)
+        NoRainSystem.ServerDry = true;
         // Each player's air temperature goes to their client (which has no layout), for its climate and the character dialog
         sapi.Event.RegisterGameTickListener(PublishAirTemperatures, 250, 100);
 

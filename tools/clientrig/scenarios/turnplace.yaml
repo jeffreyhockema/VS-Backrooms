@@ -1,0 +1,43 @@
+description: Props turn to face whoever sets them down (0.701.6). In Level 0, props held in their north form (as the creative inventory has them) are set down as a right-click does, looking each of the four ways; each comes out with its front toward the player (the shots), a take-whole piece (the Level 14 bench, the wheelchair) too, while a bed lies head away as the game's own do. A Level 14 vending machine, its bench and wheelchair, a dresser, a plush and the carpet bedroll.
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set noon
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 0
+  - bot: wait 4000
+  - bot: ready 48
+  - bot: daylight
+  # Looking north: the front faces south, toward the player
+  - bot: look 0 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l14-vending-north
+  - expect_chat: placed backrooms:l14-vending-south
+  - shot: turn-vending-h0
+  - cmd: /backrooms rig setdown dresser-north
+  - expect_chat: placed backrooms:dresser-south
+  - shot: turn-dresser-h0
+  - cmd: /backrooms rig setdown l3999-plush-bear-north
+  - expect_chat: placed backrooms:l3999-plush-bear-south
+  - shot: turn-plush-h0
+  # A bed keeps the way you look: the head away from you
+  - cmd: /backrooms rig setdown carpetbedroll-north
+  - expect_chat: placed backrooms:carpetbedroll-north
+  - shot: turn-bedroll-h0
+  - bot: look 90 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l14-bench-north
+  - expect_chat: placed backrooms:l14-bench-west
+  - shot: turn-bench-h90
+  - bot: look 180 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l14-vending-north
+  - expect_chat: placed backrooms:l14-vending-north
+  - shot: turn-vending-h180
+  - bot: look 270 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l14-wheelchair-north
+  - expect_chat: placed backrooms:l14-wheelchair-east
+  - shot: turn-wheelchair-h270
+  - expect_no_log: Exception while
