@@ -1087,6 +1087,17 @@ man I was with did, and he didn't come out of it, and the hollow was empty when 
 
 RARE_CHAPTER = "rare"
 
+# The gunshot note (Modern Arsenal only): a folded note that carries this track (src/Entities/ArsenalBridge.cs NoteStack),
+# dropped now and then in caches from Level 4 down until its finder has read it. Special, so it never counts in the rare
+# chapter's total, which players without Modern Arsenal could never complete otherwise
+TRACKS.append(Track("arsenal-shot", "special", "Folded notes", None, chapter=RARE_CHAPTER, entries=[
+    E("arsenal-1", "One shot", """
+Found a pistol in a cupboard down here, rusted solid, and spent two days on it with fat and a file. The first shot was
+the loudest thing I've heard since I fell in. Everything heard it. Four came up the stairs before I stopped counting,
+and I had six rounds. I still carry it. I haven't fired it since. If you find one, it's for the last door, not the
+first."""),
+]))
+
 TRACKS.append(Track("rare-l0", "rare", "Folded notes", 0, chapter=RARE_CHAPTER, entries=[
     E("r-l0-1", "Red keys", """
 The Red Rooms keep keys. About one box in a dozen in there has a Level Key that hums when you strike it. I marked the

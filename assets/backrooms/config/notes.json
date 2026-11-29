@@ -1392,6 +1392,19 @@
    ]
   },
   {
+   "id": "arsenal-shot",
+   "cls": "special",
+   "level": -1,
+   "chapter": "rare",
+   "entries": [
+    {
+     "key": "arsenal-1",
+     "gate": [],
+     "mark": null
+    }
+   ]
+  },
+  {
    "id": "rare-l0",
    "cls": "rare",
    "level": 0,

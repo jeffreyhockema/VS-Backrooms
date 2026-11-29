@@ -5130,5 +5130,10 @@
 	"notetitle-lbasement-7": "A long ladder",
 
 	"waypoint-note-l7circle": "Standing stones (a note)",
-	"waypoint-note-l7cave": "A cave mouth in the deep (a note)"
+	"waypoint-note-l7cave": "A cave mouth in the deep (a note)",
+
+	"guide-salvage-arsenal": "<strong>Guns (Modern Arsenal)</strong><br>From Level 4 down, a cache now and then holds something from Modern Arsenal: a rusted gun, a rusted part, a handful of spent brass, a few corroded rounds, and the better guns only deeper. Nothing down here was made for them, and no one has found one that still works. At a Gunsmith Bench, found parts restore only the simpler iron guns; the rest need parts forged of steel. Corroded rounds misfire about one time in six. A shot is the loudest thing you can do: whatever hunts by sound hears it from far off, and comes for it. The 9th Road's camps now and then sell a repair kit, a lens or a few old rounds, dearly, and the road and the city buy spent brass. No one sells a gun.",
+
+	"note-arsenal-1": "Found a pistol in a cupboard down here, rusted solid, and spent two days on it with fat and a file. The first shot was the loudest thing I've heard since I fell in. Everything heard it. Four came up the stairs before I stopped counting, and I had six rounds. I still carry it. I haven't fired it since. If you find one, it's for the last door, not the first.",
+	"notetitle-arsenal-1": "One shot"
 }

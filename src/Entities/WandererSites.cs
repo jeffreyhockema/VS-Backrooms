@@ -64,7 +64,8 @@ public static class WandererSites
     {
         if (Site(trader) != site) SetSite(trader, site);
         if (LoadTradeProps(trader.Api, site) is not { } props) return false;
-        trader.TradeProps = props;
+        // (With Modern Arsenal, the road and the city trade a little of it: see ArsenalBridge.WithWares)
+        trader.TradeProps = ArsenalBridge.WithWares(site, props);
         if (!restock || trader.Inventory == null) return true;
         foreach (ItemSlotTrade slot in trader.Inventory.SellingSlots) Clear(slot);
         foreach (ItemSlotTrade slot in trader.Inventory.BuyingSlots) Clear(slot);
