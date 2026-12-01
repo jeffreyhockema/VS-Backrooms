@@ -565,18 +565,24 @@ public class RigCommands : ModSystem
     /// </summary>
     TextCommandResult SetDown(IServerPlayer player, string arg)
     {
-        Block block = sapi.World.GetBlock(new AssetLocation(arg?.Contains(':') == true ? arg : "backrooms:" + arg));
-        if (block == null || block.Id == 0) return TextCommandResult.Error("rig-error: no block " + arg);
+        // code[,blocked]: blocked puts a stone block on the spot's top first (a tall prop must then refuse)
+        string[] parts = (arg ?? "").Split(',');
+        string code = parts[0];
+        bool blocked = parts.Length > 1 && parts[1] == "blocked";
+        Block block = sapi.World.GetBlock(new AssetLocation(code.Contains(':') ? code : "backrooms:" + code));
+        if (block == null || block.Id == 0) return TextCommandResult.Error("rig-error: no block " + code);
         Vec3f view = player.Entity.Pos.GetViewVector();
         int dx = Math.Abs(view.X) >= Math.Abs(view.Z) ? Math.Sign(view.X) * 2 : 0, dz = dx == 0 ? Math.Sign(view.Z) * 2 : 0;
         BlockPos pos = player.Entity.Pos.AsBlockPos.AddCopy(dx, 0, dz);
-        sapi.World.BlockAccessor.SetBlock(0, pos);
-        sapi.World.BlockAccessor.SetBlock(0, pos.UpCopy());
+        for (int up = 0; up < 3; up++) sapi.World.BlockAccessor.SetBlock(0, pos.UpCopy(up));
+        if (blocked) sapi.World.BlockAccessor.SetBlock(sapi.World.GetBlock(new AssetLocation("game:rock-granite")).Id, pos.UpCopy(1));
         var sel = new BlockSelection { Position = pos, Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 0, 0.5) };
         string failure = "";
         bool placed = block.TryPlaceBlock(sapi.World, player, new ItemStack(block), sel, ref failure);
         Block now = sapi.World.BlockAccessor.GetBlock(pos);
-        return TextCommandResult.Success($"rig-setdown {(placed ? "placed" : "refused " + failure)} {now.Code} at {pos.X} {pos.Y} {pos.Z} (held {block.Code}, facing {BlockFacing.HorizontalFromYaw(player.Entity.Pos.Yaw).Code})");
+        // What stands over it (a tall prop's upper blocks)
+        string over = string.Join(", ", Enumerable.Range(1, 2).Select(up => sapi.World.BlockAccessor.GetBlock(pos.UpCopy(up)).Code?.ToShortString() ?? "air"));
+        return TextCommandResult.Success($"rig-setdown {(placed ? "placed" : "refused " + failure)} {now.Code} at {pos.X} {pos.Y} {pos.Z} (held {block.Code}, facing {BlockFacing.HorizontalFromYaw(player.Entity.Pos.Yaw).Code}; over it {over})");
     }
 
     /// <summary>The nearest block (within 16 blocks of the player, 4 down to 6 up) whose code contains the text, or null.</summary>

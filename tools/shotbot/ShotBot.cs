@@ -493,8 +493,11 @@ public class ShotBotSystem : ModSystem, IRenderer
                 t.GetField("currentCatgoryCode", any)?.SetValue(dlg, null);  // (the Everything tab)
                 t.GetMethod("FilterItemsBySearchText", any).Invoke(dlg, new object[] { text });
                 var shown = (System.Collections.IEnumerable)t.GetField("shownHandbookPages", any).GetValue(dlg);
-                var codes = shown.Cast<Vintagestory.GameContent.GuiHandbookPage>().Select(x => x.PageCode).Where(c => c.StartsWith("backrooms-")).ToList();
-                string found = $"hbfilter '{text}': {codes.Count} backrooms pages: {string.Join(" ", codes)}";
+                var pages = shown.Cast<Vintagestory.GameContent.GuiHandbookPage>().Select(x => x.PageCode).ToList();
+                var codes = pages.Where(c => c.StartsWith("backrooms-")).ToList();
+                // (and the mod's blocks and items it shows, each a page of its own: the creative inventory's forms)
+                var stacks = pages.Where(c => c.Contains("backrooms:")).ToList();
+                string found = $"hbfilter '{text}': {codes.Count} backrooms pages: {string.Join(" ", codes)}; {stacks.Count} backrooms block and item pages: {string.Join(" ", stacks.Take(16))}";
                 Log(found);
                 capi.Logger.Notification("[shotbot] " + found);
                 Wait(500);

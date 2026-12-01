@@ -45,7 +45,8 @@ public partial class CheatSystem
             "sip" => SmallSip(a, b, args[4] as string),
             "rain" => SmallRain(a, b, c),
             "turn" => SmallTurn(),
-            _ => TextCommandResult.Error("ore, sip, rain or turn"),
+            "forms" => SmallForms(),
+            _ => TextCommandResult.Error("ore, sip, rain, turn or forms"),
         };
     }
 
@@ -222,6 +223,18 @@ public partial class CheatSystem
             }
         }
         string line = $"smalltest turn: {turning} blocks ({turnedForms} of them north or we forms) turn to face whoever sets them down (e.g. {string.Join(", ", examples)}); {own} blocks turn by their own orientable or take-whole behaviour; {sideOnly} turned blocks do neither (their own block code places them, or their turned forms are not all there: {string.Join("; ", neither.Select(k => $"{k.Key} {k.Value}"))})";
+        sapi.Logger.Notification("[backrooms] " + line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary>What the creative inventory gained (<see cref="Props.CreativeFormsSystem"/>) and how many tall props set down whole; the full list goes to the log.</summary>
+    private TextCommandResult SmallForms()
+    {
+        var added = Props.CreativeFormsSystem.Added;
+        var byFamily = added.GroupBy(c => c.Split('-')[0]).OrderByDescending(g => g.Count()).Take(12).Select(g => $"{g.Key} {g.Count()}");
+        sapi.Logger.Notification("[backrooms] smalltest forms list: " + string.Join(" ", added));
+        sapi.Logger.Notification("[backrooms] smalltest forms skipped: " + string.Join(", ", Props.CreativeFormsSystem.Skipped));
+        string line = $"smalltest forms: {added.Count} more forms in the creative inventory (by first code part: {string.Join(", ", byFamily)}); {Props.CreativeFormsSystem.Skipped.Count} families with too many looks left as they were; {Props.TurnToPlacerSystem.Stacking} lower blocks set a tall prop down whole (of {Props.TurnToPlacerSystem.Given} that turn or stack)";
         sapi.Logger.Notification("[backrooms] " + line);
         return TextCommandResult.Success(line);
     }

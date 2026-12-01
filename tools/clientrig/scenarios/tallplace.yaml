@@ -1,0 +1,45 @@
+description: Tall props are set down whole (0.707.1). In Level 0, a prop two or three blocks high, held as the creative inventory lists it (its lower block), is set down with the blocks over it, turned the same way to face the player; with a block in the way over the spot nothing is set down. A Level 120 battery cabinet (two high), the Level 14 revolving door's middle panel (three high), and the battery again under a stone. Then the handbook (which lists what the creative inventory does) shows the plastic chair's colours and the mirror pillar's.
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set noon
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 0
+  - bot: wait 4000
+  - bot: ready 48
+  - bot: daylight
+  # Looking north: the front faces south, toward the player, and the upper block with it
+  - bot: look 0 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l120-battery-lower-north
+  - expect_chat: over it backrooms:l120-battery-upper-south
+  - bot: look 0 10
+  - bot: wait 600
+  - shot: tall-battery-h0
+  # Looking east: three high, facing west
+  - bot: look 90 10
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l14-revolving-1-front-lower-north
+  - expect_chat: over it backrooms:l14-revolving-1-front-middle-west, backrooms:l14-revolving-1-front-upper-west
+  - shot: tall-revolving-h90
+  # A stone where the upper block would go: refused, nothing set down
+  - bot: look 180 -12
+  - bot: wait 800
+  - cmd: /backrooms rig setdown l120-battery-lower-north,blocked
+  - expect_chat: refused notreplaceable
+  - shot: tall-blocked-h180
+  # The creative inventory's new forms show in the handbook too: the plastic chair in its three colours, the mirror pillar in six
+  - bot: hud on
+  - bot: handbook
+  - bot: wait 1500
+  - bot: hbfilter Plastic Chair
+  - expect_log: "block-backrooms:l3999-chair-pink-north"
+  - bot: wait 1500
+  - shot: forms-handbook-chairs
+  - bot: hbfilter Mirror Pillar
+  - expect_log: "block-backrooms:l3999-pillar-cyan"
+  - bot: wait 1500
+  - shot: forms-handbook-pillars
+  - bot: closeguis
+  - expect_no_log: "Exception while"
