@@ -201,6 +201,10 @@ def prepare_client_data(data):
     ints["viewDistance"] = 128
     for k in MUTED:
         ints[k] = 0
+    if os.environ.get("BACKROOMS_RIG_UNCAPPED"):
+        # frame-rate measurements (shotbot's `fps`): a vsync or fps cap hides the cost of a level behind the cap
+        ints["vsyncMode"] = 0
+        ints["maxFps"] = 1000
     with open(os.path.join(data, "clientsettings.json"), "w", encoding="utf-8") as f:
         json.dump(s, f, indent=2)
 
@@ -409,6 +413,9 @@ class Run:
                 self.bot(f"look {h} {pitch}", 10)
                 self.bot("wait 700", 10)
                 shot = f"{prefix}-{int(i):02d}-{name}"
+                if os.environ.get("BACKROOMS_RIG_SHOWCASE_FPS"):
+                    # frame times at each spot (shotbot `fps`; run with BACKROOMS_RIG_UNCAPPED=1), read from the chat log
+                    self.bot(f"fps {os.environ['BACKROOMS_RIG_SHOWCASE_FPS']} {shot}", 90)
                 if self.bot("shot " + shot, 60):
                     time.sleep(0.5)
                     p = os.path.join(self.botdir, shot + ".png")

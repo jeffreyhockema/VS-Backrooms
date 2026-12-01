@@ -1,0 +1,50 @@
+description: Frame-rate probe (run with BACKROOMS_RIG_UNCAPPED=1; change the level in the goto lines to compare levels): three arrivals in Level 3, 20 s still and 10 s each way, shotbot `fps` lines in chat.txt, and the server tick profile in server.log.
+steps:
+  - expect_no_startup_issues: ""
+  - server: /debug logticks 30
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set noon
+  - cmd: /backrooms goto 3
+  - bot: wait 4000
+  - bot: ready 64
+  - bot: wait 6000
+  - cmd: /backrooms menace
+  - bot: wait 1500
+  - bot: fps 20 L3-a0-still
+  - bot: look 90 0
+  - bot: wait 500
+  - bot: fps 10 L3-a0-east
+  - bot: look 270 0
+  - bot: wait 500
+  - bot: fps 10 L3-a0-west
+  - cmd: /backrooms menace
+  - cmd: /backrooms goto 3
+  - bot: wait 4000
+  - bot: ready 64
+  - bot: wait 6000
+  - cmd: /backrooms menace
+  - bot: wait 1500
+  - bot: fps 20 L3-a1-still
+  - bot: look 90 0
+  - bot: wait 500
+  - bot: fps 10 L3-a1-east
+  - bot: look 270 0
+  - bot: wait 500
+  - bot: fps 10 L3-a1-west
+  - cmd: /backrooms menace
+  - cmd: /backrooms goto 3
+  - bot: wait 4000
+  - bot: ready 64
+  - bot: wait 6000
+  - cmd: /backrooms menace
+  - bot: wait 1500
+  - bot: fps 20 L3-a2-still
+  - bot: look 90 0
+  - bot: wait 500
+  - bot: fps 10 L3-a2-east
+  - bot: look 270 0
+  - bot: wait 500
+  - bot: fps 10 L3-a2-west
+  - cmd: /backrooms menace
+  - expect_no_log: "Exception while"

@@ -42,6 +42,7 @@ namespace ShotBot;
 ///   approach text [dist]    teleports to dist blocks (default 3) from the nearest entity whose code contains text, on the near side
 ///   lookat text             turns to the nearest entity (not a player) within 64 blocks whose code contains text
 ///   movewait                waits until something (a goto, a threshold) has moved the player more than 50 blocks, at most 60 s
+///   fps seconds [label] [bg]  samples the frame times for that long and logs and chats one "#fps" line (frames, fps, mean/p50/p95/p99/max ms, entities loaded on this client); used to compare levels
 ///   mark name               append "name x y z heading pitch" (where the player stands now) to marks.txt and chat.txt
 ///   shot name               screenshot, moved to SHOTBOT_DIR/name.png
 ///   mega name               2x screenshot
@@ -147,9 +148,32 @@ public class ShotBotSystem : ModSystem, IRenderer
         Log("hold released");
     }
 
+    // fps: the frame times (ms) of the sampling window, while one is open
+    System.Collections.Generic.List<double> fpsFrames; DateTime fpsUntil; string fpsLabel; DateTime fpsStart;
+
+    void FpsReport()
+    {
+        var f = fpsFrames; fpsFrames = null;
+        if (f == null || f.Count == 0) { Log("fps: no frames"); return; }
+        double secs = (DateTime.UtcNow - fpsStart).TotalSeconds;
+        double sum = 0; foreach (double d in f) sum += d;
+        var sorted = f.OrderBy(d => d).ToList();
+        double Pct(double q) => sorted[Math.Min(sorted.Count - 1, (int)(q * sorted.Count))];
+        var ents = capi.World.LoadedEntities?.Count ?? 0;
+        string m = string.Format(CultureInfo.InvariantCulture, "#fps {0} frames {1} fps {2:0.0} mean {3:0.0} p50 {4:0.0} p95 {5:0.0} p99 {6:0.0} max {7:0.0} entities {8}",
+            fpsLabel, f.Count, f.Count / secs, sum / f.Count, Pct(0.5), Pct(0.95), Pct(0.99), sorted[sorted.Count - 1], ents);
+        Log(m);
+        try { File.AppendAllText(Path.Combine(dir, "chat.txt"), m + "\n"); } catch { }
+    }
+
     public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
     {
         DateTime now = DateTime.UtcNow;
+        if (fpsFrames != null)
+        {
+            fpsFrames.Add(deltaTime * 1000.0);
+            if (now >= fpsUntil) FpsReport();
+        }
         try { Hold(now); } catch (Exception ex) { Log("hold error: " + ex.Message); }
         if (pinBodyYaw is float pin)
         {
@@ -606,6 +630,17 @@ public class ShotBotSystem : ModSystem, IRenderer
             {
                 int seen = chatAtCmd;
                 WaitFor("chat", () => chatLines > seen, p.Length > 1 ? (int)D(p[1]) : 30000, () => Wait(500));
+                break;
+            }
+            case "fps":
+            {
+                fpsFrames = new System.Collections.Generic.List<double>();
+                fpsStart = DateTime.UtcNow;
+                fpsLabel = p.Length > 2 ? p[2] : "-";
+                int secs = (int)D(p[1]);
+                fpsUntil = fpsStart.AddSeconds(secs);
+                // ("bg": the commands after it run during the sampling, e.g. a walk or a string of teleports)
+                if (!(p.Length > 3 && p[3] == "bg")) WaitFor("fps", () => fpsFrames == null, secs * 1000 + 10000);
                 break;
             }
             case "mark":
