@@ -1,0 +1,117 @@
+description: Frame-rate probe while streaming chunks (BACKROOMS_RIG_UNCAPPED=1): creative, 12 blocks east every 1.5 s through Level 3 for 80 s, with the server tick profile (ticks.py-style: work = all minus sleep) in server.log.
+steps:
+  - expect_no_startup_issues: ""
+  - server: /debug logticks 30
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set noon
+  - cmd: /gamemode creative
+  - cmd: /backrooms goto 3
+  - bot: wait 4000
+  - bot: ready 64
+  - bot: wait 5000
+  - bot: look 90 0
+  - bot: fps 83 L3-stream bg
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - cmd: /tp ~12 ~ ~ timeout=3
+  - bot: wait 900
+  - bot: wait 4000
+  - cmd: /backrooms menace
+  - expect_no_log: "Exception while"
