@@ -1,0 +1,23 @@
+description: "The release zip (run with --mods <dir holding backroomsss_<version>.zip>): textures and shapes load from assets.pack, the world and the handbook render."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - bot: wait 3000
+  - bot: ready 48
+  - bot: cmd /backrooms heal
+  - bot: look 0 0
+  - shot: pack-world
+  - expect_shot: pack-world
+  - cmd: /backrooms where
+  - expect_chat: stability
+  - bot: hud on
+  - bot: handbook
+  - bot: hbfilter Plastic Chair
+  - expect_log: "block-backrooms:l3999-chair-pink-north"
+  - shot: pack-handbook
+  - expect_log: "assets: 12342 files from assets.pack"
+  - expect_no_log: "Texture asset 'backrooms:"
+  - expect_no_log: "Did not find required shape backrooms"
+  - expect_no_log: "Exception while"
+  - expect_no_log: Unhandled exception

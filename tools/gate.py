@@ -1157,7 +1157,22 @@ def stage_zip(st, ctx):
         mi = [n for n in names if n.endswith("modinfo.json")]
         zv = json.loads(z.read(mi[0]).decode("utf-8-sig")).get("version") if mi else None
         pdb = [n for n in names if n.endswith(".pdb")]
+        # The assets travel as one file, last (src/Packing/AssetPackSystem.cs): only what the game reads before mod
+        # code runs is loose, and the pack holds every asset of the build
+        loose_assets = [n for n in names if n.startswith("assets/") and n.split("/")[2:3] != ["lang"]]
+        packed = None
+        if "assets.pack" in names:
+            with zipfile.ZipFile(z.open("assets.pack")) as pk:
+                packed = len([n for n in pk.namelist() if not n.endswith("/")])
+        built = sum(len(f) for _, _, f in os.walk(os.path.join(rel, "Mods", "backroomsss", "assets")))
     size = os.path.getsize(zp) / 1048576
+    st.note("%d files in the zip; assets.pack %s, last: %s; %d assets in the build" % (len(names), "holds %d" % packed if packed is not None else "MISSING", names[-1] if names else "-", built))
+    if packed is None or names[-1] != "assets.pack":
+        return FAIL, "the zip has no assets.pack as its last entry (the Release build's PackModZip step)"
+    if loose_assets:
+        return FAIL, "assets outside assets.pack: " + ", ".join(loose_assets[:3])
+    if packed != built:
+        return FAIL, "assets.pack holds %d files, the build %d" % (packed, built)
     st.note("%s (%.1f MB, %d files)" % (zp, size, len(names)))
     disk = load_json(os.path.join(REPO, "modinfo.json"), {}).get("version")
     st.note("version: csproj %s, repo modinfo.json %s, modinfo in zip %s" % (ver, disk, zv))

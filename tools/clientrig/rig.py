@@ -209,9 +209,19 @@ def prepare_client_data(data):
         json.dump(s, f, indent=2)
 
 
+def build_in(mods):
+    """The Backrooms build in a mods dir: the backroomsss folder, or else a release zip (backroomsss_*.zip), or None."""
+    if os.path.exists(os.path.join(mods, "backroomsss")):
+        return os.path.join(mods, "backroomsss")
+    zips = sorted(glob.glob(os.path.join(mods, "backroomsss_*.zip")))
+    return zips[-1] if zips else None
+
+
 def prepare_mods(mods, root):
-    """The client's mods dir gets the shotbot beside the Backrooms build. The server gets a dir with the Backrooms build only."""
-    if not os.path.exists(os.path.join(mods, "backroomsss")):
+    """The client's mods dir gets the shotbot beside the Backrooms build. The server gets a dir with the Backrooms build only.
+    The build may be a release zip, to test what players install (the zip's assets.pack, src/Packing)."""
+    build = build_in(mods)
+    if not build:
         sys.exit(f"no backroomsss build in {mods}")
     dll = os.path.join(batch.SHOTBOT_BUILD, "shotbot.dll")
     src = os.path.join(REPO, "tools", "shotbot", "ShotBot.cs")
@@ -223,7 +233,11 @@ def prepare_mods(mods, root):
     batch.ensure_shotbot(mods)
     smods = os.path.join(root, "servermods")
     shutil.rmtree(smods, ignore_errors=True)
-    shutil.copytree(os.path.join(mods, "backroomsss"), os.path.join(smods, "backroomsss"))
+    if os.path.isdir(build):
+        shutil.copytree(build, os.path.join(smods, "backroomsss"))
+    else:
+        os.makedirs(smods)
+        shutil.copy(build, smods)
     return smods
 
 
@@ -704,7 +718,7 @@ def main():
             print(n, st)
         for p in problems:
             print("PROBLEM:", p)
-        if a.mods and not os.path.exists(os.path.join(a.mods, "backroomsss")):
+        if a.mods and not build_in(a.mods):
             print(f"PROBLEM: no backroomsss build in {a.mods}")
             problems.append("mods")
         print("scenario ok" if not problems else f"{len(problems)} problem(s)")

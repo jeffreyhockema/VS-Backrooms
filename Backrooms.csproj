@@ -38,6 +38,11 @@
       <HintPath>$(VintageStory)\Lib\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- (For Vintagestory.Common.Asset, which the game casts its assets to: see src/Packing/PackOrigin.cs) -->
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VintageStory)\VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="cairo-sharp">
       <HintPath>$(VintageStory)\Lib\cairo-sharp.dll</HintPath>
       <Private>false</Private>
@@ -55,13 +60,61 @@
     <Content Include="modicon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!-- Release builds also produce a distributable zip in bin\ -->
+  <!-- Release builds also produce a distributable zip in bin\. The assets go in it as one file, assets.pack (see
+       src/Packing/AssetPackSystem.cs): the game unpacks a code mod's zip file by file on its main thread, and 12,000
+       loose files took long enough for the game to be closed part way. Only what the game reads straight from the
+       mod's folder stays loose (the dll, modinfo, worldconfig, the icon and the lang files, which the world
+       settings screen reads before any mod code runs); the pack goes last, so a cut-short unpack is always the
+       pack's, which the mod checks and mends. -->
+  <UsingTask TaskName="PackModZip" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceDirectory ParameterType="System.String" Required="true" />
+      <DestinationFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string root = Path.GetFullPath(SourceDirectory).TrimEnd('\\', '/');
+        string assets = Path.Combine(root, "assets");
+        string pack = Path.Combine(Path.GetTempPath(), "backrooms-assets-" + Guid.NewGuid().ToString("N") + ".pack");
+        Func<string, string> rel = p => p.Substring(root.Length + 1).Replace('\\', '/');
+        Func<string, bool> isLang = p => { string[] s = rel(p).Split('/'); return s.Length > 3 && s[0] == "assets" && s[2] == "lang"; };
+        Func<string, CompressionLevel> level = p => { string x = Path.GetExtension(p).ToLowerInvariant(); return x == ".png" || x == ".ogg" ? CompressionLevel.NoCompression : CompressionLevel.Optimal; };
+        string[] all = Directory.GetFiles(assets, "*", SearchOption.AllDirectories).OrderBy(p => rel(p), StringComparer.Ordinal).ToArray();
+        int packed = 0;
+        using (ZipArchive z = ZipFile.Open(pack, ZipArchiveMode.Create))
+        {
+          foreach (string f in all) { z.CreateEntryFromFile(f, rel(f).Substring("assets/".Length), level(f)); packed++; }
+        }
+        if (File.Exists(DestinationFile)) File.Delete(DestinationFile);
+        int loose = 0;
+        using (ZipArchive z = ZipFile.Open(DestinationFile, ZipArchiveMode.Create))
+        {
+          foreach (string name in new[] { "backroomsss.dll", "modinfo.json", "worldconfig.json", "modicon.png" })
+          {
+            string f = Path.Combine(root, name);
+            if (File.Exists(f)) { z.CreateEntryFromFile(f, name, CompressionLevel.Optimal); loose++; }
+          }
+          foreach (string f in all.Where(isLang)) { z.CreateEntryFromFile(f, rel(f), CompressionLevel.Optimal); loose++; }
+          string[] stray = Directory.GetFiles(root, "*", SearchOption.TopDirectoryOnly).Select(Path.GetFileName)
+            .Where(n => !new[] { "backroomsss.dll", "modinfo.json", "worldconfig.json", "modicon.png" }.Contains(n)).ToArray();
+          if (stray.Length > 0) Log.LogWarning("Left out of the zip: " + string.Join(", ", stray));
+          z.CreateEntryFromFile(pack, "assets.pack", CompressionLevel.NoCompression);
+        }
+        File.Delete(pack);
+        Log.LogMessage(MessageImportance.High, "Packed " + packed + " assets into assets.pack; the zip holds " + (loose + 1) + " files");
+      ]]></Code>
+    </Task>
+  </UsingTask>
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="bin\backroomsss_$(Version).zip" Overwrite="true" />
+    <PackModZip SourceDirectory="$(OutputPath)" DestinationFile="bin\backroomsss_$(Version).zip" />
   </Target>
 
   <PropertyGroup>
-    <Version>0.707.1</Version>
+    <Version>0.707.2</Version>
   </PropertyGroup>
 
 </Project>
