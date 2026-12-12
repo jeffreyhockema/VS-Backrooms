@@ -1,0 +1,59 @@
+description: "Kitty's House never becomes where you wake (0.707.3): its beds set no wake point, a wake point already there is forgotten at death, and Level 8's roof gives up its ore but not its rock."
+steps:
+  - bot: closeguis
+  - cmd: /backrooms goto 5
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms director off
+  - cmd: /backrooms stat rest 0.1
+  - sleep: 2500
+  - cmd: /backrooms rig sleep
+  - expect_chat: rig-sleep ok
+  - bot: wait 1500
+  # A bed in Kitty's House: slept in, but it must not move the wake point off Level 5's bed
+  - cmd: /backrooms goto 974
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms where
+  - expect_chat: Level 974
+  - cmd: /backrooms stat rest 0.1
+  - sleep: 2500
+  - cmd: /backrooms rig sleep
+  - expect_chat: rig-sleep ok
+  - bot: wait 1500
+  - shot: kitty-bed
+  - cmd: /backrooms die
+  - bot: wait 4000
+  - bot: respawn
+  - bot: wait 5000
+  - bot: closeguis
+  - cmd: /backrooms where
+  - expect_chat: Level 5
+  # An old save's wake point inside the house: forgotten when they die, and they wake in the Lobby
+  - cmd: /backrooms goto 974
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms smalltest kittyspawn
+  - expect_chat: "Level 974"
+  - cmd: /backrooms die
+  - bot: wait 4000
+  - expect_log: "spawn point was in Kitty's House; cleared"
+  - bot: respawn
+  - bot: wait 5000
+  - bot: closeguis
+  - cmd: /backrooms where
+  - expect_chat: Level 0
+  - shot: woke-lobby
+  - expect_shot: woke-lobby
+  # Level 8's roof: ore all breakable, rock still held
+  # (The first asks for Level 8's chunks; they take a minute or two to generate)
+  - cmd: /backrooms smalltest roof 8 6 24
+  - sleep: 40000
+  - cmd: /backrooms smalltest roof 8 6 24
+  - sleep: 40000
+  - cmd: /backrooms smalltest roof 8 6 24
+  - sleep: 40000
+  - cmd: /backrooms smalltest roof 8 6 24
+  - expect_chat: "unbreakable 0), rock"
+  - expect_no_log: "Exception while"
+  - expect_no_log: Unhandled exception

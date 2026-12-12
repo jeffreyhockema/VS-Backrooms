@@ -179,6 +179,8 @@ public class L974System : ModSystem
             };
             api.Event.DidBreakBlock += OnBrokeBlock;
             api.Event.PlayerDisconnect += OnPlayerDisconnect;
+            api.Event.PlayerDeath += OnPlayerDeath;
+            api.Event.PlayerNowPlaying += ForgetHouseSpawn;
         });
     }
 
@@ -191,6 +193,8 @@ public class L974System : ModSystem
         serverApi.Event.GameWorldSave -= OnGameWorldSave;
         serverApi.Event.DidBreakBlock -= OnBrokeBlock;
         serverApi.Event.PlayerDisconnect -= OnPlayerDisconnect;
+        serverApi.Event.PlayerDeath -= OnPlayerDeath;
+        serverApi.Event.PlayerNowPlaying -= ForgetHouseSpawn;
         // (Static, for Watched: it must not outlive this world in a process that goes on to load another)
         if (sapi == serverApi) sapi = null;
         serverApi = null;
@@ -220,6 +224,23 @@ public class L974System : ModSystem
     private double Now => sapi.World.Calendar.TotalHours;
 
     private int LevelAt(double x, double z) => layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(x)), WorldLayout.MacroOf((int)Math.Floor(z)));
+
+    /// <summary>Whether a position is in Level 974 (never outside a Backrooms world, or on the client).</summary>
+    public bool InLevel974(double x, double z) => layout != null && LevelAt(x, z) == WorldLayout.Level974;
+
+    private void OnPlayerDeath(IServerPlayer player, DamageSource source) => ForgetHouseSpawn(player);
+
+    /// <summary>
+    /// Nobody wakes in Kitty's House after a death. A spawn point in it (before 0.707.3 its bed set one, and a temporal
+    /// gear still can) brought them back there every time, and the way out (the gift they brought) may be lost or left
+    /// in their body: so it is forgotten, and they wake where they would had they never set one (the Lobby).
+    /// </summary>
+    private void ForgetHouseSpawn(IServerPlayer player)
+    {
+        if (layout == null || player?.GetSpawnPosition(false) is not { } spawn || !InLevel974(spawn.X, spawn.Z)) return;
+        player.ClearSpawnPosition();
+        sapi.Logger.Notification("[backrooms] {0}'s spawn point was in Kitty's House; cleared", player.PlayerName);
+    }
 
     private HouseState StateOf((int, int) house)
     {
@@ -851,8 +872,10 @@ public class L974System : ModSystem
         bool woke;
         if (home)
         {
+            // (Never back into the house: a spawn point set there is forgotten, for the world's own)
+            ForgetHouseSpawn(player);
             FuzzyEntityPos spawn = player.GetSpawnPosition(false);
-            woke = spawn != null;
+            woke = spawn != null && !InLevel974(spawn.X, spawn.Z);
             if (woke) entity.TeleportToDouble(spawn.X, spawn.Y, spawn.Z);
             if (woke) Say(player, "backrooms:l974-wake-home");
         }

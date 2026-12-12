@@ -28,7 +28,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3)")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -46,7 +46,9 @@ public partial class CheatSystem
             "rain" => SmallRain(a, b, c),
             "turn" => SmallTurn(),
             "forms" => SmallForms(),
-            _ => TextCommandResult.Error("ore, sip, rain, turn or forms"),
+            "roof" => SmallRoof(a, b, c),
+            "kittyspawn" => SmallKittySpawn(args.Caller.Player as IServerPlayer),
+            _ => TextCommandResult.Error("ore, sip, rain, turn, forms, roof or kittyspawn"),
         };
     }
 
@@ -198,6 +200,73 @@ public partial class CheatSystem
     }
 
     /// <summary>How many of this mod's block types turn to face whoever sets them down, and how many turned forms of them a placer can reach.</summary>
+    /// <summary>
+    /// <c>smalltest roof</c>: the ore and the rock in a level's roof (from <see cref="Salvage.Protection.RoofFrom"/> up to
+    /// the mantle) round some spots, and how many of each the game's own tool-tier check calls unbreakable. Ore should
+    /// never be (0.707.3); the rock still is, wherever it is solid up to the mantle.
+    /// </summary>
+    private TextCommandResult SmallRoof(string levelText, int sites, int radius)
+    {
+        if (layout == null) return TextCommandResult.Error("This is not a Backrooms world");
+        int level = WorldLayout.FromDisplayName(levelText);
+        if (level < 0) return TextCommandResult.Error("no such level");
+        sites = Math.Clamp(sites > 0 ? sites : 4, 1, 24);
+        radius = Math.Clamp(radius > 0 ? radius : 32, 8, 128);
+        int roof = Salvage.Protection.RoofFrom(level);
+        if (roof == int.MaxValue) return TextCommandResult.Error("that level has no roof");
+        var spots = StairScanSites(level, sites, radius);
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        int floor = geometry.FloorFor(level);
+        int notReady = 0, columns = 0;
+        var seen = new HashSet<(int, int)>();
+        foreach (var (sx, sz) in spots)
+            for (int cz = (sz - radius) >> 5; cz <= (sz + radius) >> 5; cz++)
+                for (int cx = (sx - radius) >> 5; cx <= (sx + radius) >> 5; cx++)
+                {
+                    if (!seen.Add((cx, cz))) continue;
+                    columns++;
+                    if (ba.GetChunkAtBlockPos(cx * 32 + 1, floor + 1, cz * 32 + 1) != null) continue;
+                    sapi.WorldManager.LoadChunkColumn(cx, cz, true);
+                    notReady++;
+                }
+        if (notReady > 0) return TextCommandResult.Success($"smalltest roof: {notReady} of {columns} chunk columns are loading; run it again in a moment");
+        long ore = 0, oreFixed = 0, rock = 0, rockFixed = 0;
+        var pos = new BlockPos(0);
+        foreach (var (sx, sz) in spots)
+            for (int x = sx - radius; x <= sx + radius; x++)
+                for (int z = sz - radius; z <= sz + radius; z++)
+                {
+                    if (layout.LevelAt(WorldLayout.MacroOf(x), WorldLayout.MacroOf(z)) != level) continue;
+                    for (int y = floor + roof; y < geometry.CapY; y++)
+                    {
+                        pos.Set(x, y, z);
+                        Block block = ba.GetBlock(pos);
+                        if (block.Id == 0 || block.Code.Domain != "game") continue;
+                        bool isOre = block.Code.Path.StartsWith("ore-"), isRock = block.Code.Path.StartsWith("rock-");
+                        if (!isOre && !isRock) continue;
+                        bool unbreakable = block.GetRequiredMiningTier(sapi.World, pos) >= Salvage.Protection.UnbreakableTier;
+                        if (isOre) { ore++; if (unbreakable) oreFixed++; }
+                        else { rock++; if (unbreakable) rockFixed++; }
+                    }
+                }
+        string line = $"smalltest roof: Level {levelText}, {spots.Length} sites of radius {radius}, roof from rel {roof}: ore {ore} (unbreakable {oreFixed}), rock {rock} (unbreakable {rockFixed})";
+        sapi.Logger.Notification(line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary><c>smalltest kittyspawn</c>: sets the caller's spawn point where they stand, as a bed would.</summary>
+    private TextCommandResult SmallKittySpawn(IServerPlayer player)
+    {
+        if (layout == null) return TextCommandResult.Error("This is not a Backrooms world");
+        if (player?.Entity == null) return TextCommandResult.Error("run it as a player");
+        var p = player.Entity.Pos;
+        player.SetSpawnPosition(new PlayerSpawnPos((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z)));
+        int level = layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(p.X)), WorldLayout.MacroOf((int)Math.Floor(p.Z)));
+        string line = $"smalltest kittyspawn: spawn point set at {(int)p.X} {(int)p.Y} {(int)p.Z}, Level {WorldLayout.DisplayNumber(level)}";
+        sapi.Logger.Notification(line);
+        return TextCommandResult.Success(line);
+    }
+
     private TextCommandResult SmallTurn()
     {
         int turning = 0, turnedForms = 0, sideOnly = 0, own = 0;

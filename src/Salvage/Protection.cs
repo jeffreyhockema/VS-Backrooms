@@ -286,6 +286,9 @@ public sealed class Protection
         if (kind != BreakKind.Structure && !(kind == BreakKind.None && IsRock(block))) return false;
         int wallRoof = DividingWallRoof(pos.X, pos.Z);
         if (wallRoof != int.MaxValue && pos.Y - geometry.FloorFor(LevelAt(pos.X, pos.Z)) >= wallRoof) return true;
+        // Ore always comes out, even in the roof over Level 8's caves, where it runs on up into the rock: a hole left by
+        // it ends at the mantle, and the rock round it still holds (its own column is still solid above it)
+        if (IsOre(block)) return false;
         return IsRoof(blocks, pos);
     }
 
@@ -315,6 +318,9 @@ public sealed class Protection
         string path = block.Code.Path;
         return IsFirstPart(path, "rock") || IsFirstPart(path, "ore") || IsFirstPart(path, "crackedrock");
     }
+
+    /// <summary>Ore and the minerals that come as ore blocks (coal, quartz, sulfur and so on).</summary>
+    private static bool IsOre(Block block) => block.Code.Domain == "game" && IsFirstPart(block.Code.Path, "ore");
 
     /// <summary>Whether a code's first part is this (as <see cref="RegistryObject.FirstCodePart"/>, without splitting the code).</summary>
     private static bool IsFirstPart(string path, string first) =>

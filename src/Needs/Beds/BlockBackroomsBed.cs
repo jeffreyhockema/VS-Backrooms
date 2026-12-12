@@ -127,8 +127,10 @@ public class BlockBackroomsBed : Block
         if (bed == null || bed.MountedBy != null) return false;
         Vec3d beside = byPlayer.Entity.Pos.XYZ;
         if (!byPlayer.Entity.TryMount(bed)) return false;
-        // Progression 3.8: the last bed slept in is where they wake after a death (else their Level 0 home)
-        (byPlayer as IServerPlayer)?.SetSpawnPosition(new PlayerSpawnPos((int)Math.Floor(beside.X), (int)Math.Floor(beside.Y), (int)Math.Floor(beside.Z)));
+        // Progression 3.8: the last bed slept in is where they wake after a death (else their Level 0 home). Not Kitty's:
+        // waking there after a death, with the gift that is the only way out maybe lost, was a trap with no end
+        if (api.ModLoader.GetModSystem<Regions.L974System>()?.InLevel974(beside.X, beside.Z) != true)
+            (byPlayer as IServerPlayer)?.SetSpawnPosition(new PlayerSpawnPos((int)Math.Floor(beside.X), (int)Math.Floor(beside.Y), (int)Math.Floor(beside.Z)));
         return true;
     }
 

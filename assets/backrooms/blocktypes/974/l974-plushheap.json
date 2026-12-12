@@ -1,4 +1,4 @@
-// Level 974: a heap of plush toys on the bedroom floor (they are Kitty's: the code marks what it drops)
+// Level 974: a heap of plush toys on the bedroom floor (breaking it offends Kitty; what it drops is cute, and after a day without the gift you brought Kitty will take one)
 {
 	"code": "l974-plushheap",
 	"variantgroups": [
