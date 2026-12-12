@@ -44,7 +44,7 @@ In Level 0 (the Lobby, where nothing hunts), the dummy carrying a candle: a crea
 
 ## Isolation cases (`--only iso`, the rate rolls and one kind at a time)
 
-`iso-rates` runs `/backrooms ratecheck` for a set of levels and bands and asserts the bodies and sounds per hour against the isolation plan's bounds. `iso-one-kind` checks that the rolls with one menacing entity about put down no body at all (the control does), then that a stalking Hound about a Level 1 dummy for two minutes is the only body put down for it.
+`iso-rates` runs `/backrooms ratecheck` for a set of levels and bands and asserts the bodies and sounds per hour against the isolation plan's bounds. `iso-one-kind` checks that the rolls with one menacing entity about put down no body at all (the control does), then that a stalking Hound about a Level 1 dummy for two minutes is the only body put down for it. `iso-kinds-juvenile` (0.707.5): a ripe Clump remnant by a Level 2 dummy with a Hound and a Smiler about waits (two kinds is Level 2's limit), and by one with only a Hound about it grows.
 
 ## Hound cases (`--only iso-hound`)
 
@@ -80,7 +80,7 @@ pure-math check of docs/design/needs/README.md passes) and `needs-rates` (`ratec
 
 `p7-stealer-fed`, `p7-stealer-hungry` and `p7-stealer-glimpse`: a fed Skin-Stealer (`/backrooms feed fed`) stays docile near a
 dummy, a hungry one comes for it, and a hungry one's glimpse is read from the log. `p7-flicker` starts a Level 1 Flickering
-(`/backrooms flicker`) and asserts the lights go out and a Hound hunts until they come back.
+(`/backrooms flicker`) and asserts the lights go out and a Hound hunts until they come back. `p7-flicker-killed` (0.707.5) kills the Flickering's Hounds once they are down (`/entity cmd e[type=backrooms:hound,alive=true] kill`) and asserts the lights come back within 10 s, and not before.
 
 ## Felt rates (`--only felt`)
 

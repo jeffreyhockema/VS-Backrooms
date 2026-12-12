@@ -180,6 +180,7 @@
 						},
 						"investigateSeconds": 8,
 						"searchSeconds": 10,
+						"leavesAfterSearch": true,
 						"retaliateSeconds": 60,
 						"fleeSpeed": 0.065,
 						"catchWindowSeconds": 1.5

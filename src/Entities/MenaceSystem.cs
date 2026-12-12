@@ -843,7 +843,8 @@ public partial class MenaceSystem : ModSystem
         // Levels 8 and 9: one Hound pack at a time, and a quiet after it (MenaceSystem.HoundPacks.cs). Held back, it is a body
         // that did not come, like a failed spawn: the other creatures keep their own rates
         if (entry?.Code == Roster.Hound && HoundHeldBack(actor, aa, mates)) return;
-        if (entry != null && TrySpawn(actor, aa, entry, kind))
+        // (The kinds were counted round the one the roll was for; counted again round the one it comes for, with what it is)
+        if (entry != null && KindFits(actor, aa.Level, entry.Code) && TrySpawn(actor, aa, entry, kind))
         {
             watch.LastBodyMs = nowMs;
             if (entry.Code == Roster.Hound) NoteHoundPack(actor, aa, kind, party);
@@ -950,10 +951,40 @@ public partial class MenaceSystem : ModSystem
         if (TrySpawn(target, watch.Now, hunters, Encounter.Hunt, watch.FlickerUntilHours, setPiece: true, minDistance: FlickerMinDistance, failedTries: failed))
         {
             watch.LastBodyMs = sapi.World.ElapsedMilliseconds;
+            long[] pack = lastPack.Select(e => e.EntityId).ToArray();
+            sapi.World.RegisterCallback(_ => WatchDarkHunters(target, watch, pack), DarkWatchMs);
             return;
         }
         if (Logging) sapi.Logger.Notification("[backrooms] flicker: no place for the Hounds yet (try {0}), again in {1} s", failed + 1, FlickerRetryMs / 1000);
         sapi.World.RegisterCallback(_ => SendDarkHunters(target, watch, hunters, failed + 1), FlickerRetryMs);
+    }
+
+    /// <summary>How often (ms) the dark's hunters are counted (<see cref="WatchDarkHunters"/>).</summary>
+    private const int DarkWatchMs = 2000;
+
+    /// <summary>
+    /// The dark ends with its hunters: once none of those put down for it is left alive (killed, or fled and gone), the lights
+    /// come back at once, for everyone in that same dark, instead of at the end of its time (a Flickering's 45 minutes of game
+    /// time, about a minute and a half, waited out in the dark with nothing left in it).
+    /// </summary>
+    private void WatchDarkHunters(Entity target, Watch watch, long[] pack)
+    {
+        double hours = sapi.World.Calendar.TotalHours, until = watch.FlickerUntilHours;
+        if (!StillHere(target) || hours >= until) return;
+        if (pack.Any(id => sapi.World.GetEntityById(id) is { Alive: true }))
+        {
+            sapi.World.RegisterCallback(_ => WatchDarkHunters(target, watch, pack), DarkWatchMs);
+            return;
+        }
+        // (The party shares the one dark: ShareDark gave each the same end)
+        foreach (KeyValuePair<long, Watch> each in watches)
+        {
+            if (each.Value.FlickerUntilHours != until) continue;
+            each.Value.FlickerUntilHours = hours;
+            each.Value.Now.Flickering = false;
+            sapi.World.GetEntityById(each.Key)?.WatchedAttributes.SetDouble(FlickerKey, hours);
+        }
+        if (Logging) sapi.Logger.Notification("[backrooms] the dark's hunters are dead or gone: the lights come back for {0}", (target as EntityPlayer)?.Player?.PlayerName ?? target.Code.ToString());
     }
 
     // ================= Where people have been looking =================
@@ -1062,6 +1093,19 @@ public partial class MenaceSystem : ModSystem
     private int CountMenacingKinds(Entity target) =>
         sapi.World.GetEntitiesAround(target.Pos.XYZ, 64, 24, e => e.Alive && EntityBehaviorMenace.KindOf(e) is Encounter.Glimpse or Encounter.Stalk or Encounter.Hunt or Encounter.Leave or Encounter.Investigate or Encounter.Search)
             .Select(e => e.Code.ToString()).Distinct().Count();
+
+    /// <summary>
+    /// Whether one more body of <paramref name="code"/> may come for <paramref name="target"/> under the level's kinds rule
+    /// (<see cref="Roster.MaxKinds"/>): its kind is already about, or there are fewer kinds about than the level allows. Also
+    /// asked of what the director puts down outside its roll, such as a remnant's juvenile Clump, which before came whatever
+    /// was about (three kinds at once in Level 2).
+    /// </summary>
+    public bool KindFits(Entity target, int level, string code)
+    {
+        var kinds = new HashSet<string>(sapi.World.GetEntitiesAround(target.Pos.XYZ, 64, 24, e => e.Alive && EntityBehaviorMenace.KindOf(e) is Encounter.Glimpse or Encounter.Stalk or Encounter.Hunt or Encounter.Leave or Encounter.Investigate or Encounter.Search)
+            .Select(e => e.Code.ToString()));
+        return kinds.Contains(code) || kinds.Count < Roster.MaxKinds(level);
+    }
 
     /// <summary>How much longer than the level's sound gap one person's next distant sound may be put off (a fraction of the gap, at random).</summary>
     private const double SoundGapJitter = 0.5;

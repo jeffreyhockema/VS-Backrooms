@@ -4,7 +4,7 @@
 		"var": 6
 	},
 	"selling": {
-		"maxItems": 9,
+		"maxItems": 10,
 		"list": [
 			{
 				"code": "game:gear-temporal",
@@ -138,6 +138,19 @@
 			},
 			{
 				"code": "game:seeds-cabbage",
+				"type": "item",
+				"stacksize": 4,
+				"stock": {
+					"avg": 2,
+					"var": 0.5
+				},
+				"price": {
+					"avg": 2,
+					"var": 0.5
+				}
+			},
+			{
+				"code": "game:seeds-onion",
 				"type": "item",
 				"stacksize": 4,
 				"stock": {

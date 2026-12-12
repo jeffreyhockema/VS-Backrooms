@@ -178,14 +178,21 @@ public partial class MenaceSystem
     /// <summary>
     /// Puts down a juvenile Clump (a remnant has grown one) as an ambusher the director owns, hunting the nearest
     /// player. The engine scales a model per type, not per entity, so it is full size, with only
-    /// <see cref="JuvenileHealth"/> health. Null if it could not.
+    /// <see cref="JuvenileHealth"/> health. Null if it could not (it waits): nor while it would make one kind more than the
+    /// level allows about them (<see cref="KindFits"/>).
     /// </summary>
     public Entity SpawnJuvenileClump(Vec3d at, Entity target)
     {
         if (layout == null || target == null || !Setting.Entities || Paused || !types.TryGetValue(Roster.Clump, out EntityProperties type)) return null;
         // (Only for a player in danger: otherwise it waits)
-        if (!target.Alive || (target is EntityPlayer player ? player.Player?.WorldData.CurrentGameMode is EnumGameMode.Creative or EnumGameMode.Spectator : !Senses.IsTestTarget(target))
-            || AssessmentOf(target).Band == MenaceBand.Safe) return null;
+        if (!target.Alive || (target is EntityPlayer player ? player.Player?.WorldData.CurrentGameMode is EnumGameMode.Creative or EnumGameMode.Spectator : !Senses.IsTestTarget(target))) return null;
+        Assessment a = AssessmentOf(target);
+        if (a.Band == MenaceBand.Safe) return null;
+        if (!KindFits(target, a.Level, Roster.Clump))
+        {
+            if (Logging) sapi.Logger.Notification("[backrooms] a juvenile Clump waits at {0:0},{1:0},{2:0}: as many kinds of thing are about as Level {3} allows", at.X, at.Y, at.Z, a.Level);
+            return null;
+        }
         Entity clump = Spawn(type, at, target, Encounter.Stalk, passive: false);
         if (clump?.GetBehavior<EntityBehaviorHealth>() is { } health)
         {

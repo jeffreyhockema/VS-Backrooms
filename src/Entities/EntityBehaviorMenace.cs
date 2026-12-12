@@ -59,6 +59,15 @@ public class EntityBehaviorMenace : EntityBehavior
     private float rangedDamageMul = 1;
     private long leftAtMs, lastSeenMs;
 
+    /// <summary>
+    /// Leaving: within <see cref="LeaveNear"/> blocks of someone it must be out of everyone's sight for <see cref="LeaveUnseenNearMs"/>
+    /// before it is gone, further off only <see cref="LeaveUnseenMs"/>; and once it has been leaving for <see cref="LeaveMaxMs"/>,
+    /// further off than that, it goes even if seen. (Was 1.5 s unseen anywhere, or 20 s whatever: fleeing Hounds were gone a few
+    /// blocks away round a corner, with their meat and hide.)
+    /// </summary>
+    private const double LeaveNear = 16;
+    private const long LeaveUnseenMs = 1500, LeaveUnseenNearMs = 8000, LeaveMaxMs = 60_000;
+
     public EntityBehaviorMenace(Entity entity) : base(entity) { }
 
     public override string PropertyName() => "backrooms-menace";
@@ -292,9 +301,12 @@ public class EntityBehaviorMenace : EntityBehavior
                 if (PhaseMs > searchSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Leave:
-                // Gone the moment nobody is looking, or once far enough off and out of sight
-                double away = target == null ? 99 : target.Pos.DistanceTo(pos);
-                if (now - lastSeenMs > 1500 || away > 30 && !seen || now - leftAtMs > 20_000) Despawn();
+                // Gone once out of sight: at once if well away from everyone, after a while if close (a Hound that limps off round
+                // the corner is still there to be finished, not gone three blocks away); and in the end even in sight, if well away
+                double nearest = target == null ? double.MaxValue : target.Pos.DistanceTo(pos);
+                foreach (Entity who in players) nearest = Math.Min(nearest, who.Pos.DistanceTo(pos));
+                bool far = nearest >= LeaveNear;
+                if (!seen && now - lastSeenMs > (far ? LeaveUnseenMs : LeaveUnseenNearMs) || far && now - leftAtMs > LeaveMaxMs) Despawn();
                 break;
         }
     }

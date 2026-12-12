@@ -51,7 +51,7 @@
 			"type": "item",
 			"code": "game:rot",
 			"quantity": {
-				"avg": 0.17,
+				"avg": 0.3,
 				"var": 0
 			}
 		},

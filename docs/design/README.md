@@ -30,5 +30,6 @@ They contain spoilers for every level.
 | [handbook-audit-0.610.md](handbook-audit-0.610.md), [moddb-audit-0.610.md](moddb-audit-0.610.md) | The 0.610.0 audits of the handbook text and the mod page against the code |
 | [balance-spec.yaml](balance-spec.yaml) | The balance spec the gate checks numbers against |
 | [future-levels.md](future-levels.md) | Level ideas and whether they fit (Level 73 has since been built; Infinite IKEA is not) |
+| [later.md](later.md) | Ideas parked for later: fast travel or home recall, Level 5's rooms, sprinklers on crops |
 
 The review image sheets these documents mention (`level-review/`, `entity-review/`, `visual-review/*.jpg`, the Hub renders) are not part of the public repository.

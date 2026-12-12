@@ -903,7 +903,46 @@ def t_iso_one_kind(c):
         with_one["bodies"], control["bodies"], sorted(others) or "none", " (the Hound left)" if left else "")
 
 
-ISO_CASES = [("iso-rates", t_iso_rates), ("iso-one-kind", t_iso_one_kind)]
+def t_iso_kinds_juvenile(c):
+    """0.707.5: what grows outside the director's roll keeps to the level's kinds rule (two kinds in Level 2). A ripe Clump
+    remnant by a Level 2 dummy with a Hound and a Smiler about waits; by one with only a Hound about it grows."""
+    ev = "no run"
+    for attempt in range(3):
+        try:
+            e = Enc(c, "hound", "stalk", 20, level="2", min_band=("Approach", "Threshold"))
+        except RuntimeError as ex:
+            ev = "attempt %d: %s" % (attempt + 1, ex)
+            continue
+        m = c.srv.mark()
+        c.srv.cmd("/backrooms encounter smiler stalk %d %d 20" % e.dummy)
+        r = c.srv.wait(lambda l: ("put down" in l and l) or ("Found nowhere" in l and l) or ("No such" in l and l), m, 15)
+        if not r or "put down" not in r:
+            ev = "attempt %d: no Smiler: %s" % (attempt + 1, r)
+            e.finish()
+            continue
+        m1 = c.srv.mark()
+        c.srv.cmd("/backrooms remnant place")
+        c.srv.cmd("/backrooms remnant grow")
+        first = c.srv.wait(lambda l: ("a juvenile Clump waits" in l and l) or ("a juvenile Clump grows" in l and l), m1, 25)
+        held = bool(first) and "waits" in first
+        e.finish()
+        # (The control: one kind about, so the juvenile makes two and may come)
+        try:
+            e2 = Enc(c, "hound", "stalk", 20, level="2", min_band=("Approach", "Threshold"))
+        except RuntimeError as ex:
+            ev = "attempt %d: held %s; control: %s" % (attempt + 1, held, ex)
+            continue
+        m2 = c.srv.mark()
+        c.srv.cmd("/backrooms remnant place")
+        c.srv.cmd("/backrooms remnant grow")
+        grew = c.srv.wait(lambda l: "a juvenile Clump grows" in l and l, m2, 25)
+        e2.finish()
+        ev = "attempt %d: Hound and Smiler about: %s; Hound alone: %s" % (attempt + 1, (first or "nothing in 25 s").strip()[-90:], "grows" if grew else "nothing in 25 s")
+        return held and bool(grew), ev
+    return False, ev
+
+
+ISO_CASES = [("iso-rates", t_iso_rates), ("iso-one-kind", t_iso_one_kind), ("iso-kinds-juvenile", t_iso_kinds_juvenile)]
 # ---- P7 round 2, piece B: the Hound's counters (isolation.md 4.5). The Hound no longer hunts on sight. It closes at a walk and
 # charges when the target runs, turns their back, is within 5 blocks, or its nerve breaks under a stare (the entity log names the
 # trigger: "hunts: ran" / "back turned" / "nerve" / "too close"). Headless entities never walk, so these are decisions by timeouts.
@@ -1098,7 +1137,43 @@ def t_p7_flicker(c):
     return False, ev
 
 
-FLICKER_CASES = [("p7-flicker", t_p7_flicker)]
+def t_p7_flicker_killed(c):
+    """0.707.5: the dark ends with its hunters. A Flickering for a Level 1 dummy; once its Hounds are down they are killed
+    (/entity cmd ... kill) and the lights must come back within a few seconds, long before the Flickering's time is up (and
+    not before they are killed)."""
+    ev = "no spot"
+    for attempt in range(3):
+        c.reset()
+        c.srv.cmd("/backrooms entitylog on")
+        try:
+            c.place(level="1")
+        except RuntimeError as e:
+            return False, str(e)
+        time.sleep(1)
+        m = c.srv.mark()
+        c.srv.cmd("/backrooms flicker")
+        r = c.srv.wait(lambda l: ("lights fail" in l and l) or ("Needs a player" in l and l) or ("Hounds are coming" in l and l), m, 10)
+        if not r or "lights fail" not in r:
+            ev = "attempt %d: flicker reply: %s" % (attempt + 1, r)
+            continue
+        if not c.srv.wait(lambda l: HOUND_AT_RE.search(l), m, 45):
+            ev = "attempt %d: no Hound put down in 45 s" % (attempt + 1)
+            continue
+        time.sleep(4)
+        early = any("the lights come back" in l for l in c.srv.since(m))
+        m2 = c.srv.mark()
+        t0 = time.time()
+        c.srv.cmd("/entity cmd e[type=backrooms:hound,alive=true] kill")
+        back = c.srv.wait(lambda l: "the lights come back" in l and l, m2, 10)
+        killed = [l.strip()[-80:] for l in c.srv.since(m2) if "kill" in l.lower() or "entity" in l.lower()][:3]
+        ev = "attempt %d: lights back before the kill: %s; after the kill: %s (%.1f s); kill replies %s" % (
+            attempt + 1, early, bool(back), time.time() - t0, killed)
+        c.reset()
+        return bool(back) and not early, ev
+    return False, ev
+
+
+FLICKER_CASES = [("p7-flicker", t_p7_flicker), ("p7-flicker-killed", t_p7_flicker_killed)]
 
 
 
