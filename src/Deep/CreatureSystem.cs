@@ -23,6 +23,12 @@ public class CreatureSystem : ModSystem
     private const float IntervalSeconds = 6;
     private const int CountRadius = 48;
     private const int MinDistance = 16, MaxDistance = 40;
+    /// <summary>
+    /// Level 7's fish come nearer, and keep near the top of the water where they can be seen and come to a bobber: the
+    /// game's fish die off after 200 seconds more than 12 blocks from a player in water darker than 8, which the deep sea
+    /// is, so those put down out of sight under it were gone before anyone saw one. These last <see cref="FishSeconds"/>.
+    /// </summary>
+    private const int FishMinDistance = 8, FishMaxDistance = 28, FishDepth = 10, FishSeconds = 1200;
     /// <summary>A cave floor counts as dark (see <see cref="InDarkCave"/>) where the light is below this.</summary>
     private const int DarkLight = 7;
 
@@ -127,7 +133,8 @@ public class CreatureSystem : ModSystem
         Random rand = sapi.World.Rand;
         for (int attempt = 0; attempt < 6; attempt++)
         {
-            double angle = rand.NextDouble() * Math.PI * 2, dist = MinDistance + rand.NextDouble() * (MaxDistance - MinDistance);
+            int min = level == 7 ? FishMinDistance : MinDistance, max = level == 7 ? FishMaxDistance : MaxDistance;
+            double angle = rand.NextDouble() * Math.PI * 2, dist = min + rand.NextDouble() * (max - min);
             int x = (int)Math.Floor(near.X + Math.Cos(angle) * dist), z = (int)Math.Floor(near.Z + Math.Sin(angle) * dist);
             if (layout.LevelAt(WorldLayout.MacroOf(x), WorldLayout.MacroOf(z)) != level) continue;
             if (sapi.World.BlockAccessor.GetChunkAtBlockPos(x, geometry.FloorY, z) == null) continue;
@@ -159,6 +166,7 @@ public class CreatureSystem : ModSystem
                 EntityProperties type = spawns.Resolved[kind][rand.Next(spawns.Resolved[kind].Length)];
                 if (spawns.Food && rand.NextDouble() < 0.25 && YoungOf(type) is { } young) type = young;
                 Entity entity = sapi.World.ClassRegistry.CreateEntity(type);
+                if (level == 7) entity.Attributes.SetInt("minsecondsToDespawn", FishSeconds);
                 entity.Pos.SetPos(ex + 0.5, ey + 0.05, ez + 0.5);
                 entity.Pos.Yaw = (float)(rand.NextDouble() * Math.PI * 2);
                 sapi.World.SpawnEntity(entity);
@@ -195,12 +203,14 @@ public class CreatureSystem : ModSystem
         return -1;
     }
 
-    /// <summary>Somewhere in open water under Level 7's floor line.</summary>
+    /// <summary>Somewhere in open water near the top of Level 7's sea (its surface is the floor line), at most <see cref="FishDepth"/> down.</summary>
     private int? InWater(int x, int z, Random rand)
     {
-        int y = geometry.FloorY - 2 - rand.Next(40);
+        int y = geometry.FloorY - 1 - rand.Next(FishDepth);
         IBlockAccessor ba = sapi.World.BlockAccessor;
-        if (ba.GetBlock(tmp.Set(x, y, z)).BlockId != 0) return null;
+        // (The solid layer only: the plain GetBlock gives the water itself where nothing solid is, so until 0.707.4 every
+        // spot in the sea was refused and no fish was ever put down)
+        if (ba.GetBlock(tmp.Set(x, y, z), BlockLayersAccess.Solid).BlockId != 0) return null;
         return ba.GetBlock(tmp, BlockLayersAccess.Fluid).IsLiquid() ? y : null;
     }
 

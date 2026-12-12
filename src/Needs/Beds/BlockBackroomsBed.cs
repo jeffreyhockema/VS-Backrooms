@@ -141,13 +141,16 @@ public class BlockBackroomsBed : Block
     }
 
     /// <summary>
-    /// A two-block bed that picks up as its head (<c>bedDropHead</c>) is placed the way the vanilla bed is: the head half
-    /// goes on the far side of the clicked block, the foot on it, both facing so that the foot lies in the direction
-    /// <c>bedFoot</c> says. Other blocks place as one block.
+    /// A two-block bed set down from its head (in creative mode every one the creative inventory lists, and one that picks
+    /// up as its head, <c>bedDropHead</c>) is placed the way the vanilla bed is: the head half goes on the far side of the clicked block,
+    /// the foot on it, both facing so that the foot lies in the direction <c>bedFoot</c> says. A foot half on its own, and
+    /// a one-block bed, place as one block. In creative mode Level 188's double bed comes as both its beds.
     /// </summary>
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, ref string failureCode)
     {
-        if (Attributes?["bedDropHead"].AsBool() != true || !IsTwoBlock || !Variant.ContainsKey("part"))
+        // (Every head in creative: a survival player only ever holds a bed that picks up as its head, so nothing is had twice)
+        bool creative = byPlayer?.WorldData?.CurrentGameMode == EnumGameMode.Creative;
+        if (Attributes?["bedDropHead"].AsBool() != true && !(IsHead && creative) || !IsTwoBlock || !Variant.ContainsKey("part"))
             return base.TryPlaceBlock(world, byPlayer, itemstack, blockSel, ref failureCode);
         if (!world.Claims.TryAccess(byPlayer, blockSel.Position, EnumBlockAccessFlags.BuildOrBreak))
         {
@@ -160,10 +163,33 @@ public class BlockBackroomsBed : Block
         if (!CanPlaceBlock(world, byPlayer, headSel, ref failureCode)) return false;
         // (The foot lies from the head toward the clicked block, which is f.Opposite from the head)
         string side = Attributes["bedFoot"].AsString() == "side" ? f.Opposite.Code : f.Code;
-        Block head = Half("head", side, world), foot = Half("feet", side, world);
+        Block head = Half("head", side, world), foot = Half("feet", side, world) ?? Half("foot", side, world);
         if (head == null || foot == null) return false;
+        // A double bed (Level 188's: lr l and r) is two such beds side by side, the right one to the left one's right
+        // hand as the bed faces (as the level lays it, WorldGenerator.L188)
+        Block headR = null, footR = null;
+        BlockSelection headRSel = null, footRSel = null;
+        if (creative && Variant.TryGetValue("lr", out string lr) && lr == "l")
+        {
+            headR = world.GetBlock(BlockCodes.WithVariant(head, "lr", "r"));
+            footR = world.GetBlock(BlockCodes.WithVariant(foot, "lr", "r"));
+            BlockFacing faces = BlockFacing.FromCode(side);
+            if (headR != null && footR != null && faces != null)
+            {
+                var right = new Vec3i(-faces.Normali.Z, 0, faces.Normali.X);
+                headRSel = new BlockSelection { Position = headSel.Position.AddCopy(right.X, 0, right.Z), Face = BlockFacing.UP };
+                footRSel = new BlockSelection { Position = blockSel.Position.AddCopy(right.X, 0, right.Z), Face = BlockFacing.UP };
+                if (!headR.CanPlaceBlock(world, byPlayer, headRSel, ref failureCode) || !footR.CanPlaceBlock(world, byPlayer, footRSel, ref failureCode)) return false;
+            }
+            else headR = footR = null;
+        }
         head.DoPlaceBlock(world, byPlayer, headSel, itemstack);
         foot.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
+        if (headR != null)
+        {
+            headR.DoPlaceBlock(world, byPlayer, headRSel, itemstack);
+            footR.DoPlaceBlock(world, byPlayer, footRSel, itemstack);
+        }
         return true;
     }
 

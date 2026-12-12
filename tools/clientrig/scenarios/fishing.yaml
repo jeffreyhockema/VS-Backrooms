@@ -1,0 +1,31 @@
+description: "Level 7's sea: fish come near the top and stay, and a bobber there gets a catch (0.707.4)."
+steps:
+  - bot: closeguis
+  - cmd: /backrooms goto 7
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms director off
+  - cmd: /backrooms where
+  - expect_chat: Level 7
+  # (On a jetty: open water all round)
+  - cmd: /backrooms feature l7jetty
+  - bot: wait 3000
+  - bot: ready 48
+  - expect_log: "Level 7 fishing:"
+  - cmd: /backrooms smalltest fish
+  - expect_chat: "smalltest fish: bobber"
+  - sleep: 25000
+  - cmd: /backrooms smalltest fishcheck
+  - expect_chat: "caught: 1 game:fishraw-"
+  - cmd: /backrooms smalltest fish game:redmeat-raw
+  - expect_chat: "smalltest fish: bobber"
+  - sleep: 25000
+  - cmd: /backrooms smalltest fishcheck
+  - expect_chat: "caught: 1 game:fishraw-"
+  # Fish about: the spawner keeps a few near the top of the water within sight
+  - sleep: 60000
+  - cmd: /backrooms smalltest fishcheck
+  - expect_chat: "fish within 32 blocks: "
+  - shot: sea
+  - expect_no_log: "Exception while"
+  - expect_no_log: Unhandled exception

@@ -28,7 +28,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3)")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -48,7 +48,11 @@ public partial class CheatSystem
             "forms" => SmallForms(),
             "roof" => SmallRoof(a, b, c),
             "kittyspawn" => SmallKittySpawn(args.Caller.Player as IServerPlayer),
-            _ => TextCommandResult.Error("ore, sip, rain, turn, forms, roof or kittyspawn"),
+            "fish" => SmallFish(args.Caller.Player as IServerPlayer, a),
+            "fishcheck" => SmallFishCheck(args.Caller.Player as IServerPlayer),
+            "widegallery" => SmallWideGallery(args.Caller.Player as IServerPlayer),
+            "widelook" => SmallWideLook(args.Caller.Player as IServerPlayer, int.TryParse(a, out int row) ? row : 0),
+            _ => TextCommandResult.Error("ore, sip, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery or widelook"),
         };
     }
 
@@ -265,6 +269,166 @@ public partial class CheatSystem
         string line = $"smalltest kittyspawn: spawn point set at {(int)p.X} {(int)p.Y} {(int)p.Z}, Level {WorldLayout.DisplayNumber(level)}";
         sapi.Logger.Notification(line);
         return TextCommandResult.Success(line);
+    }
+
+    private long testBobberId;
+
+    /// <summary>
+    /// <c>smalltest fish [bait]</c>: a bobber on the nearest open water's surface within 24 blocks, tied to the caller as a
+    /// cast one is, with the bait item given (none: unbaited). Then <c>fishcheck</c> a while later.
+    /// </summary>
+    private TextCommandResult SmallFish(IServerPlayer player, string bait)
+    {
+        if (player?.Entity == null) return TextCommandResult.Error("run it as a player");
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        BlockPos at = player.Entity.Pos.AsBlockPos, found = null;
+        var p = new BlockPos(0);
+        for (int r = 1; r <= 24 && found == null; r++)
+            for (int dx = -r; dx <= r && found == null; dx++)
+                for (int dz = -r; dz <= r && found == null; dz++)
+                    for (int dy = 3; dy >= -12; dy--)
+                    {
+                        p.Set(at.X + dx, at.Y + dy, at.Z + dz);
+                        if (!ba.GetBlock(p, BlockLayersAccess.Fluid).IsLiquid() || ba.GetBlock(p, BlockLayersAccess.Solid).Id != 0) continue;
+                        if (ba.GetBlock(p.UpCopy()).Id != 0) continue;
+                        found = p.Copy();
+                        break;
+                    }
+        if (found == null)
+        {
+            var column = new List<string>();
+            for (int dy = 3; dy >= -12; dy--)
+            {
+                p.Set(at.X, at.Y + dy, at.Z);
+                column.Add($"{dy}:{ba.GetBlock(p).Code?.ToShortString()}/{ba.GetBlock(p, BlockLayersAccess.Fluid).Code?.ToShortString()}");
+            }
+            var seen = new Dictionary<string, int>();
+            for (int dx = -8; dx <= 8; dx++)
+                for (int dz = -8; dz <= 8; dz++)
+                    for (int dy = 0; dy >= -3; dy--)
+                    {
+                        p.Set(at.X + dx, at.Y + dy, at.Z + dz);
+                        string key = $"{dy}:{ba.GetBlock(p).Code?.ToShortString()}/{ba.GetBlock(p, BlockLayersAccess.Fluid).Code?.ToShortString()}";
+                        seen[key] = seen.GetValueOrDefault(key) + 1;
+                    }
+            return TextCommandResult.Error($"smalltest fish: no open water surface within 24 blocks of {at.X} {at.Y} {at.Z} (floor y {geometry.FloorY}); round you: {string.Join(" ", seen.OrderByDescending(kv => kv.Value).Take(12).Select(kv => $"{kv.Key} x{kv.Value}"))}");
+        }
+        EntityProperties type = sapi.World.GetEntityType(new AssetLocation("game:bobber-normal"));
+        if (type == null) return TextCommandResult.Error("smalltest fish: no bobber entity type");
+        var bobber = (EntityBobber)sapi.World.ClassRegistry.CreateEntity(type);
+        bobber.AttachedToEntityId = player.Entity.EntityId;
+        if (!string.IsNullOrEmpty(bait))
+        {
+            Item item = sapi.World.GetItem(new AssetLocation(bait));
+            if (item == null) return TextCommandResult.Error($"smalltest fish: no item {bait}");
+            bobber.BaitStack = new ItemStack(item);
+        }
+        bobber.Pos.SetPos(found.X + 0.5, found.Y + 0.8, found.Z + 0.5);
+        sapi.World.SpawnEntity(bobber);
+        testBobberId = bobber.EntityId;
+        string line = $"smalltest fish: bobber {bobber.EntityId} on the water at {found.X} {found.Y} {found.Z}, bait {(string.IsNullOrEmpty(bait) ? "none" : bait)}";
+        sapi.Logger.Notification(line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary><c>smalltest fishcheck</c>: the test bobber's state and what it could catch, then reeled in: what came up.</summary>
+    private TextCommandResult SmallFishCheck(IServerPlayer player)
+    {
+        if (player?.Entity == null) return TextCommandResult.Error("run it as a player");
+        Entity[] fish = sapi.World.GetEntitiesAround(player.Entity.Pos.XYZ, 32, 48, e => e is EntityFish && e.Alive);
+        string near = fish.Length == 0 ? "none" : $"{fish.Length}, nearest {fish.Min(f => f.Pos.DistanceTo(player.Entity.Pos)):0} blocks, {player.Entity.Pos.Y - fish.Average(f => f.Pos.Y):0} blocks down on average";
+        if (sapi.World.GetEntityById(testBobberId) is not EntityBobber bobber || !bobber.Alive)
+            return TextCommandResult.Success($"smalltest fishcheck: no live test bobber; fish within 32 blocks: {near}");
+        object state = typeof(EntityBobber).GetField("bobberState", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(bobber);
+        bool catchable = bobber.HasCatchable(bobber.BaitStack, out float abundance);
+        var before = new Dictionary<string, int>();
+        foreach (ItemSlot slot in Backrooms.Regions.L974.Carried(player))
+            before[slot.Itemstack.Collectible.Code.ToString()] = before.GetValueOrDefault(slot.Itemstack.Collectible.Code.ToString()) + slot.StackSize;
+        bobber.TryCatchFish(player.Entity);
+        var after = new Dictionary<string, int>();
+        foreach (ItemSlot slot in Backrooms.Regions.L974.Carried(player))
+            after[slot.Itemstack.Collectible.Code.ToString()] = after.GetValueOrDefault(slot.Itemstack.Collectible.Code.ToString()) + slot.StackSize;
+        string got = string.Join(", ", after.Where(kv => kv.Value > before.GetValueOrDefault(kv.Key)).Select(kv => $"{kv.Value - before.GetValueOrDefault(kv.Key)} {kv.Key}"));
+        bobber.Die(EnumDespawnReason.Removed);
+        testBobberId = 0;
+        string line = $"smalltest fishcheck: state {state}, catchable {catchable}, abundance {abundance:0.##}, caught: {(got.Length == 0 ? "nothing" : got)}; fish within 32 blocks: {near}";
+        sapi.Logger.Notification(line);
+        return TextCommandResult.Success(line);
+    }
+
+    private const int GalleryPerRow = 3, GalleryStep = 9;
+    private BlockPos galleryOrigin;
+
+    /// <summary>
+    /// <c>smalltest widegallery</c>: every wide prop's anchor (<see cref="Props.WideProps"/>) and every two-block bed's head,
+    /// in their first look, set down through their own placing code as the caller would by hand (facing them), in rows
+    /// of six running north of where they stand, each on a cleared granite pad. Says which were set down and which not.
+    /// </summary>
+    private TextCommandResult SmallWideGallery(IServerPlayer player)
+    {
+        if (player?.Entity == null) return TextCommandResult.Error("run it as a player");
+        var picks = new List<Block>();
+        var seen = new HashSet<string>();
+        foreach (Block block in sapi.World.Blocks)
+        {
+            if (block?.Code == null || block.Code.Domain != "backrooms" || block.Variant == null) continue;
+            if (block.Variant.TryGetValue("side", out string side) && side != "north") continue;
+            bool wide = Props.WideProps.AnchorOf(sapi.World, block) != null;
+            bool bed = block is Needs.Beds.BlockBackroomsBed { IsHead: true, IsTwoBlock: true } && block.Variant.ContainsKey("part");
+            if (!wide && !bed) continue;
+            if (seen.Add(Props.WideProps.BasePath(block))) picks.Add(block);
+        }
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        int granite = sapi.World.GetBlock(new AssetLocation("game:rock-granite")).Id;
+        BlockPos at = player.Entity.Pos.AsBlockPos;
+        galleryOrigin = at.Copy();
+        var report = new List<string>();
+        // The whole gallery cleared to a granite floor (a field's crops hid the props)
+        int rows = (picks.Count + GalleryPerRow - 1) / GalleryPerRow, half = GalleryStep * GalleryPerRow / 2 + 2;
+        for (int x = at.X - half; x <= at.X + half; x++)
+            for (int z = at.Z - 6 - GalleryStep * rows; z <= at.Z + 2; z++)
+            {
+                ba.SetBlock(granite, new BlockPos(x, at.Y - 1, z));
+                for (int dy = 0; dy <= 5; dy++) ba.SetBlock(0, new BlockPos(x, at.Y + dy, z));
+            }
+        // (As a builder in creative mode would: wide props come whole only there)
+        EnumGameMode mode = player.WorldData.CurrentGameMode;
+        player.WorldData.CurrentGameMode = EnumGameMode.Creative;
+        for (int i = 0; i < picks.Count; i++)
+        {
+            int col = i % GalleryPerRow, row = i / GalleryPerRow;
+            var cell = new BlockPos(at.X - GalleryStep * (GalleryPerRow - 1) / 2 + GalleryStep * col, at.Y, at.Z - 6 - GalleryStep * row);
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dz = -2; dz <= 2; dz++)
+                {
+                    ba.SetBlock(granite, cell.AddCopy(dx, -1, dz));
+                    for (int dy = 0; dy <= 4; dy++) ba.SetBlock(0, cell.AddCopy(dx, dy, dz));
+                }
+            // As by hand from in front of it (to the south): the prop faces them
+            player.Entity.Pos.SetPos(cell.X + 0.5, cell.Y, cell.Z + 4.5);
+            player.Entity.Pos.Yaw = 0;
+            var sel = new BlockSelection { Position = cell.Copy(), Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 0, 0.5) };
+            string failure = "";
+            bool placed = picks[i].TryPlaceBlock(sapi.World, player, new ItemStack(picks[i]), sel, ref failure);
+            int blocks = 0;
+            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) for (int dy = 0; dy <= 4; dy++) if (ba.GetBlock(cell.AddCopy(dx, dy, dz)).Id != 0) blocks++;
+            report.Add($"{row}.{col} {Props.WideProps.BasePath(picks[i])}: {(placed ? $"{blocks} blocks" : "refused " + failure)}");
+        }
+        player.WorldData.CurrentGameMode = mode;
+        player.Entity.TeleportToDouble(at.X + 0.5, at.Y, at.Z + 0.5);
+        string line = $"smalltest widegallery: {picks.Count} props, {(picks.Count + GalleryPerRow - 1) / GalleryPerRow} rows; " + string.Join("; ", report);
+        sapi.Logger.Notification(line);
+        return TextCommandResult.Success(line);
+    }
+
+    /// <summary><c>smalltest widelook &lt;n&gt;</c>: stands the caller south of the gallery's nth prop, a little raised, looking north at it.</summary>
+    private TextCommandResult SmallWideLook(IServerPlayer player, int n)
+    {
+        if (player?.Entity == null || galleryOrigin == null) return TextCommandResult.Error("smalltest widegallery first");
+        n = Math.Max(0, n);
+        int col = n % GalleryPerRow, row = n / GalleryPerRow;
+        player.Entity.TeleportToDouble(galleryOrigin.X - GalleryStep * (GalleryPerRow - 1) / 2 + GalleryStep * col + 0.5, galleryOrigin.Y + 3, galleryOrigin.Z - 6 - GalleryStep * row + 5.5);
+        return TextCommandResult.Success($"smalltest widelook: prop {n}");
     }
 
     private TextCommandResult SmallTurn()

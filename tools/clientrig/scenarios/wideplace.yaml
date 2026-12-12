@@ -1,0 +1,211 @@
+description: "Wide props are set down whole (0.707.4): every family in WideProps and every two-block bed, set down from its anchor facing the player, in rows on granite pads in Level 10's fields; one shot per row to compare with the levels."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set noon
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 10
+  - bot: wait 4000
+  - bot: ready 48
+  - bot: daylight
+  - cmd: /backrooms smalltest widegallery
+  - expect_chat: "smalltest widegallery:"
+  - expect_log: "[backrooms] wide props:"
+  - cmd: /backrooms smalltest widelook 0
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-00
+  - cmd: /backrooms smalltest widelook 1
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-01
+  - cmd: /backrooms smalltest widelook 2
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-02
+  - cmd: /backrooms smalltest widelook 3
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-03
+  - cmd: /backrooms smalltest widelook 4
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-04
+  - cmd: /backrooms smalltest widelook 5
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-05
+  - cmd: /backrooms smalltest widelook 6
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-06
+  - cmd: /backrooms smalltest widelook 7
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-07
+  - cmd: /backrooms smalltest widelook 8
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-08
+  - cmd: /backrooms smalltest widelook 9
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-09
+  - cmd: /backrooms smalltest widelook 10
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-10
+  - cmd: /backrooms smalltest widelook 11
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-11
+  - cmd: /backrooms smalltest widelook 12
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-12
+  - cmd: /backrooms smalltest widelook 13
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-13
+  - cmd: /backrooms smalltest widelook 14
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-14
+  - cmd: /backrooms smalltest widelook 15
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-15
+  - cmd: /backrooms smalltest widelook 16
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-16
+  - cmd: /backrooms smalltest widelook 17
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-17
+  - cmd: /backrooms smalltest widelook 18
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-18
+  - cmd: /backrooms smalltest widelook 19
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-19
+  - cmd: /backrooms smalltest widelook 20
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-20
+  - cmd: /backrooms smalltest widelook 21
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-21
+  - cmd: /backrooms smalltest widelook 22
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-22
+  - cmd: /backrooms smalltest widelook 23
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-23
+  - cmd: /backrooms smalltest widelook 24
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-24
+  - cmd: /backrooms smalltest widelook 25
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-25
+  - cmd: /backrooms smalltest widelook 26
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-26
+  - cmd: /backrooms smalltest widelook 27
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-27
+  - cmd: /backrooms smalltest widelook 28
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-28
+  - cmd: /backrooms smalltest widelook 29
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-29
+  - cmd: /backrooms smalltest widelook 30
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-30
+  - cmd: /backrooms smalltest widelook 31
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-31
+  - cmd: /backrooms smalltest widelook 32
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-32
+  - cmd: /backrooms smalltest widelook 33
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-33
+  - cmd: /backrooms smalltest widelook 34
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-34
+  - cmd: /backrooms smalltest widelook 35
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-35
+  - cmd: /backrooms smalltest widelook 36
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-36
+  - cmd: /backrooms smalltest widelook 37
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-37
+  - cmd: /backrooms smalltest widelook 38
+  - bot: wait 1200
+  - bot: look 0 -28
+  - bot: wait 800
+  - shot: wide-38
+  - expect_no_log: "Exception while"
+  - expect_no_log: Unhandled exception

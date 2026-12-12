@@ -199,6 +199,10 @@ def prepare_client_data(data):
     s.setdefault("stringListSettings", {})["modPaths"] = ["Mods"]
     ints = s.setdefault("intSettings", {})
     ints["viewDistance"] = 128
+    # Always a plain window, whatever the player's own game uses: a fullscreen client covers the screen while it loads
+    # and cannot be moved off it afterwards (gameWindowMode 0 windowed, 1 fullscreen, 2 borderless)
+    ints["gameWindowMode"] = 0
+    ints["screenWidth"], ints["screenHeight"] = 1920, 1080
     for k in MUTED:
         ints[k] = 0
     if os.environ.get("BACKROOMS_RIG_UNCAPPED"):

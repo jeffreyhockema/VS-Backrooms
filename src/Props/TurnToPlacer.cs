@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -13,18 +14,21 @@ namespace Backrooms.Props;
 /// variant of <c>lower</c> and <c>upper</c>, and <c>middle</c> if it has one) is set down whole from its lower block:
 /// the blocks over it go on top, turned the same way, and if there is no room for them nothing is set down. Placing
 /// only: what it drops, what picking it gives and how a schematic turns it are the block's own, as before (breaking one
-/// block of a tall prop leaves the others, as in the levels).
+/// block of a tall prop leaves the others, as in the levels). A prop more than one block wide or deep (see
+/// <see cref="WideProps"/>) is set down whole from its anchor in the same way in creative mode, every block where the levels put it.
 /// </summary>
 public class BlockBehaviorTurnToPlacer : BlockBehavior
 {
     private readonly string group, stackGroup;
     private readonly string[] tiers;
+    private readonly WideProps.Family wide;
 
-    public BlockBehaviorTurnToPlacer(Block block, string group, string stackGroup = null, string[] tiers = null) : base(block)
+    public BlockBehaviorTurnToPlacer(Block block, string group, string stackGroup = null, string[] tiers = null, WideProps.Family wide = null) : base(block)
     {
         this.group = group;
         this.stackGroup = stackGroup;
         this.tiers = tiers;
+        this.wide = wide;
     }
 
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, ref EnumHandling handling, ref string failureCode)
@@ -38,6 +42,9 @@ public class BlockBehaviorTurnToPlacer : BlockBehavior
             turned = world.GetBlock(BlockCodes.WithVariant(block, group, Value(group, facing))) ?? block;
         }
         if (!turned.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode)) return false;
+        // (Wide props whole in creative mode only: a survival player holding one of their blocks gets that block, so no
+        // prop's salvage is had twice over)
+        if (wide != null && byPlayer.WorldData?.CurrentGameMode == EnumGameMode.Creative) return PlaceWide(world, byPlayer, itemstack, blockSel, turned, ref failureCode);
 
         // The blocks over a tall prop's lower one: each must exist and have room, or nothing is set down
         Block[] above = Array.Empty<Block>();
@@ -56,6 +63,27 @@ public class BlockBehaviorTurnToPlacer : BlockBehavior
 
         turned.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
         for (int i = 0; i < above.Length; i++) above[i].DoPlaceBlock(world, byPlayer, Above(blockSel, i + 1), itemstack);
+        return true;
+    }
+
+    /// <summary>A wide prop: every other block where the levels put it, turned as the anchor is; if any has no room, nothing.</summary>
+    private bool PlaceWide(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, Block turned, ref string failureCode)
+    {
+        BlockFacing facing = wide.Compass ? null : BlockFacing.FromCode(turned.Variant["side"]);
+        var others = new List<(Block Block, BlockSelection Sel)>();
+        foreach (WideProps.Part part in wide.Parts.Skip(1))
+        {
+            Block other = WideProps.BlockOf(world, turned, part);
+            if (other == null) continue;
+            BlockPos pos = WideProps.Offset(blockSel.Position, part, facing);
+            if (pos.Y < 0 || pos.Y >= world.BlockAccessor.MapSizeY) { failureCode = "outsideworld"; return false; }
+            if (!world.BlockAccessor.GetBlock(pos).IsReplacableBy(other)) { failureCode = "notreplaceable"; return false; }
+            var sel = new BlockSelection { Position = pos, Face = blockSel.Face, HitPosition = blockSel.HitPosition };
+            if (!other.CanPlaceBlock(world, byPlayer, sel, ref failureCode)) return false;
+            others.Add((other, sel));
+        }
+        turned.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
+        foreach (var (other, sel) in others) other.DoPlaceBlock(world, byPlayer, sel, itemstack);
         return true;
     }
 
@@ -83,15 +111,16 @@ public class TurnToPlacerSystem : ModSystem
     private static readonly string[] StackGroups = { "part", "half", "row", "tier" };
     private static readonly string[] Tiers = { "lower", "middle", "upper" };
 
-    /// <summary>How many blocks were given the behaviour, and how many of those set a tall prop down whole.</summary>
-    public static int Given, Stacking;
+    /// <summary>How many blocks were given the behaviour, how many of those set a tall prop down whole, and how many a wide one.</summary>
+    public static int Given, Stacking, Wide;
 
     // After the systems that give blocks their placing behaviours (props, the Hub's and Level 3999's doors)
     public override double ExecuteOrder() => 1.5;
 
     public override void AssetsFinalize(ICoreAPI api)
     {
-        int given = 0, stacking = 0;
+        int given = 0, stacking = 0, wideCount = 0;
+        var wideFamilies = new HashSet<string>();
         foreach (Block block in api.World.Blocks)
         {
             if (block?.Code == null || block.Code.Domain != "backrooms" || block.Variant == null || block.Variant.Count == 0) continue;
@@ -112,16 +141,41 @@ public class TurnToPlacerSystem : ModSystem
                 tiers = have;
                 break;
             }
-            if (group == null && stackGroup == null) continue;
+            WideProps.Family wide = WideProps.AnchorOf(api.World, block);
+            if (group == null && stackGroup == null && wide == null) continue;
             if (PlacesItself(block)) continue;
-            Regions.BehaviorInjection.Add(block, new BlockBehaviorTurnToPlacer(block, group, stackGroup, tiers));
+            Regions.BehaviorInjection.Add(block, new BlockBehaviorTurnToPlacer(block, group, wide != null ? null : stackGroup, tiers, wide));
             given++;
-            if (stackGroup != null) stacking++;
+            if (wide != null) { wideCount++; wideFamilies.Add(wide.Code); ListAnchor(api, block); }
+            else if (stackGroup != null) stacking++;
         }
         Given = given;
         Stacking = stacking;
+        Wide = wideCount;
+        if (api.Side == EnumAppSide.Server)
+            api.Logger.Notification("[backrooms] wide props: {0} anchor blocks of {1} families are set down whole ({2}); not found: {3}", wideCount, wideFamilies.Count,
+                string.Join(", ", wideFamilies.OrderBy(f => f)), string.Join(", ", WideProps.All.Select(f => f.Code).Where(c => !wideFamilies.Contains(c)).OrderBy(c => c)));
         if (api.Side == EnumAppSide.Server)
             api.Logger.Notification("[backrooms] turn to face you: {0} blocks are set down facing whoever places them or whole ({1} of them the lower block of a tall prop, set down with the blocks over it)", given, stacking);
+    }
+
+    /// <summary>
+    /// A wide prop's anchor facing north is listed in the creative inventory wherever another form of it is (the lying
+    /// dead of Level 15, whose sitting form alone was listed), in the same tabs.
+    /// </summary>
+    private static void ListAnchor(ICoreAPI api, Block anchor)
+    {
+        if (anchor.CreativeInventoryTabs?.Length > 0) return;
+        if (anchor.Variant.TryGetValue("side", out string side) && side != "north") return;
+        string family = WideProps.BasePath(anchor);
+        Block listed = api.World.Blocks.FirstOrDefault(b => b?.Code != null && b.Code.Domain == "backrooms" && b.CreativeInventoryTabs?.Length > 0
+            && b.Variant != null && WideProps.BasePath(b) == family && b.Variant.Keys.SequenceEqual(anchor.Variant.Keys)
+            && (!b.Variant.TryGetValue("side", out string s) || s == "north"));
+        if (listed == null) return;
+        // (Only the anchor of the listed one's own look: a family listed in one colour gets its anchor in that colour)
+        if (anchor.Variant.Any(kv => listed.Variant[kv.Key] != kv.Value && !WideProps.All.Any(f => f.Code == family && f.Parts.Any(p => p.Values.Any(v => v.Key == kv.Key)))))
+            return;
+        anchor.CreativeInventoryTabs = (string[])listed.CreativeInventoryTabs.Clone();
     }
 
     /// <summary>Whether the block, or one of its behaviours, has a way of its own to be set down.</summary>
