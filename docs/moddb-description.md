@@ -176,6 +176,8 @@ World settings, under *Survival challenges* (level size under *World generation*
 - **Backrooms level size:** 50% to 200%: how wide each ring of levels is, so how far between levels; fixed when the world is made
 - **Thirst, Fatigue:** On or off, each; both on by default
 
+**Missing textures?** Version 0.707.2 and later repair this by themselves. On an older version: close the game, paste `%appdata%\VintagestoryData\Cache\unpack` into File Explorer's address bar, delete the folder whose name starts with `backroomsss`, and start the game again, giving the first load a minute even if Windows says it is not responding. It is a limitation of how Vintage Story unpacks mods: if the unpacking is cut short, the game keeps using the incomplete copy on every later start. Your worlds and saves are not affected.
+
 ---
 
 ## Notes and credits

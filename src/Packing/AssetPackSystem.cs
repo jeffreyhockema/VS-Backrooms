@@ -155,11 +155,25 @@ public class AssetPackSystem : ModSystem
         }
     }
 
-    private static string BrokenMessage(string folder, string detail) =>
-        "Backrooms: Survival Story could not read its own files (" + detail + ").\n\n" +
-        "The game was probably closed while it was unpacking the mod. To fix it:\n" +
-        "1. Close Vintage Story.\n" +
-        "2. Delete this folder: " + folder + "\n" +
-        "3. Start the game again, and give the first load a minute even if Windows says it is not responding.\n\n" +
-        "If that does not help, download the mod again.";
+    /// <summary>
+    /// What the player reads in the game's crash window when the pack cannot be mended. In English only: it is shown
+    /// before the mod's language files are loaded. It says whose limitation this is (the game's unpacking, not the mod
+    /// or the save) and how to reach the folder, which Windows hides.
+    /// </summary>
+    private static string BrokenMessage(string folder, string detail)
+    {
+        string trimmed = folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string parent = Path.GetDirectoryName(trimmed) ?? trimmed, name = Path.GetFileName(trimmed);
+        return "Backrooms: Survival Story could not read its own files (" + detail + ").\n\n" +
+            "This is a limitation of how Vintage Story unpacks mods: if the unpacking is interrupted (the game was closed, " +
+            "crashed or lost power part way), the game keeps using the incomplete copy on every later start instead of " +
+            "unpacking the mod again. The mod tried to repair it and could not. Nothing is wrong with your world or your save.\n\n" +
+            "To fix it:\n" +
+            "1. Close Vintage Story.\n" +
+            "2. Delete the folder named " + name + " inside this one:\n" +
+            "   " + parent + "\n" +
+            "   (Windows hides it: copy that path, paste it into File Explorer's address bar and press Enter.)\n" +
+            "3. Start the game again, and give the first load a minute even if Windows says it is not responding.\n\n" +
+            "If that does not help, download the mod again.";
+    }
 }

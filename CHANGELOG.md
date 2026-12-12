@@ -7,6 +7,7 @@
 - What runs away stays to be finished off. A creature leaving was gone the moment nobody saw it for a second and a half, wherever it was, and after twenty seconds even in plain sight: a wounded Hound could vanish round a corner three blocks away, with its meat, bones and hide. Now one within 16 blocks of someone must be out of everyone's sight for 8 seconds before it goes, and only one further off goes in plain sight, after a minute.
 - Level 4's outposts sell onion seeds as well as flax and cabbage, for a crop rotation without a trip to the Suburbs.
 - Rot is a little easier to come by: a broken open crate in Level 1 or a torn supply box gives it nearly one time in three (was one in six).
+- If the mod's files are damaged and it cannot mend them itself (rare since 0.707.2), the message the game shows now says why: a limitation of how Vintage Story unpacks mods, which keeps reusing a copy whose unpacking was cut short. It says that worlds and saves are not affected, and shows the folder to delete on a line of its own, with how to reach it on Windows, where it is hidden. The mod page's Getting started has the same steps.
 - For developers: `MenaceSystem.KindFits`, `WatchDarkHunters`; `EntityBehaviorMenace` leave constants; aitest cases `p7-flicker-killed` and `iso-kinds-juvenile`. Ideas parked for later (fast travel, Level 5's rooms, sprinklers on crops) are in `docs/design/later.md`.
 
 ## 0.707.4 — fishing in Level 7, wide props whole
