@@ -2,7 +2,7 @@
 	"textureWidth": 16,
 	"textureHeight": 16,
 	"textures": {
-		"art": "backrooms:block/31/plate-bigtv20",
+		"art": "backrooms:block/31/plate-bigtv10",
 		"plate-edge": "backrooms:block/31/plate-edge",
 		"r4-black": "backrooms:block/31/r4-black"
 	},

@@ -2,7 +2,7 @@
 	"textureWidth": 16,
 	"textureHeight": 16,
 	"textures": {
-		"levelsign-p2": "backrooms:block/detail/levelsign-p2",
+		"levelsign-p2": "backrooms:block/detail/levelsign",
 		"whiteblock": "backrooms:block/detail/whiteblock"
 	},
 	"elements": [

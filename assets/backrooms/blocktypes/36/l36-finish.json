@@ -26,7 +26,7 @@
 		},
 		"*-stone": {
 			"all": {
-				"base": "backrooms:block/36/l36-finish-stone"
+				"base": "backrooms:block/36/props/r4-stone"
 			},
 			"up": {
 				"base": "backrooms:block/36/l36-wall-panel"
@@ -48,7 +48,7 @@
 		},
 		"*-skylight": {
 			"all": {
-				"base": "backrooms:block/36/l36-finish-skylight"
+				"base": "backrooms:block/36/props/r4-skydeck"
 			}
 		}
 	},

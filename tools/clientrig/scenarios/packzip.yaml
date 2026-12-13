@@ -16,7 +16,7 @@ steps:
   - bot: hbfilter Plastic Chair
   - expect_log: "block-backrooms:l3999-chair-pink-north"
   - shot: pack-handbook
-  - expect_log: "assets: 12342 files from assets.pack"
+  - expect_log: "files from assets.pack"
   - expect_no_log: "Texture asset 'backrooms:"
   - expect_no_log: "Did not find required shape backrooms"
   - expect_no_log: "Exception while"

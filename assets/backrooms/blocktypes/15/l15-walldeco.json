@@ -360,7 +360,7 @@
 				"base": "block/15/wall-panel"
 			},
 			"north": {
-				"base": "block/15/deco-band"
+				"base": "block/15/sign-band0"
 			}
 		},
 		"*-band-east": {
@@ -368,7 +368,7 @@
 				"base": "block/15/wall-panel"
 			},
 			"east": {
-				"base": "block/15/deco-band"
+				"base": "block/15/sign-band0"
 			}
 		},
 		"*-band-south": {
@@ -376,7 +376,7 @@
 				"base": "block/15/wall-panel"
 			},
 			"south": {
-				"base": "block/15/deco-band"
+				"base": "block/15/sign-band0"
 			}
 		},
 		"*-band-west": {
@@ -384,7 +384,7 @@
 				"base": "block/15/wall-panel"
 			},
 			"west": {
-				"base": "block/15/deco-band"
+				"base": "block/15/sign-band0"
 			}
 		},
 		"*-cornice-north": {

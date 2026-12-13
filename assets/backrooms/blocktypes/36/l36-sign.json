@@ -1006,7 +1006,7 @@
 				"base": "backrooms:block/36/l36-sign-wnothing-l-0"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-3"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-3"
 			}
 		},
 		"l36-sign-wnothing-l-1-*": {
@@ -1014,7 +1014,7 @@
 				"base": "backrooms:block/36/l36-sign-wnothing-l-1"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-2"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-2"
 			}
 		},
 		"l36-sign-wnothing-l-2-*": {
@@ -1022,7 +1022,7 @@
 				"base": "backrooms:block/36/l36-sign-wnothing-l-2"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-1"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-1"
 			}
 		},
 		"l36-sign-wnothing-l-3-*": {
@@ -1030,12 +1030,12 @@
 				"base": "backrooms:block/36/l36-sign-wnothing-l-3"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-0"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-0"
 			}
 		},
 		"l36-sign-wnothing-r-0-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-0"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-0"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wnothing-l-3"
@@ -1043,7 +1043,7 @@
 		},
 		"l36-sign-wnothing-r-1-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-1"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-1"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wnothing-l-2"
@@ -1051,7 +1051,7 @@
 		},
 		"l36-sign-wnothing-r-2-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-2"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-2"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wnothing-l-1"
@@ -1059,7 +1059,7 @@
 		},
 		"l36-sign-wnothing-r-3-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wnothing-r-3"
+				"base": "backrooms:block/36/l36-sign-wnothing-l-3"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wnothing-l-0"
@@ -1070,7 +1070,7 @@
 				"base": "backrooms:block/36/l36-sign-wgoods-l-0"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-3"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-3"
 			}
 		},
 		"l36-sign-wgoods-l-1-*": {
@@ -1078,7 +1078,7 @@
 				"base": "backrooms:block/36/l36-sign-wgoods-l-1"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-2"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-2"
 			}
 		},
 		"l36-sign-wgoods-l-2-*": {
@@ -1086,7 +1086,7 @@
 				"base": "backrooms:block/36/l36-sign-wgoods-l-2"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-1"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-1"
 			}
 		},
 		"l36-sign-wgoods-l-3-*": {
@@ -1094,12 +1094,12 @@
 				"base": "backrooms:block/36/l36-sign-wgoods-l-3"
 			},
 			"signback": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-0"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-0"
 			}
 		},
 		"l36-sign-wgoods-r-0-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-0"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-0"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wgoods-l-3"
@@ -1107,7 +1107,7 @@
 		},
 		"l36-sign-wgoods-r-1-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-1"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-1"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wgoods-l-2"
@@ -1115,7 +1115,7 @@
 		},
 		"l36-sign-wgoods-r-2-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-2"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-2"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wgoods-l-1"
@@ -1123,7 +1123,7 @@
 		},
 		"l36-sign-wgoods-r-3-*": {
 			"signfront": {
-				"base": "backrooms:block/36/l36-sign-wgoods-r-3"
+				"base": "backrooms:block/36/l36-sign-wgoods-l-3"
 			},
 			"signback": {
 				"base": "backrooms:block/36/l36-sign-wgoods-l-0"

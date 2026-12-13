@@ -416,10 +416,10 @@
 		},
 		"*-1-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang1-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -433,10 +433,10 @@
 		},
 		"*-1-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang1-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -450,10 +450,10 @@
 		},
 		"*-2-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang2-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -467,10 +467,10 @@
 		},
 		"*-2-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang2-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -484,10 +484,10 @@
 		},
 		"*-3-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang3-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -501,10 +501,10 @@
 		},
 		"*-3-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang3-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -518,10 +518,10 @@
 		},
 		"*-4-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang4-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -535,10 +535,10 @@
 		},
 		"*-4-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang4-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -552,10 +552,10 @@
 		},
 		"*-5-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang5-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -569,10 +569,10 @@
 		},
 		"*-5-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang5-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -586,10 +586,10 @@
 		},
 		"*-6-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang6-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -603,10 +603,10 @@
 		},
 		"*-6-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang6-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -620,10 +620,10 @@
 		},
 		"*-7-lit-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang7-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -637,10 +637,10 @@
 		},
 		"*-7-off-0-we": {
 			"front": {
-				"base": "backrooms:block/15/hang7-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -960,10 +960,10 @@
 		},
 		"*-1-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang1-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -977,10 +977,10 @@
 		},
 		"*-1-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang1-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -994,10 +994,10 @@
 		},
 		"*-2-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang2-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1011,10 +1011,10 @@
 		},
 		"*-2-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang2-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1028,10 +1028,10 @@
 		},
 		"*-3-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang3-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1045,10 +1045,10 @@
 		},
 		"*-3-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang3-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1062,10 +1062,10 @@
 		},
 		"*-4-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang4-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1079,10 +1079,10 @@
 		},
 		"*-4-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang4-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1096,10 +1096,10 @@
 		},
 		"*-5-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang5-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1113,10 +1113,10 @@
 		},
 		"*-5-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang5-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1130,10 +1130,10 @@
 		},
 		"*-6-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang6-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1147,10 +1147,10 @@
 		},
 		"*-6-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang6-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1164,10 +1164,10 @@
 		},
 		"*-7-lit-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang7-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1181,10 +1181,10 @@
 		},
 		"*-7-off-2-we": {
 			"front": {
-				"base": "backrooms:block/15/hang7-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1232,10 +1232,10 @@
 		},
 		"*-1-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang1-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1249,10 +1249,10 @@
 		},
 		"*-1-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang1-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1266,10 +1266,10 @@
 		},
 		"*-2-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang2-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1283,10 +1283,10 @@
 		},
 		"*-2-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang2-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1300,10 +1300,10 @@
 		},
 		"*-3-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang3-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1317,10 +1317,10 @@
 		},
 		"*-3-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang3-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1334,10 +1334,10 @@
 		},
 		"*-4-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang4-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1351,10 +1351,10 @@
 		},
 		"*-4-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang4-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1368,10 +1368,10 @@
 		},
 		"*-5-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang5-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1385,10 +1385,10 @@
 		},
 		"*-5-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang5-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1402,10 +1402,10 @@
 		},
 		"*-6-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang6-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1419,10 +1419,10 @@
 		},
 		"*-6-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang6-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1436,10 +1436,10 @@
 		},
 		"*-7-lit-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang7-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1453,10 +1453,10 @@
 		},
 		"*-7-off-0-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang7-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1776,10 +1776,10 @@
 		},
 		"*-1-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang1-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1793,10 +1793,10 @@
 		},
 		"*-1-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang1-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang1-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1810,10 +1810,10 @@
 		},
 		"*-2-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang2-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1827,10 +1827,10 @@
 		},
 		"*-2-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang2-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang2-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1844,10 +1844,10 @@
 		},
 		"*-3-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang3-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1861,10 +1861,10 @@
 		},
 		"*-3-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang3-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang3-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1878,10 +1878,10 @@
 		},
 		"*-4-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang4-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1895,10 +1895,10 @@
 		},
 		"*-4-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang4-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang4-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1912,10 +1912,10 @@
 		},
 		"*-5-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang5-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1929,10 +1929,10 @@
 		},
 		"*-5-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang5-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang5-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1946,10 +1946,10 @@
 		},
 		"*-6-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang6-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1963,10 +1963,10 @@
 		},
 		"*-6-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang6-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang6-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1980,10 +1980,10 @@
 		},
 		"*-7-lit-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang7-lit-2"
+				"base": "backrooms:block/15/hang0-lit-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-lit-0"
+				"base": "backrooms:block/15/hang0-lit-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"
@@ -1997,10 +1997,10 @@
 		},
 		"*-7-off-2-ns": {
 			"front": {
-				"base": "backrooms:block/15/hang7-off-2"
+				"base": "backrooms:block/15/hang0-off-2"
 			},
 			"back": {
-				"base": "backrooms:block/15/hang7-off-0"
+				"base": "backrooms:block/15/hang0-off-0"
 			},
 			"rim": {
 				"base": "backrooms:block/15/dark"

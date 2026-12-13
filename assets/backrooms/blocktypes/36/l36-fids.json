@@ -113,7 +113,7 @@
 		},
 		"l36-fids-to11-r-*": {
 			"screen": {
-				"base": "backrooms:block/36/l36-fids-to11-r"
+				"base": "backrooms:block/36/l36-fids-to9-r"
 			}
 		},
 		"l36-fids-to9-l-*": {
@@ -133,7 +133,7 @@
 		},
 		"l36-fids-to37-r-*": {
 			"screen": {
-				"base": "backrooms:block/36/l36-fids-to37-r"
+				"base": "backrooms:block/36/l36-fids-to9-r"
 			}
 		},
 		"l36-fids-to3999-l-*": {
@@ -143,7 +143,7 @@
 		},
 		"l36-fids-to3999-r-*": {
 			"screen": {
-				"base": "backrooms:block/36/l36-fids-to3999-r"
+				"base": "backrooms:block/36/l36-fids-to9-r"
 			}
 		},
 		"l36-fids-to188-l-*": {
@@ -153,7 +153,7 @@
 		},
 		"l36-fids-to188-r-*": {
 			"screen": {
-				"base": "backrooms:block/36/l36-fids-to188-r"
+				"base": "backrooms:block/36/l36-fids-to9-r"
 			}
 		},
 		"l36-fids-to10-l-*": {
@@ -163,7 +163,7 @@
 		},
 		"l36-fids-to10-r-*": {
 			"screen": {
-				"base": "backrooms:block/36/l36-fids-to10-r"
+				"base": "backrooms:block/36/l36-fids-to9-r"
 			}
 		},
 		"l36-fids-arr0-l-*": {

@@ -22,7 +22,7 @@
 			"base": "backrooms:entity/3999/attendant"
 		},
 		"texture": {
-			"base": "backrooms:entity/3999/attendant-plum",
+			"base": "backrooms:entity/3999/attendant",
 			"alternates": [
 				{
 					"base": "backrooms:entity/3999/attendant-navy"

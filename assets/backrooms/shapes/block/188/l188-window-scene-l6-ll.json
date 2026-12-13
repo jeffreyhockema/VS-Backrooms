@@ -4,7 +4,7 @@
 	"textures": {
 		"alu": "backrooms:block/188/alu",
 		"sc-black": "backrooms:block/188/sc-black",
-		"scene-l6-ll": "backrooms:block/188/scene-l6-ll"
+		"scene-l6-ll": "backrooms:block/14/rev-black"
 	},
 	"elements": [
 		{

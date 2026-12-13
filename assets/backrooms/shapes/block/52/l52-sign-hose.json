@@ -2,14 +2,14 @@
 	"textureWidth": 16,
 	"textureHeight": 16,
 	"textures": {
-		"r4k-l1-brass": "backrooms:block/52/r4k-l1-brass",
-		"r4k-l1-glass": "backrooms:block/52/r4k-l1-glass",
-		"r4k-l1-greydark": "backrooms:block/52/r4k-l1-greydark",
-		"r4k-l1-hose": "backrooms:block/52/r4k-l1-hose",
-		"r4k-l1-hoselabel": "backrooms:block/52/r4k-l1-hoselabel",
-		"r4k-l1-red": "backrooms:block/52/r4k-l1-red",
-		"r4k-l1-steel": "backrooms:block/52/r4k-l1-steel",
-		"r4k-l1-steeldark": "backrooms:block/52/r4k-l1-steeldark"
+		"r4k-l1-brass": "backrooms:block/level5/brass",
+		"r4k-l1-glass": "backrooms:block/detail/l1cabglass",
+		"r4k-l1-greydark": "backrooms:block/detail/l1greydark",
+		"r4k-l1-hose": "backrooms:block/detail/l1hose",
+		"r4k-l1-hoselabel": "backrooms:block/detail/l1hoselabel",
+		"r4k-l1-red": "backrooms:block/detail/l1red",
+		"r4k-l1-steel": "backrooms:block/detail/l1steel",
+		"r4k-l1-steeldark": "backrooms:block/detail/l1steeldark"
 	},
 	"elements": [
 		{

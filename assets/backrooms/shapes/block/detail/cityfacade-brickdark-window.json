@@ -5,7 +5,7 @@
 		"cityframe-green": "backrooms:block/detail/cityframe-green",
 		"citypane-brickdark-window": "backrooms:block/detail/citypane-brickdark-window",
 		"cityplaster": "backrooms:block/detail/cityplaster",
-		"facade-brickdark-wall": "backrooms:block/detail/facade-brickdark-wall",
+		"facade-brickdark-wall": "backrooms:block/detail/pier-brickdark",
 		"pier-brickdark": "backrooms:block/detail/pier-brickdark"
 	},
 	"elements": [

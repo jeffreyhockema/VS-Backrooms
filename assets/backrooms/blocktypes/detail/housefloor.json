@@ -62,18 +62,18 @@
 		},
 		"*-garage": {
 			"all": {
-				"base": "block/detail/housefloor-garage",
+				"base": "block/level1/concretefloor-plain",
 				"alternates": [
 					{
-						"base": "block/detail/housefloor-garage",
+						"base": "block/level1/concretefloor-plain",
 						"rotation": 90
 					},
 					{
-						"base": "block/detail/housefloor-garage",
+						"base": "block/level1/concretefloor-plain",
 						"rotation": 180
 					},
 					{
-						"base": "block/detail/housefloor-garage",
+						"base": "block/level1/concretefloor-plain",
 						"rotation": 270
 					}
 				]

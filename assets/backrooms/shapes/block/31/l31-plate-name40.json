@@ -2,9 +2,9 @@
 	"textureWidth": 16,
 	"textureHeight": 16,
 	"textures": {
-		"art": "backrooms:block/31/plate-name40",
+		"art": "backrooms:block/31/plate-name00",
 		"plate-edge": "backrooms:block/31/plate-edge",
-		"r4-tube-name40": "backrooms:block/31/r4-tube-name40",
+		"r4-tube-name40": "backrooms:block/31/r4-tube-name00",
 		"r4-chrome": "backrooms:block/31/r4-chrome"
 	},
 	"elements": [

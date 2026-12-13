@@ -195,7 +195,7 @@
 		},
 		"*-b-p00-*": {
 			"crack": {
-				"base": "block/basement/floorcrack-b-p00"
+				"base": "block/basement/floorcrack-a-p04"
 			}
 		},
 		"*-b-p01-*": {
@@ -215,7 +215,7 @@
 		},
 		"*-b-p04-*": {
 			"crack": {
-				"base": "block/basement/floorcrack-b-p04"
+				"base": "block/basement/floorcrack-a-p04"
 			}
 		},
 		"*-b-p10-*": {
@@ -295,7 +295,7 @@
 		},
 		"*-b-p40-*": {
 			"crack": {
-				"base": "block/basement/floorcrack-b-p40"
+				"base": "block/basement/floorcrack-a-p04"
 			}
 		},
 		"*-b-p41-*": {
@@ -315,7 +315,7 @@
 		},
 		"*-b-p44-*": {
 			"crack": {
-				"base": "block/basement/floorcrack-b-p44"
+				"base": "block/basement/floorcrack-a-p04"
 			}
 		}
 	},

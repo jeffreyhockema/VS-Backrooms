@@ -318,11 +318,16 @@ def stage_lang(st, ctx):
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "itemcheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         bad += ["itemcheck " + l for l in r.stdout.splitlines() if l.startswith("[")] or ["itemcheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
+    # every texture is named by some asset or source file, and none is a byte-for-byte copy of another (0.707.5)
+    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "texcheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    st.note((r.stdout.splitlines() or ["texcheck: no output"])[0])
+    if r.returncode != 0:
+        bad += ["texcheck " + l for l in r.stdout.splitlines() if l.startswith("[") and not l.startswith("[texcheck]")] or ["texcheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
     if bad:
         for b in bad:
             st.note("PROBLEM " + b)
         return FAIL, "%d problem(s): %s" % (len(bad), bad[0])
-    return PASS, "%d lang files parse, no duplicate keys, six settings in the worldconfig lang, every player-facing name present (langcheck)" % len(files)
+    return PASS, "%d lang files parse, no duplicate keys, six settings in the worldconfig lang, every player-facing name present (langcheck), every texture used once (texcheck)" % len(files)
 
 
 def stage_build(st, ctx):

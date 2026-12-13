@@ -4,8 +4,8 @@
 	"textures": {
 		"alu": "backrooms:block/188/alu",
 		"cord": "backrooms:block/188/cord",
-		"figure-back-ll": "backrooms:block/188/figure-back-ll",
-		"figure-ll": "backrooms:block/188/figure-ll",
+		"figure-back-ll": "backrooms:block/188/beckon-back-ll",
+		"figure-ll": "backrooms:block/188/beckon-ll",
 		"glass": "backrooms:block/188/glass",
 		"sillstone": "backrooms:block/188/sillstone"
 	},

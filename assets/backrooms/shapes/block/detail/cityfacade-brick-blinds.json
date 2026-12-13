@@ -5,7 +5,7 @@
 		"cityframe-white": "backrooms:block/detail/cityframe-white",
 		"citypane-brick-blinds": "backrooms:block/detail/citypane-brick-blinds",
 		"cityplaster": "backrooms:block/detail/cityplaster",
-		"facade-brick-wall": "backrooms:block/detail/facade-brick-wall",
+		"facade-brick-wall": "backrooms:block/detail/pier-brick",
 		"pier-brick": "backrooms:block/detail/pier-brick"
 	},
 	"elements": [

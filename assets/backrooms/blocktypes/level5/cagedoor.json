@@ -22,7 +22,7 @@
 	"drawtype": "cube",
 	"textures": {
 		"all": {
-			"base": "block/level5/cagedoor-{type}"
+			"base": "block/level5/cagedoor"
 		}
 	},
 	"resistance": 2,

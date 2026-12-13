@@ -3,7 +3,7 @@
 	"textureHeight": 16,
 	"textures": {
 		"iron": "backrooms:block/23/charred",
-		"glass": "backrooms:block/23/lantern-glass"
+		"glass": "backrooms:block/47/lantern-glass"
 	},
 	"elements": [
 		{

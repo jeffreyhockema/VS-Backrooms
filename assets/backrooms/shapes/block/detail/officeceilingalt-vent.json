@@ -4,7 +4,7 @@
 	"textures": {
 		"diffuser": "backrooms:block/detail/diffuser",
 		"diffuser-face": "backrooms:block/detail/diffuser-face",
-		"officeceiling-vent": "backrooms:block/detail/officeceiling-vent"
+		"officeceiling-vent": "backrooms:block/level4/officeceiling"
 	},
 	"elements": [
 		{

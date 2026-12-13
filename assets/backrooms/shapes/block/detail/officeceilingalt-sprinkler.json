@@ -2,7 +2,7 @@
 	"textureWidth": 16,
 	"textureHeight": 16,
 	"textures": {
-		"officeceiling-sprinkler": "backrooms:block/detail/officeceiling-sprinkler",
+		"officeceiling-sprinkler": "backrooms:block/level4/officeceiling-2",
 		"sprinklerbulb": "backrooms:block/detail/sprinklerbulb",
 		"sprinklerchrome": "backrooms:block/detail/sprinklerchrome"
 	},

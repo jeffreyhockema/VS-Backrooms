@@ -3,7 +3,7 @@
 	"textureHeight": 16,
 	"textures": {
 		"wall-paint": "backrooms:block/14/wall-paint",
-		"win-black": "backrooms:block/14/win-black",
+		"win-black": "backrooms:block/14/rev-black",
 		"win-frame": "backrooms:block/14/win-frame",
 		"win-shard": "backrooms:block/14/win-shard"
 	},
