@@ -186,16 +186,25 @@ class Ctx:
     def place(self, key=None, level=LEVEL):
         """Places a dummy; retries while chunks load. Returns (key, light)."""
         k = key
-        for attempt in range(8):
+        # Chunks load slowly right after a restart or in a heavy level (Level 73): "not loaded" is waited out on the same spot
+        # (up to ~5 minutes). "No floor within 24 blocks" (a spot in open water: Level 73 has them) or "Found nowhere" never
+        # changes for that key, so it moves on to another spot at once (a fixed key used to be retried four times, 20 s each).
+        deadline = time.time() + 300
+        attempt = 0
+        while attempt < 12:
             if k is None:
                 k = int(time.time() * 1000) % 100000
             m = self.srv.mark()
             self.srv.cmd("/backrooms dummy place %s %d" % (level, k))
-            r = self.srv.wait(lambda l: DUMMY_RE.search(l) or ("not loaded" in l.lower() and l) or ("Found nowhere" in l and l), m, 20)
+            r = self.srv.wait(lambda l: DUMMY_RE.search(l) or (("not loaded" in l.lower() or "No floor" in l or "Found nowhere" in l) and l), m, 20)
             if hasattr(r, "group"):
                 return k, int(r.group(6))
-            time.sleep(10 if r else 3)
-            if attempt >= 3 and key is None:
+            if r and "not loaded" in r.lower() and time.time() < deadline:
+                time.sleep(10)
+                continue
+            attempt += 1
+            time.sleep(1 if r else 3)
+            if key is None:
                 k = None
         raise RuntimeError("could not place a dummy in Level " + level)
 
@@ -543,9 +552,11 @@ def t_p1_sight_hunt(c):
 
 def t_p1_glimpse_to_stalk(c):
     # Needs an Approach-or-worse band and a clear line, and a glimpse that stands (40% are crossings, which with no walking
-    # go straight to Leave): spots and glimpses are retried until one qualifies.
+    # go straight to Leave): spots and glimpses are retried until one qualifies. The hound goes down 20 blocks off in a random
+    # direction (it must stay beyond the glimpse's 14-block flee distance), and in the Level 6 maze most directions have a wall
+    # in the way ("no sight": about 1 attempt in 6 gets a line), so 8 tries gave up in about half the runs: 20 tries do not.
     notes = []
-    for attempt in range(8):
+    for attempt in range(20):
         try:
             e = Enc(c, "hound", "glimpse", 20, light=14, level="6", min_band=("Approach", "Threshold"))
         except RuntimeError as ex:
@@ -554,7 +565,13 @@ def t_p1_glimpse_to_stalk(c):
         e.wait_for(lambda: e.count_lines("sees its target") or e.has("Glimpse", "Leave"), 6)
         saw, left = e.count_lines("sees its target"), e.has("Glimpse", "Leave")
         t_seen = time.time() - e.t0
-        ok = bool(saw) and e.wait_for(lambda: e.has("Glimpse", "Stalk"), 8)
+        # (A crossing glimpse logs its sight line a moment before it walks off: in a headless server it cannot walk, so it
+        # goes to Leave about a second after sight. That Leave can come just after `left` was read above, so read it again
+        # here: a Leave within 2 s of the sight line, before the 2 s of watching a stalk needs, is a crossing and is retried;
+        # a glimpse that is still a Glimpse at 8 s, or leaves only after 2 s of sight with no stalk, is a real failure.)
+        ok = bool(saw) and e.wait_for(lambda: e.has("Glimpse", "Stalk") or e.has("Glimpse", "Leave"), 8) and e.has("Glimpse", "Stalk")
+        if saw and not ok and e.has("Glimpse", "Leave") and not e.has("Glimpse", "Stalk") and time.time() - e.t0 - t_seen < 2.0:
+            left = True
         ev = "attempt %d (band %s): sight at %.1f s, changes %s, stalk after %.1f s, %d lines of 'watched long enough'" % (
             attempt + 1, e.band, t_seen, e.changes() or "none", time.time() - e.t0, e.count_lines("watched them long enough"))
         e.finish()
@@ -562,8 +579,8 @@ def t_p1_glimpse_to_stalk(c):
             return True, ev
         if saw and not left:
             return False, ev
-        notes.append(("crossing" if left and not saw else "no sight") + " at %s" % e.band)
-    return None, "no standing glimpse with a clear line in an Approach-or-worse band in 8 tries (Level 6): " + ", ".join(notes)
+        notes.append(("crossing" if left else "no sight") + " at %s" % e.band)
+    return None, "no standing glimpse with a clear line in an Approach-or-worse band in 20 tries (Level 6): " + ", ".join(notes)
 
 
 def t_p1_vague_track(c):

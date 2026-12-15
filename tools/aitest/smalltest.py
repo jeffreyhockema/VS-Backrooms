@@ -144,14 +144,24 @@ def main():
         if m:
             x, z = m.group(1), m.group(3)
             ask(srv, "/backrooms entitylog on", r"ntity|log", 10)
+            # The Faceling goes down 3 blocks off in a random direction, and it only has an outburst at someone it has a clear
+            # line to (Facelings.Listen: Senses.ClearLine): a wall between them is a correct "no outburst", not a bug. So put
+            # one down and make the noise, and if no outburst starts, put another down (another direction) and try again.
             mark = srv.mark()
-            srv.cmd("/backrooms encounter faceling ambient %s %s 3" % (x, z))
-            time.sleep(4)
+            outburst, tell = [], False
+            for attempt in range(10):
+                srv.cmd("/backrooms encounter faceling ambient %s %s 3" % (x, z))
+                time.sleep(4)
+                srv.cmd("/backrooms dummy noise 1")
+                time.sleep(9)
+                outburst = [l for l in srv.since(mark) if "outburst" in l]
+                if any("outburst at" in l for l in outburst):
+                    time.sleep(3)   # (it finishes: stare, gesture, shove)
+                    outburst = [l for l in srv.since(mark) if "outburst" in l]
+                    break
+                print("  (no outburst on try %d: no clear line to the dummy, or no ready Faceling)" % (attempt + 1))
             for l in srv.since(mark):
                 print("  >", l[-200:])
-            srv.cmd("/backrooms dummy noise 1")
-            time.sleep(9)
-            outburst = [l for l in srv.since(mark) if "outburst" in l]
             for l in outburst:
                 print("FACELING:", l)
             tell = any("stares" in l for l in outburst) and any("shoves" in l for l in outburst)
