@@ -1083,9 +1083,9 @@ def duller():
                        grabSound="backrooms:entity/grab", soundRange=20,
                        # What it perceives (README 6.1): the wall is its sense; its eyes are for seeing who faces it
                        senses=dict(special="wall", sightLit=20, sightDim=12, sightDark=6, hearing=16, memorySeconds=8, trackSeconds=0),
-                       investigateSeconds=8, searchSeconds=10, retaliateSeconds=60,
+                       investigateSeconds=8, searchSeconds=10,
                        # (0.707.5) a search that finds nothing sends it away: a shut-out one goes
-                       leavesAfterSearch=True,
+                       leavesAfterSearch=True, retaliateSeconds=60,
                        # Faced, it flees at 1.3 times a sprint (a player sprints at 0.05); it can be hurt only from its grab until
                        # 1.5 s after it (the behaviour's hardToCatch)
                        fleeSpeed=0.065, catchWindowSeconds=1.5)
