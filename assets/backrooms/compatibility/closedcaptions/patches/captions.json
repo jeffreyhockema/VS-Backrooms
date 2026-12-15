@@ -1418,5 +1418,47 @@
 				]
 			}
 		]
+	},
+	{
+		"op": "addmerge",
+		"path": "/soundMap",
+		"file": "closedcaptions:config/matchconfig.json",
+		"condition": {
+			"when": "worldClimate",
+			"isValue": "backrooms"
+		},
+		"value": [
+			{
+				"group": "game:sounds/creature/wolf*",
+				"defaultKey": "backrooms:cc-something",
+				"mappings": [
+					{
+						"match": "game:sounds/creature/wolf/attack*",
+						"captionKey": "closedcaptions:creature-wolf-attack",
+						"tags": "animal,combat,danger"
+					},
+					{
+						"match": "game:sounds/creature/wolf/footsteps*",
+						"captionKey": "closedcaptions:creature-wolf-footsteps",
+						"tags": "animal,danger"
+					},
+					{
+						"match": "game:sounds/creature/wolf/growl*",
+						"captionKey": "closedcaptions:creature-wolf-growl",
+						"tags": "animal,danger"
+					},
+					{
+						"match": "game:sounds/creature/wolf/howl*",
+						"captionKey": "closedcaptions:creature-wolf-howl",
+						"tags": "animal,danger"
+					},
+					{
+						"match": "game:sounds/creature/wolf/hurt.ogg",
+						"captionKey": "closedcaptions:creature-wolf-hurt",
+						"tags": "animal,combat"
+					}
+				]
+			}
+		]
 	}
 ]

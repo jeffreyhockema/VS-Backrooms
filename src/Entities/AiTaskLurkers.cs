@@ -294,7 +294,8 @@ public class AiTaskClump : AiTaskBase
 /// see, groaning now and then. A diver who stays below the twilight zone for too long with their mind coming apart
 /// (Reality Stability under a half) is struck once, hard, from the dark, and the Thing goes back down. It cannot be
 /// fought; surfacing ends it. A diver breathing in the air under a sunken room's roof (layout version 9) is left alone
-/// while they stay there.
+/// while they stay there. One put down from the creative inventory (origin "playerplaced") stays: it circles where it was
+/// put, or whoever put it there while they swim near, whatever their depth.
 /// </summary>
 public class AiTaskTheThing : AiTaskBase
 {
@@ -305,7 +306,8 @@ public class AiTaskTheThing : AiTaskBase
     private int floorY = int.MinValue;
     private float think, phase, deepFor, nextGroan = 8;
     private bool rushing;
-    private Vec3d goal;
+    private Vec3d goal, home;
+    private bool placed;
     private long brokenOffUntilMs;
 
     public AiTaskTheThing(EntityAgent entity, JsonObject taskConfig, JsonObject aiConfig) : base(entity, taskConfig, aiConfig)
@@ -332,6 +334,8 @@ public class AiTaskTheThing : AiTaskBase
     {
         base.StartExecute();
         if (floorY == int.MinValue) floorY = BackroomsWorld.CreateGeometry(entity.World).FloorY;
+        placed = entity.Attributes.GetString("origin") == "playerplaced";
+        home ??= entity.Pos.XYZ;
         phase = (float)Math.Atan2(entity.Pos.Z - (menace.Target?.Pos.Z ?? entity.Pos.Z), entity.Pos.X - (menace.Target?.Pos.X ?? entity.Pos.X));
     }
 
@@ -351,7 +355,7 @@ public class AiTaskTheThing : AiTaskBase
     private void Decide()
     {
         Entity target = menace.Target;
-        if (menace.Kind == Encounter.Leave || target == null || !target.Alive || target.Pos.Y >= floorY - 1)
+        if (menace.Kind == Encounter.Leave || target == null || !target.Alive || !placed && target.Pos.Y >= floorY - 1)
         {
             // Back down into the dark
             if (menace.Kind != Encounter.Leave) menace.Kind = Encounter.Leave;
@@ -368,6 +372,15 @@ public class AiTaskTheThing : AiTaskBase
         bool deep = !breathing && target.Pos.Y < floorY - 20;
         deepFor = deep ? deepFor + 0.25f : 0;
         double distance = entity.Pos.DistanceTo(target.Pos);
+
+        if (placed && (breathing || distance > 48))
+        {
+            // Put down from the creative inventory, with whoever put it there out of the water or away: round where it was put
+            phase += 0.25f * 0.09f;
+            goal = home.AddCopy(Math.Cos(phase) * 6, 0, Math.Sin(phase) * 6);
+            Groan();
+            return;
+        }
 
         long now = entity.World.ElapsedMilliseconds;
         if (rushing && LampHeld() is { } lamp)
@@ -399,12 +412,7 @@ public class AiTaskTheThing : AiTaskBase
         phase += 0.25f * 0.09f;
         goal = target.Pos.XYZ.Add(Math.Cos(phase) * orbitRadius, -3 + 2 * Math.Sin(phase * 0.5), Math.Sin(phase) * orbitRadius);
 
-        nextGroan -= 0.25f;
-        if (nextGroan <= 0 && groanSound != null)
-        {
-            nextGroan = 20 + (float)entity.World.Rand.NextDouble() * 25;
-            entity.World.PlaySoundAt(groanSound, entity.Pos.X, entity.Pos.Y, entity.Pos.Z, null, 0.55f + (float)entity.World.Rand.NextDouble() * 0.15f, 64, 0.9f);
-        }
+        Groan();
 
         // In the abyss it may come at anyone; above that, only at a diver who stayed down too long, coming apart
         bool strike = !breathing && now >= brokenOffUntilMs && (menace.Kind == Encounter.Hunt && target.Pos.Y < floorY - 55 || deepFor > patienceSeconds && Senses.Stability(target) < 0.5);
@@ -415,6 +423,17 @@ public class AiTaskTheThing : AiTaskBase
             menace.Kind = Encounter.Hunt;
             Strike.Log(entity, "rushes {0} from {1:0} blocks", target.Code, distance);
             if (groanSound != null) entity.World.PlaySoundAt(groanSound, entity.Pos.X, entity.Pos.Y, entity.Pos.Z, null, 0.45f, 64, 1f);
+        }
+    }
+
+    /// <summary>Now and then, a groan (every 20 to 45 seconds, counted in quarter-second thinks).</summary>
+    private void Groan()
+    {
+        nextGroan -= 0.25f;
+        if (nextGroan <= 0 && groanSound != null)
+        {
+            nextGroan = 20 + (float)entity.World.Rand.NextDouble() * 25;
+            entity.World.PlaySoundAt(groanSound, entity.Pos.X, entity.Pos.Y, entity.Pos.Z, null, 0.55f + (float)entity.World.Rand.NextDouble() * 0.15f, 64, 0.9f);
         }
     }
 

@@ -169,6 +169,7 @@
 	"waypoint-wokeup": "Where I woke up",
 	"dispenser-stock": "{0} left",
 	"dispenser-empty": "It's empty.",
+	"creature-needwater": "Only in water.",
 
 	"woke-rested": "You wake rested.",
 	"woke-pain": "Pain wakes you.",

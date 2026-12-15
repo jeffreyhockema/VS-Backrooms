@@ -165,6 +165,7 @@
 	"waypoint-wokeup": "Donde desperté",
 	"dispenser-stock": "Quedan {0}",
 	"dispenser-empty": "Está vacío.",
+	"creature-needwater": "Solo en el agua.",
 	"woke-rested": "Despiertas descansado.",
 	"woke-pain": "El dolor te despierta.",
 	"woke-menace": "Despiertas sobresaltado. Hay algo en la habitación.",
