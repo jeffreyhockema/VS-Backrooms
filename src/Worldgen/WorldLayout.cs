@@ -551,9 +551,15 @@ public sealed partial class WorldLayout
     /// are as before), and the start of hematite's share of the ore cells is ilmenite, then chromite, in the rocks vanilla lays
     /// them in (granite, andesite, basalt, peridotite, and slate for ilmenite; hematite as before in the rest: RockAt). Blocks
     /// only, so <c>layouthash</c> is as in 18.</item>
+    /// <item><b>20</b>: three fixes (2026-12-15). A doorway is kept clear of clutter and cars even where the clutter or the car lies
+    /// in the next cell: each cell reads its neighbours' tiles as laid out before their doorways were cleared (<c>rawCells</c>,
+    /// <c>ClearAcrossEdges</c>), so both sides of an edge agree, and a car that touches a cell's edge is taken whole from every cell it
+    /// lies in if any part of it stands beside a doorway. Level 11's plain doors (rowhouse, substation, baths) are kept clear of
+    /// sidewalk clutter too. And a Level 0 shaft at a chunk's border is lined with carpet on the far side as well
+    /// (WorldGenerator.cs LineShaft; blocks only).</item>
     /// </list>
     /// </summary>
-    public const int CurrentVersion = 19;
+    public const int CurrentVersion = 20;
 
     /// <summary>The layout version this world was made with (see <see cref="CurrentVersion"/>).</summary>
     public readonly int Version;
@@ -642,6 +648,7 @@ public sealed partial class WorldLayout
         snackCache = new LatticeMemo<bool>(1 << 12, ComputeSnackrooms);
         gateCache = new LatticeMemo<HashSet<long>>(1 << 10, PlanGates);
         featureCells = new PlanCache<Tile[]>(64, BuildMacro);
+        rawCells = new PlanCache<Tile[]>(64, BuildRaw);
         l0Plans = new PlanCache<L0Plan>(256, PlanL0);
         l1HallBlocks = new PlanCache<Tile[]>(256, PlanHallBlock);
         l2Trees = new PlanCache<HashSet<(int, int, int)>>(256, (x, z) => PlanLatticeTree(x, z, L2MainEvery, SaltL2Tree, 0.5, 0.25, 0.2));
@@ -1122,7 +1129,15 @@ public sealed partial class WorldLayout
     }
 
     /// <summary>Lays out one macro cell. Tiles are indexed by <see cref="TileIndex"/>.</summary>
-    public Tile[] BuildMacro(int mx, int mz)
+    public Tile[] BuildMacro(int mx, int mz) => BuildCell(mx, mz, raw: false);
+
+    /// <summary>
+    /// (Layout version 20) A cell as laid out before its doorways are cleared: what the neighbours read to agree on a
+    /// prop or a car that stands across the cell's edge from a doorway (<see cref="ClearAcrossEdges"/>).
+    /// </summary>
+    private Tile[] BuildRaw(int mx, int mz) => BuildCell(mx, mz, raw: true);
+
+    private Tile[] BuildCell(int mx, int mz, bool raw)
     {
         var b = new Builder
         {
@@ -1177,10 +1192,13 @@ public sealed partial class WorldLayout
         // (From layout version 9, this level's own wall in front of the next level's: WorldLayout.Linings.cs)
         LineLevelWalls(b, mx, mz, west, north, east, south);
         OrientDoorways(b);
+        if (raw) return b.Tiles;
         // The Snackrooms are sealed on purpose, and their whole shop fronts are doorways
         if (!(b.Level == 6 && IsSnackrooms(mx, mz)))
         {
+            Tile[] before = Version >= 20 ? (Tile[])b.Tiles.Clone() : null;
             ClearDoorways(b, east, south);
+            if (before != null) ClearAcrossEdges(b, mx, mz, before);
             SealPockets(b, east, south);
             OpenGates(b, mx, mz, west, north, east, south);
             // (From layout version 9, the way through a gate worn the way the next level begins)
@@ -1240,6 +1258,79 @@ public sealed partial class WorldLayout
         SetWall(ref corner, west.Pattern, west.Base);
         int level = LevelAt(mx, mz);
         corner.Tall = LevelAt(mx - 1, mz) != level || LevelAt(mx, mz - 1) != level || LevelAt(mx - 1, mz - 1) != level;
+    }
+
+    private readonly PlanCache<Tile[]> rawCells;
+
+    /// <summary>A tile of a cell before its doorways are cleared, read in the cell's own coordinates (they may lie in a neighbour).</summary>
+    private Tile RawTile(Tile[] mine, int mx, int mz, int lx, int lz)
+    {
+        int cx = mx + Hashing.FloorDiv(lx, MacroSize), cz = mz + Hashing.FloorDiv(lz, MacroSize);
+        int ix = Hashing.Mod(lx, MacroSize), iz = Hashing.Mod(lz, MacroSize);
+        return (cx == mx && cz == mz ? mine : rawCells.Get(cx, cz))[TileIndex(ix, iz)];
+    }
+
+    /// <summary>
+    /// (Layout version 20) What <see cref="ClearDoorways"/> cannot do from one cell: a doorway stops the clutter and the car
+    /// standing in front of it even when they lie in the next cell. Every cell reads its neighbours' tiles as laid out before the
+    /// doorways were cleared, so both sides of an edge make the same decision. Level 11's plain doors (a rowhouse's, a
+    /// substation's) are kept clear of clutter too.
+    /// </summary>
+    private void ClearAcrossEdges(Builder b, int mx, int mz, Tile[] raw)
+    {
+        static bool Single(in Tile t) => t.Kind == TileKind.Floor && (t.Variant != 0 || t.Stack != 0) && t.Variant is not (Props.Car or Props.CarPart
+            or Props.Bed or Props.HospitalBed or Props.WheelStop or Props.WindowGlow) && t.Stair == 0;
+        static bool PlainDoor(in Tile t) => t.Kind == TileKind.Door && t.Level == 11;
+        static bool Opening(in Tile t) => t.Kind == TileKind.Doorway || PlainDoor(t);
+
+        // Clutter beside an opening, across the edge or beside a plain door
+        for (int lz = 0; lz < MacroSize; lz++)
+            for (int lx = 0; lx < MacroSize; lx++)
+            {
+                ref Tile t = ref b.At(lx, lz);
+                if (!Single(t)) continue;
+                foreach ((int dx, int dz) in Steps)
+                {
+                    int nx = lx + dx, nz = lz + dz;
+                    bool outside = nx < 0 || nz < 0 || nx >= MacroSize || nz >= MacroSize;
+                    if (!outside && !PlainDoor(raw[TileIndex(nx, nz)])) continue;
+                    if (!Opening(RawTile(raw, mx, mz, nx, nz))) continue;
+                    t.Variant = 0;
+                    t.Stack = 0;
+                    break;
+                }
+            }
+
+        // A car that touches this cell's edge goes whole, in every cell it lies in, if any part of it is beside a doorway
+        var seen = new HashSet<(int, int)>();
+        for (int lz = 0; lz < MacroSize; lz++)
+            for (int lx = 0; lx < MacroSize; lx++)
+            {
+                if (lx != 0 && lz != 0 && lx != MacroSize - 1 && lz != MacroSize - 1) continue;
+                bool IsCar(in Tile t) => t.Kind == TileKind.Floor && t.Variant is Props.Car or Props.CarPart;
+                if (!IsCar(raw[TileIndex(lx, lz)]) || !seen.Add((lx, lz))) continue;
+                var car = new List<(int X, int Z)> { (lx, lz) };
+                bool tooBig = false, beside = false;
+                for (int i = 0; i < car.Count && !tooBig; i++)
+                {
+                    foreach ((int dx, int dz) in Steps)
+                    {
+                        (int X, int Z) next = (car[i].X + dx, car[i].Z + dz);
+                        Tile n = RawTile(raw, mx, mz, next.X, next.Z);
+                        if (n.Kind == TileKind.Doorway) beside = true;
+                        else if (IsCar(n) && !car.Contains(next)) car.Add(next);
+                    }
+                    if (car.Count > 8) tooBig = true;
+                }
+                foreach ((int cx, int cz) in car) if (cx >= 0 && cz >= 0 && cx < MacroSize && cz < MacroSize) seen.Add((cx, cz));
+                if (tooBig || !beside) continue;
+                foreach ((int cx, int cz) in car)
+                {
+                    if (cx < 0 || cz < 0 || cx >= MacroSize || cz >= MacroSize) continue;
+                    b.At(cx, cz).Variant = 0;
+                    b.At(cx, cz).Stack = 0;
+                }
+            }
     }
 
     private static void ApplyEdgeTile(ref Tile tile, Edge edge, EdgeTile kind)

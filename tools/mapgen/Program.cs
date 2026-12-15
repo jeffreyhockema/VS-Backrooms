@@ -46,6 +46,8 @@ if (args.Length > 4 && args[2] == "plan") { Debugger.Plan(layout, m0x * 32 + int
 if (args.Length > 2 && args[2] == "probe") { Probe.Run(layout, m0x, m0z, args); return; }
 if (args.Length > 2 && args[2] == "doors") { DoorCheck.Run(layout, m0x, m0z, n); return; }
 if (args.Length > 2 && args[2] == "stats") { Stats.Run(layout, m0x, m0z, n); return; }
+if (args.Length > 2 && args[2] == "pitborder") { DoorBlock.PitBorder(layout, n); return; }
+if (args.Length > 2 && args[2] == "doorblock") { DoorBlock.Run(layout, n, args.Length > 3); return; }
 if (args.Length > 2 && args[2] == "edgedoors") { EdgeDoors.Run(layout, m0x, m0z, n); return; }
 if (args.Length > 2 && args[2] == "edgecross") { EdgeCross.Run(layout, m0x, m0z, n); return; }
 if (args.Length > 2 && args[2] == "stats2") { Stats2.Run(layout, m0x, m0z, n); return; }
