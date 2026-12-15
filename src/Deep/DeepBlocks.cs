@@ -142,6 +142,8 @@ public class BlockWorms : Block
                 for (int dy = 0; dy <= 2; dy++)
                 {
                     BlockPos p = pos.AddCopy(dx, dy, dz);
+                    // (Land claims keep their crops and soil: the swelling stops at a claim the digger may not build in)
+                    if (byPlayer != null ? !world.Claims.TryAccess(byPlayer, p, EnumBlockAccessFlags.BuildOrBreak) : world.Claims.Get(p) is { Length: > 0 }) continue;
                     Block b = world.BlockAccessor.GetBlock(p);
                     if (b.Code?.Path.StartsWith("crop-") == true || b.Code?.Path.StartsWith("tallgrass") == true) world.BlockAccessor.SetBlock(0, p);
                     else if (b.Code?.Path.StartsWith("soil-") == true || b.Code?.Path.StartsWith("farmland") == true) world.BlockAccessor.SetBlock(BlockId, p);

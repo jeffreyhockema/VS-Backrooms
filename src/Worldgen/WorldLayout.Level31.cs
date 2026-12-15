@@ -1511,7 +1511,7 @@ public sealed partial class WorldLayout
 
     // ================= Air =================
 
-    /// <summary>The temperature: 12 C (the plan's; <see cref="LevelTemperatures"/> keeps the scaffold's 16 for now), 8 C in the HVAC rooms where the cold leaks in.</summary>
+    /// <summary>The temperature: 12 C (the plan's, and what <see cref="LevelTemperatures"/> keeps too), 8 C in the HVAC rooms where the cold leaks in.</summary>
     private float L31Temperature(int x, int y, int z, int floorY) => TileAt(x, z).Zone == (byte)L31Zone.Hvac ? 8f : 12f;
 
     /// <summary>Reality stability: a little steadier than neutral everywhere; the rink is a safe place.</summary>

@@ -356,7 +356,10 @@ public partial class MenaceSystem : ModSystem
     {
         if (target == null || layout == null) return new Assessment { Band = MenaceBand.Safe };
         if (!watches.TryGetValue(target.EntityId, out Watch watch)) watches[target.EntityId] = watch = new Watch();
-        if (!watch.Assessed) Assess(target, watch);
+        // (Assessed again at once when they have moved to another level since the last director tick: a blackout's or a
+        // respawn's move would otherwise be logged, and answered, as the level they have just left for a few seconds)
+        if (!watch.Assessed || layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(target.Pos.X)), WorldLayout.MacroOf((int)Math.Floor(target.Pos.Z))) != watch.Now.Level)
+            Assess(target, watch);
         return watch.Now;
     }
 
@@ -1643,7 +1646,10 @@ public partial class MenaceSystem : ModSystem
             if (entry.Aquatic) at = FindWaterSpot(target, a, x, z);
             else
             {
-                int y = Senses.FindFloor(sapi.World, x, (int)Math.Floor(target.Pos.Y), z);
+                // (Only where the layout has a room, as the director's own spots: a floor found in a wall or a sealed cell leaves a
+                // hunter no way through, and it goes straight to Search)
+                int level = layout.LevelAt(WorldLayout.MacroOf(x), WorldLayout.MacroOf(z));
+                int y = level is not (7 or 8) && !layout.IsEntitySpot(x, z) ? int.MinValue : Senses.FindFloor(sapi.World, x, (int)Math.Floor(target.Pos.Y), z);
                 at = y == int.MinValue ? null : new Vec3d(x + 0.5, y, z + 0.5);
             }
             if (at == null) continue;

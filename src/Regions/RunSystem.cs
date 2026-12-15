@@ -258,7 +258,7 @@ public class RunSystem : ModSystem
         int cx = s.DoorX >> 5, cz = s.DoorZ >> 5, left = 9;
         for (int ix = cx - 1; ix <= cx + 1; ix++)
             for (int iz = cz - 1; iz <= cz + 1; iz++)
-                sapi.WorldManager.LoadChunkColumnFast(ix, iz, new ChunkLoadOptions
+                sapi.WorldManager.LoadChunkColumnPriority(ix, iz, new ChunkLoadOptions
                 {
                     OnLoaded = () =>
                     {
