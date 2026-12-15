@@ -1,0 +1,608 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"black": "backrooms:block/188/black",
+		"chrome": "backrooms:block/188/chrome",
+		"fridge": "backrooms:block/188/fridge",
+		"minibar-door": "backrooms:block/188/minibar-door",
+		"inside": "backrooms:block/188/minibar-inside"
+	},
+	"elements": [
+		{
+			"name": "BodyBottom",
+			"from": [
+				3.0,
+				0.0,
+				5.0
+			],
+			"to": [
+				13.0,
+				0.6,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						10.0,
+						10.0
+					]
+				},
+				"down": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						10.0
+					]
+				}
+			}
+		},
+		{
+			"name": "BodyBack",
+			"from": [
+				3.0,
+				0.6,
+				14.4
+			],
+			"to": [
+				13.0,
+				9.0,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						10.0,
+						8.4
+					]
+				},
+				"east": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"south": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						8.4
+					]
+				},
+				"west": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"up": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"down": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "BodySideW",
+			"from": [
+				3.0,
+				0.6,
+				5.0
+			],
+			"to": [
+				3.6,
+				9.0,
+				14.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						9.4,
+						8.4
+					]
+				},
+				"south": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"west": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						9.4,
+						8.4
+					]
+				},
+				"up": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						9.4
+					]
+				},
+				"down": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						9.4
+					]
+				}
+			}
+		},
+		{
+			"name": "BodySideE",
+			"from": [
+				12.4,
+				0.6,
+				5.0
+			],
+			"to": [
+				13.0,
+				9.0,
+				14.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"east": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						9.4,
+						8.4
+					]
+				},
+				"south": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.4
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						9.4,
+						8.4
+					]
+				},
+				"up": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						9.4
+					]
+				},
+				"down": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						0.6,
+						9.4
+					]
+				}
+			}
+		},
+		{
+			"name": "BodyTop",
+			"from": [
+				3.0,
+				8.4,
+				5.0
+			],
+			"to": [
+				13.0,
+				9.0,
+				14.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						9.4,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						9.4,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#fridge",
+					"uv": [
+						0,
+						0,
+						10.0,
+						9.4
+					]
+				},
+				"down": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						10.0,
+						9.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Vent",
+			"from": [
+				4,
+				0.2,
+				4.8
+			],
+			"to": [
+				12,
+				0.8,
+				5
+			],
+			"faces": {
+				"north": {
+					"texture": "#black",
+					"uv": [
+						0,
+						0,
+						8,
+						0.6000000000000001
+					]
+				}
+			}
+		},
+		{
+			"name": "Shelf",
+			"from": [
+				3.6,
+				4.4,
+				5.6
+			],
+			"to": [
+				12.4,
+				4.6,
+				14.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						8.8,
+						0.2
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						8.8,
+						8.8
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						8.8,
+						8.8
+					]
+				}
+			}
+		},
+		{
+			"name": "DoorOpen",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				0,
+				0,
+				0
+			],
+			"faces": {},
+			"rotationOrigin": [
+				3.2,
+				0.0,
+				4.85
+			],
+			"rotationY": 112,
+			"children": [
+				{
+					"name": "Door",
+					"from": [
+						3.2,
+						0.4,
+						4.7
+					],
+					"to": [
+						12.8,
+						8.6,
+						5
+					],
+					"faces": {
+						"north": {
+							"texture": "#minibar-door",
+							"uv": [
+								0,
+								0,
+								16,
+								16
+							]
+						},
+						"south": {
+							"texture": "#inside",
+							"uv": [
+								0,
+								0,
+								9.6,
+								8.2
+							]
+						}
+					}
+				},
+				{
+					"name": "Handle",
+					"from": [
+						11.4,
+						2,
+						4.2
+					],
+					"to": [
+						12,
+						7,
+						4.7
+					],
+					"faces": {
+						"north": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999996,
+								5
+							]
+						},
+						"east": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5,
+								5
+							]
+						},
+						"south": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999996,
+								5
+							]
+						},
+						"west": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5,
+								5
+							]
+						},
+						"up": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999996,
+								0.5
+							]
+						},
+						"down": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999996,
+								0.5
+							]
+						}
+					}
+				},
+				{
+					"name": "DoorBin",
+					"from": [
+						4.0,
+						2.2,
+						5.0
+					],
+					"to": [
+						12.0,
+						2.6,
+						6.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								8.0,
+								0.4
+							]
+						},
+						"east": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.4
+							]
+						},
+						"south": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								8.0,
+								0.4
+							]
+						},
+						"west": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.4
+							]
+						},
+						"up": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								8.0,
+								1.0
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

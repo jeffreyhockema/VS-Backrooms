@@ -1,0 +1,968 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"bedside": "backrooms:block/run/bedside",
+		"bedsidefront": "backrooms:block/run/bedsidefront",
+		"chrome": "backrooms:block/run/chrome",
+		"dish": "backrooms:block/run/dish",
+		"rubber": "backrooms:block/run/rubber",
+		"inside": "backrooms:block/run/cabinet-inside"
+	},
+	"elements": [
+		{
+			"name": "Body",
+			"from": [
+				2,
+				0.5,
+				2
+			],
+			"to": [
+				14,
+				14,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						13.5
+					]
+				},
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						13.5
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						13.5
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						13.5
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						12
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						12,
+						12
+					]
+				}
+			}
+		},
+		{
+			"name": "Top",
+			"from": [
+				1.5,
+				14,
+				1.5
+			],
+			"to": [
+				14.5,
+				15,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						13.0
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						13.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Plinth",
+			"from": [
+				2.4,
+				0,
+				2.4
+			],
+			"to": [
+				13.6,
+				0.5,
+				13.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						11.2
+					]
+				},
+				"down": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.2,
+						11.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer",
+			"from": [
+				2.5,
+				10.0,
+				-2.6
+			],
+			"to": [
+				13.5,
+				13.5,
+				-2.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedsidefront",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "DrawerSides",
+			"from": [
+				2.5,
+				10.0,
+				-2.6
+			],
+			"to": [
+				13.5,
+				13.5,
+				-2.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.6000000000000001,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.6000000000000001,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.6000000000000001
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.6000000000000001
+					]
+				}
+			}
+		},
+		{
+			"name": "Handle",
+			"from": [
+				6.0,
+				11.3,
+				-3.4
+			],
+			"to": [
+				10.0,
+				12.3,
+				-2.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						4,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						0.7999999999999999,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						4,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						0.7999999999999999,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						4,
+						0.7999999999999999
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						4,
+						0.7999999999999999
+					]
+				}
+			}
+		},
+		{
+			"name": "DrawerTrayBottom",
+			"from": [
+				2.85,
+				10.2,
+				-2.0
+			],
+			"to": [
+				13.15,
+				10.5,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						10.3,
+						0.3
+					]
+				},
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						0.3
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						10.3,
+						0.3
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						0.3
+					]
+				},
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						10.3,
+						5.5
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						10.3,
+						5.5
+					]
+				}
+			}
+		},
+		{
+			"name": "DrawerTraySideW",
+			"from": [
+				2.85,
+				10.5,
+				-2.0
+			],
+			"to": [
+				3.15,
+				13.0,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2.5
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						5.5
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						5.5
+					]
+				}
+			}
+		},
+		{
+			"name": "DrawerTraySideE",
+			"from": [
+				12.85,
+				10.5,
+				-2.0
+			],
+			"to": [
+				13.15,
+				13.0,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2.5
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						5.5
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						5.5
+					]
+				}
+			}
+		},
+		{
+			"name": "DrawerTrayBack",
+			"from": [
+				3.15,
+				10.5,
+				3.2
+			],
+			"to": [
+				12.85,
+				13.0,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						9.7,
+						2.5
+					]
+				},
+				"east": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"south": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						9.7,
+						2.5
+					]
+				},
+				"west": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						0.3,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						9.7,
+						0.3
+					]
+				},
+				"down": {
+					"texture": "#bedside",
+					"uv": [
+						0,
+						0,
+						9.7,
+						0.3
+					]
+				}
+			}
+		},
+		{
+			"name": "GapDrawer",
+			"from": [
+				2.5,
+				10.0,
+				1.99
+			],
+			"to": [
+				13.5,
+				13.5,
+				2.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.0,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "GapDoor",
+			"from": [
+				2.5,
+				1.5,
+				1.99
+			],
+			"to": [
+				13.5,
+				9.5,
+				2.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						11.0,
+						8.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DoorOpen",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				0,
+				0,
+				0
+			],
+			"faces": {},
+			"rotationOrigin": [
+				2.5,
+				0.0,
+				1.7
+			],
+			"rotationY": 104,
+			"children": [
+				{
+					"name": "Door",
+					"from": [
+						2.5,
+						1.5,
+						1.4
+					],
+					"to": [
+						13.5,
+						9.5,
+						2
+					],
+					"faces": {
+						"north": {
+							"texture": "#bedsidefront",
+							"uv": [
+								0,
+								0,
+								16,
+								16
+							]
+						}
+					}
+				},
+				{
+					"name": "DoorSides",
+					"from": [
+						2.5,
+						1.5,
+						1.4
+					],
+					"to": [
+						13.5,
+						9.5,
+						2
+					],
+					"faces": {
+						"east": {
+							"texture": "#bedside",
+							"uv": [
+								0,
+								0,
+								0.6000000000000001,
+								8.0
+							]
+						},
+						"west": {
+							"texture": "#bedside",
+							"uv": [
+								0,
+								0,
+								0.6000000000000001,
+								8.0
+							]
+						},
+						"up": {
+							"texture": "#bedside",
+							"uv": [
+								0,
+								0,
+								11.0,
+								0.6000000000000001
+							]
+						},
+						"down": {
+							"texture": "#bedside",
+							"uv": [
+								0,
+								0,
+								11.0,
+								0.6000000000000001
+							]
+						}
+					}
+				},
+				{
+					"name": "Knob",
+					"from": [
+						11,
+						5,
+						0.8
+					],
+					"to": [
+						12,
+						6,
+						1.4
+					],
+					"faces": {
+						"north": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999999,
+								1
+							]
+						},
+						"south": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1,
+								1
+							]
+						},
+						"west": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								0.5999999999999999,
+								1
+							]
+						},
+						"up": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1,
+								0.5999999999999999
+							]
+						},
+						"down": {
+							"texture": "#chrome",
+							"uv": [
+								0,
+								0,
+								1,
+								0.5999999999999999
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "CupOverTurn",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				0,
+				0,
+				0
+			],
+			"faces": {},
+			"rotationOrigin": [
+				12.5,
+				15.0,
+				8.6
+			],
+			"rotationY": 30,
+			"children": [
+				{
+					"name": "CupOver",
+					"from": [
+						0,
+						0,
+						0
+					],
+					"to": [
+						0,
+						0,
+						0
+					],
+					"faces": {},
+					"rotationOrigin": [
+						12.5,
+						15.0,
+						8.6
+					],
+					"rotationZ": -90,
+					"children": [
+						{
+							"name": "Cup",
+							"from": [
+								10.5,
+								15.0,
+								8.6
+							],
+							"to": [
+								12.5,
+								17.5,
+								10.6
+							],
+							"faces": {
+								"north": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2.0,
+										2.5
+									]
+								},
+								"east": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2,
+										2.5
+									]
+								},
+								"south": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2.0,
+										2.5
+									]
+								},
+								"west": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2,
+										2.5
+									]
+								},
+								"up": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2.0,
+										2
+									]
+								},
+								"down": {
+									"texture": "#dish",
+									"uv": [
+										0,
+										0,
+										2.0,
+										2
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
