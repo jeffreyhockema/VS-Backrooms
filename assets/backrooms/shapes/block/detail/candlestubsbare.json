@@ -1,0 +1,404 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"blackmetal": "backrooms:block/detail/blackmetal",
+		"candlewax": "backrooms:block/detail/candlewax",
+		"steeldark": "backrooms:block/detail/steeldark"
+	},
+	"elements": [
+		{
+			"name": "Plate",
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				0.5,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#steeldark",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Puddle",
+			"from": [
+				8.5,
+				0.5,
+				9
+			],
+			"to": [
+				11,
+				0.7,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						2.5
+					]
+				},
+				"down": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.5,
+						2.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pool0",
+			"from": [
+				5.55,
+				0.5,
+				5.55
+			],
+			"to": [
+				7.85,
+				0.75,
+				7.85
+			],
+			"faces": {
+				"north": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						2.3
+					]
+				}
+			}
+		},
+		{
+			"name": "Pool1",
+			"from": [
+				9.05,
+				0.5,
+				7.05
+			],
+			"to": [
+				11.35,
+				0.75,
+				9.35
+			],
+			"faces": {
+				"north": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.299999999999999,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.299999999999999,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.299999999999999,
+						2.3
+					]
+				}
+			}
+		},
+		{
+			"name": "Pool2",
+			"from": [
+				6.55,
+				0.5,
+				9.55
+			],
+			"to": [
+				8.85,
+				0.75,
+				11.85
+			],
+			"faces": {
+				"north": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.299999999999999,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.299999999999999,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#candlewax",
+					"uv": [
+						0,
+						0,
+						2.3,
+						2.299999999999999
+					]
+				}
+			}
+		},
+		{
+			"name": "Wick",
+			"from": [
+				9.4,
+				0.75,
+				8.0
+			],
+			"to": [
+				10.4,
+				0.9,
+				8.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.15
+					]
+				},
+				"east": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.15
+					]
+				},
+				"south": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.15
+					]
+				},
+				"west": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.15
+					]
+				},
+				"up": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.25
+					]
+				},
+				"down": {
+					"texture": "#blackmetal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.25
+					]
+				}
+			},
+			"rotationOrigin": [
+				9.9,
+				0.75,
+				8.1
+			],
+			"rotationY": 35
+		}
+	]
+}

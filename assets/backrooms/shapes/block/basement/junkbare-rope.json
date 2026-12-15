@@ -1,0 +1,184 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"rope": "backrooms:block/basement/rope",
+		"dust": "backrooms:block/basement/junk-dustmark"
+	},
+	"elements": [
+		{
+			"name": "Tail",
+			"from": [
+				11,
+				0,
+				12
+			],
+			"to": [
+				12,
+				0.75,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						4,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						4,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1,
+						4
+					]
+				},
+				"down": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1,
+						4
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.5,
+				0.375,
+				14.0
+			],
+			"rotationY": 22.5
+		},
+		{
+			"name": "Mark",
+			"from": [
+				3.2,
+				0.01,
+				3.2
+			],
+			"to": [
+				12.8,
+				0.05,
+				12.8
+			],
+			"faces": {
+				"up": {
+					"texture": "#dust",
+					"uv": [
+						0,
+						0,
+						9.6,
+						9.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Frayed",
+			"from": [
+				9.6,
+				0.0,
+				9.8
+			],
+			"to": [
+				11.2,
+				0.6,
+				10.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1.6,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1.6,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1.6,
+						0.8
+					]
+				},
+				"down": {
+					"texture": "#rope",
+					"uv": [
+						0,
+						0,
+						1.6,
+						0.8
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.0,
+				0.0,
+				12.0
+			],
+			"rotationY": 22.5
+		}
+	]
+}

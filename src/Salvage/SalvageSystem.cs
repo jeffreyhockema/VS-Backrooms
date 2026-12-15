@@ -44,6 +44,10 @@ public class SalvageSystem : ModSystem
         "newsbox", "parkingmeter", "phonebooth", "clothesrack", "shoppingcart", "pew", "dumpster", "trashbags", "postbox",
         // Lore details
         "trolley", "machineparts", "trafficsign", "tramrails", "deadtram", "tramwagon", "candlestubs",
+        // Searched props, emptied (tools/gen_emptied_b.py): salvage as the full props were
+        "dumpsteropen", "wheeliebinopen", "trashbagstorn", "trashcanopen", "wastebasketbare", "mailboxopen", "postboxopen", "newsboxopen",
+        "roomservicetraybare", "servicetrolleybare", "brokenvendingbare", "vendingpilebare", "consoletablebare", "candelabrabare",
+        "candlestubsbare", "stoveopen", "fryerbare", "laundryopen",
         // The survival loop: what is left of a hive
         "mothhive",
         // Level 37: what the pool leaves on its rims; Level 94: the 1950s, and what heaps up on the hills
@@ -66,12 +70,26 @@ public class SalvageSystem : ModSystem
         api.RegisterBlockBehaviorClass("BackroomsDismantle", typeof(BlockBehaviorDismantle));
     }
 
+    /// <summary>
+    /// Emptied props whose base name has a hyphen (tools/gen_emptied_b.py): their first code part is their level's
+    /// ("basement", "fun"), so they are named whole. Most give nothing when broken, and would otherwise break down like
+    /// the building, where the full props they were (with what was in them) break as furniture.
+    /// </summary>
+    private static readonly string[] SalvageableBases =
+    {
+        "basement-barbare-", "basement-junkbare-", "basement-winerackbare-", "fun-giftopen-", "fun-caketinsbare-", "fun-magazinetablebare",
+    };
+
     /// <summary>Whether a block of ours is salvage: taken whole, wherever it is, with what it holds.</summary>
     public static bool IsSalvage(Block block)
     {
         if (block?.Code == null || block.Code.Domain != "backrooms") return false;
         string first = block.FirstCodePart();
-        return Salvageable.Contains(first) || Lights.Contains(first);
+        if (Salvageable.Contains(first) || Lights.Contains(first)) return true;
+        string path = block.Code.Path;
+        foreach (string b in SalvageableBases)
+            if (b[^1] == '-' ? path.StartsWith(b, System.StringComparison.Ordinal) : path == b) return true;
+        return false;
     }
 
     /// <summary>Whether a block of ours is a light fixture, lit or dead.</summary>
