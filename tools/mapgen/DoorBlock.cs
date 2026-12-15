@@ -25,7 +25,7 @@ static class DoorBlock {
         bool any = false;
         foreach (var (dx,dz) in new[]{(1,0),(-1,0),(0,1),(0,-1)}) { var nb = At(x+dx,z+dz); if (!Blocked(nb)) continue; any = true;
           string k = $"L{nb.Level} {t.Kind} beside variant {nb.Variant}" + (nb.Variant==0?" (crate)":""); local[k] = local.GetValueOrDefault(k)+1;
-          if (ex.Count < 6) ex.Add($"{x},{z} door={t.Kind} cell-xz={Hashing.Mod(x,32)},{Hashing.Mod(z,32)} nb={nb.Kind} variant {nb.Variant} at {x+dx},{z+dz}"); }
+          if (ex.Count < 6 || t.Kind == TileKind.Doorway && nb.Variant is 5 or 6 or 221) ex.Add($"{x},{z} door={t.Kind} cell-xz={Hashing.Mod(x,32)},{Hashing.Mod(z,32)} nb={nb.Kind} variant {nb.Variant} at {x+dx},{z+dz}"); }
         if (any) bad++;
       }
       total += bad;
