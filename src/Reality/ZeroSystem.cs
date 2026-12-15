@@ -40,9 +40,6 @@ public class ZeroSystem : ModSystem
         public bool Hunted, Dark;
     }
 
-    /// <summary>After BackroomsModSystem (1.0), which creates the /backrooms command the dev subcommands hang on.</summary>
-    public override double ExecuteOrder() => 1.2;
-
     private ICoreServerAPI sapi;
     private WorldLayout layout;
     private WorldGeometry geometry;
@@ -63,11 +60,15 @@ public class ZeroSystem : ModSystem
             api.Event.RegisterGameTickListener(OnTick, e => api.Logger.Error("[backrooms] zero stability: {0}", e), 1000, 300);
         });
 
-        api.ChatCommands.Get("backrooms")?
-            .BeginSubCommand("blackout")
-                .WithDescription("Dev: the zero-stability blackout now, without the minute at zero: the lights go for three seconds, then you wake a level back (as in Level 0, where you wake in Level 0 again). From the console it takes the latest straw dummy")
-                .HandleWith(OnBlackoutCommand)
-            .EndSubCommand();
+        // (The dev subcommand hangs on /backrooms, which BackroomsModSystem creates in its own start: so once every mod has started)
+        api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
+        {
+            api.ChatCommands.Get("backrooms")?
+                .BeginSubCommand("blackout")
+                    .WithDescription("Dev: the zero-stability blackout now, without the minute at zero: the lights go for three seconds, then you wake a level back (as in Level 0, where you wake in Level 0 again). From the console it takes the latest straw dummy")
+                    .HandleWith(OnBlackoutCommand)
+                .EndSubCommand();
+        });
     }
 
     public override void Dispose()

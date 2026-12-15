@@ -98,9 +98,6 @@ public class EndSystem : ModSystem
         }
     }
 
-    /// <summary>After BackroomsModSystem (1.0), which creates the /backrooms command the dev subcommands hang on.</summary>
-    public override double ExecuteOrder() => 1.2;
-
     public override void StartServerSide(ICoreServerAPI api)
     {
         sapi = api;
@@ -121,12 +118,16 @@ public class EndSystem : ModSystem
             api.Event.PlayerDisconnect += OnPlayerDisconnect;
         });
         api.Event.GameWorldSave += OnSave;
-        api.ChatCommands.Get("backrooms")?
-            .BeginSubCommand("distort")
-                .WithDescription("Dev: The End's distortion now: the floor shakes and for twelve seconds you are shown somewhere else (walk into a wall meanwhile to go through). Only in The End")
-                .RequiresPlayer()
-                .HandleWith(OnDistortCommand)
-            .EndSubCommand();
+        // (The dev subcommand hangs on /backrooms, which BackroomsModSystem creates in its own start: so once every mod has started)
+        api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
+        {
+            api.ChatCommands.Get("backrooms")?
+                .BeginSubCommand("distort")
+                    .WithDescription("Dev: The End's distortion now: the floor shakes and for twelve seconds you are shown somewhere else (walk into a wall meanwhile to go through). Only in The End")
+                    .RequiresPlayer()
+                    .HandleWith(OnDistortCommand)
+                .EndSubCommand();
+        });
         api.ChatCommands.Create("endloop")
             .WithDescription("The End: turn the looping long aisles (and the Turnaround) on or off. Untested in a client.")
             .RequiresPrivilege(Privilege.controlserver)
