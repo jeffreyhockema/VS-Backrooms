@@ -131,12 +131,32 @@ public class ShotBotSystem : ModSystem, IRenderer
     DateTime holdUntil = DateTime.MinValue;
     int[] holdKeys = Array.Empty<int>();
     bool? holdImmersive;
+    DateTime useUntil = DateTime.MinValue;   // `use`: the right mouse button is held until then
+
+    // cmdseq: the chat lines still to send and when the next one is due (PumpBurst sends them every frame)
+    System.Collections.Generic.Queue<string> burst = new System.Collections.Generic.Queue<string>();
+    DateTime burstNext;
+    bool burstActive; double burstGap; DateTime burstStart;
+
+    /// <summary>Sends the next cmdseq line when its gap is up (called every frame, so a 40 ms gap is really 40 ms: Tick runs every 200 ms).</summary>
+    void PumpBurst(DateTime now)
+    {
+        if (!burstActive || burst.Count == 0 || now < burstNext) return;
+        capi.SendChatMessage(burst.Dequeue());
+        burstNext = now.AddMilliseconds(burstGap);
+    }
 
     /// <summary>The client's own key state (ClientMain.KeyboardState), which the player's controls read every tick.</summary>
     bool[] KeyState() => capi.World.GetType().GetField("KeyboardState", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(capi.World) as bool[];
 
     void Hold(DateTime now)
     {
+        if (useUntil != DateTime.MinValue)
+        {
+            // the real input path: the game's own in-world mouse state, which its interaction code reads every frame
+            capi.Input.InWorldMouseButton.Right = now < useUntil;
+            if (now >= useUntil) useUntil = DateTime.MinValue;
+        }
         if (holdKeys.Length == 0) return;
         bool[] keys = KeyState();
         bool on = now < holdUntil;
@@ -175,6 +195,7 @@ public class ShotBotSystem : ModSystem, IRenderer
             if (now >= fpsUntil) FpsReport();
         }
         try { Hold(now); } catch (Exception ex) { Log("hold error: " + ex.Message); }
+        try { PumpBurst(now); } catch (Exception ex) { Log("burst error: " + ex.Message); }
         if (pinBodyYaw is float pin)
         {
             // camyaw's pin: the overhead camera eases the body round toward its walk yaw every frame, and something resets
@@ -340,6 +361,35 @@ public class ShotBotSystem : ModSystem, IRenderer
                 capi.SendChatMessage(line.Substring(4));
                 Wait(600);
                 break;
+            case "qcmd":
+                // like cmd, but a short wait: for a string of lines where the reply does not matter
+                chatAtCmd = chatLines;
+                capi.SendChatMessage(line.Substring(5));
+                Wait(100);
+                break;
+            case "cmdseq":
+            {
+                // cmdseq <gap ms> /a || /b || /c : chat lines sent one gap apart (from PumpBurst, every frame)
+                double gap = D(p[1]);
+                string rest = line.Substring(line.IndexOf(p[1], 6, StringComparison.Ordinal) + p[1].Length);
+                burst.Clear();
+                foreach (var c in rest.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)) burst.Enqueue(c.Trim());
+                int n = burst.Count;
+                chatAtCmd = chatLines;
+                burstNext = DateTime.MinValue; burstGap = gap; burstStart = DateTime.UtcNow; burstActive = true;
+                WaitFor("cmdseq (" + n + " lines)", () =>
+                {
+                    if (burst.Count > 0) return false;
+                    if (burstActive)
+                    {
+                        burstActive = false;
+                        Log(string.Format(CultureInfo.InvariantCulture, "cmdseq: {0} lines in {1:0} ms (requested gap {2} ms)", n,
+                            (DateTime.UtcNow - burstStart).TotalMilliseconds, gap));
+                    }
+                    return true;
+                }, 10000, () => Wait(100));
+                break;
+            }
             case "tp":
                 Teleport(D(p[1]), D(p[2]), D(p[3]));
                 break;
@@ -626,6 +676,42 @@ public class ShotBotSystem : ModSystem, IRenderer
                 Wait(ms + 500);
                 break;
             }
+            case "use":
+            {
+                // use [ms] [hotkey...]: holds the RIGHT mouse button (use / place / interact) for ms (default 200) on whatever the
+                // crosshair targets, with the hotkeys held too (`use 300 sprint` = Ctrl + right click). `hold` holds keys only.
+                // Logs the held stack and the crosshair target before and after, so a scenario can read what the click did.
+                int ms = p.Length > 1 ? (int)D(p[1]) : 200;
+                var keys = p.Skip(2).Select(code => capi.Input.GetHotKeyByCode(code)?.CurrentMapping?.KeyCode ?? -1).ToArray();
+                var player = capi.World.Player;
+                string Stack() { var s = player.InventoryManager.ActiveHotbarSlot; return s?.Itemstack == null ? "nothing" : s.Itemstack.Collectible.Code + " x" + s.Itemstack.StackSize; }
+                string Cross() => (player.CurrentEntitySelection?.Entity?.Code?.ToString() ?? player.CurrentBlockSelection?.Position?.ToString() ?? "nothing")
+                    + " box " + (player.CurrentEntitySelection?.SelectionBoxIndex.ToString() ?? "-");
+                // immersive mouse mode on: without it the unfocused rig window has no grabbed mouse and the game ignores in-world clicks
+                holdImmersive ??= capi.Settings.Bool["immersiveMouseMode"];
+                capi.Settings.Bool["immersiveMouseMode"] = true;
+                holdUntil = DateTime.UtcNow.AddMilliseconds(ms);
+                holdKeys = keys.Length > 0 ? keys : new[] { -1 };   // (-1: so Hold runs and restores the setting when the time is up)
+                useUntil = holdUntil;
+                Log("use " + ms + " ms, keys " + string.Join(",", p.Skip(2)) + ", holding " + Stack() + ", crosshair " + Cross());
+                Wait(ms + 400);
+                // (the button is already up by now; the stack is read late so a use that takes a tick to land shows)
+                WaitFor("use done", () => DateTime.UtcNow > useUntil.AddMilliseconds(300), ms + 5000, () => Log("use done, holding " + Stack() + ", crosshair " + Cross()));
+                break;
+            }
+            case "drop":
+            {
+                // drop [n]: the player's own drop of n single items from the active hotbar slot (the inventory manager's DropItem,
+                // as the dropitem key does; calling the hotkey handler with an empty key combination did nothing)
+                int n = p.Length > 1 ? (int)D(p[1]) : 1;
+                var inv = capi.World.Player.InventoryManager; var slot = inv.ActiveHotbarSlot;
+                int before = slot?.Itemstack?.StackSize ?? 0; string code = slot?.Itemstack?.Collectible?.Code?.ToString() ?? "nothing";
+                int dropped = 0;
+                for (int i = 0; i < n && slot?.Itemstack != null; i++) if (inv.DropItem(slot, false)) dropped++;
+                Log("drop " + n + ": " + code + " " + before + " -> " + (slot?.Itemstack?.StackSize ?? 0) + " (" + dropped + " drops sent)");
+                Wait(500);
+                break;
+            }
             case "wait":
                 Wait((int)D(p[1]));
                 break;
@@ -649,8 +735,9 @@ public class ShotBotSystem : ModSystem, IRenderer
             case "mark":
             {
                 double heading = Heading(e);
-                string m = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.00} {2:0.00} {3:0.00} {4:0.0} {5:0.0}", p.Length > 1 ? p[1] : "-",
-                    e.Pos.X, e.Pos.Y, e.Pos.Z, heading, 180 - e.Pos.Pitch * 180 / Math.PI);
+                // (the clock time and the unix ms at the end: to line a mark up with the server log and other logs)
+                string m = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.00} {2:0.00} {3:0.00} {4:0.0} {5:0.0} {6:HH:mm:ss.fff} {7}", p.Length > 1 ? p[1] : "-",
+                    e.Pos.X, e.Pos.Y, e.Pos.Z, heading, 180 - e.Pos.Pitch * 180 / Math.PI, DateTime.Now, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
                 try { File.AppendAllText(Path.Combine(dir, "marks.txt"), m + "\n"); File.AppendAllText(Path.Combine(dir, "chat.txt"), "#mark " + m + "\n"); } catch { }
                 Log("mark " + m);
                 break;

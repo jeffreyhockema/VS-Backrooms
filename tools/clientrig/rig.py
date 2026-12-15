@@ -20,6 +20,7 @@ See docs/DEVELOPING.md, section "Client rig". The steps of a scenario (a YAML or
     shot: <name>                        screenshot (a bot shot, with a pause for the frame to settle)
     sleep: <ms>                         wait
     note: <text>                        a line in the report
+    qcmd / use / drop / cmdseq are ShotBot verbs too (bot: use 300, bot: drop 2): see docs/DEVELOPING.md
     showcase: <level> [prefix]          the level's showcase spots (/backrooms showcase): for each, its setup commands, tp, look, shot <prefix>-<nn>-<name>
 Any step may instead be a mapping: {expect_chat: "text", timeout: 70}. Each step passes or fails; the run continues.
 """
@@ -54,6 +55,48 @@ def running_clients():
     except (OSError, subprocess.SubprocessError):
         return []
     return [line.split('","')[1] for line in out.splitlines() if line.lower().startswith('"vintagestory.exe"')]
+
+
+VS_LOCK = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "vs-client.lock")
+
+
+def take_vs_lock(maxwait=1500):
+    """The machine's convention (%LOCALAPPDATA%\\vs-client.lock: mkdir to take, an owner file inside, rmdir to release) that every
+    session takes before it starts a Vintage Story client: a client started while another one runs hands its arguments to it and
+    exits with code 0 (and the running one leaves its world). Used when rig.py runs without rig-locked.sh. A lock untouched for
+    45 minutes is a dead run's. Not taken after maxwait: the caller goes on (the running-client check still applies)."""
+    end = time.time() + maxwait
+    while True:
+        try:
+            os.mkdir(VS_LOCK)
+            with open(os.path.join(VS_LOCK, "owner"), "w") as f:
+                f.write(f"backrooms rig {RIG_ROOT} {time.strftime('%Y-%m-%d %H:%M:%S')} pid {os.getpid()}\n")
+            return True
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(VS_LOCK) > 45 * 60:
+                    shutil.rmtree(VS_LOCK, ignore_errors=True)
+                    continue
+            except OSError:
+                continue
+        except OSError:
+            return False
+        if time.time() > end:
+            log("vs-client.lock still held after %d s: going on without it" % maxwait)
+            return False
+        time.sleep(5)
+
+
+def release_vs_lock():
+    """Only a lock that is still ours (its owner file names this process)."""
+    try:
+        with open(os.path.join(VS_LOCK, "owner"), errors="replace") as f:
+            mine = f"pid {os.getpid()}" in f.read()
+        if mine:
+            shutil.rmtree(VS_LOCK, ignore_errors=True)
+    except OSError:
+        pass
+
 
 
 def log(msg):
@@ -160,6 +203,12 @@ class Server:
         extra = ", ".join("%s: '%s'" % kv for kv in w.items())
         cfg = "{ Port: %d, WorldConfig: { Seed: '%s', WorldType: '%s', PlayStyle: '%s'%s } }" % (
             port, seed, wt, ps, (", WorldConfiguration: { %s }" % extra) if extra else "")
+        if os.environ.get("BACKROOMS_RIG_AUTOSAVE") != "1":
+            # No autosave (BACKROOMS_RIG_AUTOSAVE=1 turns it back on): every autosave pauses the server for a moment and, when a
+            # client is in the world, resumes it with "A client reconnected, resuming game calendar", which restarts a calendar that
+            # /time stop had stopped; one in the middle of a long step also stalls the chunk thread
+            with open(os.path.join(data, "servermagicnumbers.json"), "w") as f:
+                f.write('{ "ServerAutoSave": 86400 }')
         self.out = open(os.path.join(data, "console.txt"), "w", encoding="utf-8")
         self.p = subprocess.Popen([SERVER, "--dataPath", data, "--addModPath", mods, "--withconfig", cfg], cwd=GAME,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -333,30 +382,62 @@ class Run:
         self.fore = user32.GetForegroundWindow()  # (the user's terminal: focus goes back to it)
         env = dict(os.environ, SHOTBOT_DIR=self.botdir)
         args = [CLIENT, "--dataPath", self.cdata, "--addModPath", a.mods, "-c", f"localhost:{a.port}"]
-        # The game client is single-instance: a second Vintagestory.exe hands its arguments to the one already running
-        # (which then leaves its own server for ours) and exits with code 0. Wait for any other client (another rig,
-        # another session) to close first.
-        t_wait = time.time()
-        while running_clients():
-            if time.time() - t_wait > 1800:
-                raise RuntimeError("another game client kept running for 30 minutes; it would be taken over by ours")
-            if int(time.time() - t_wait) % 60 < 5:
-                log("another game client is running (the client is single-instance); waiting for it to close")
-            time.sleep(5)
-        log("starting the client (its window takes focus once; it is moved off-screen when the world has loaded)")
-        self.client = subprocess.Popen(args, env=env, cwd=GAME, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        # in the world = the bot has written ready.txt (the level finalized; status.txt only appears after its first command)
-        t0 = time.time()
-        while time.time() - t0 < 900:
-            if self.client.poll() is not None:
-                raise RuntimeError(f"the client exited (code {self.client.returncode}) before the world loaded; {self.crash_info()}")
-            if os.path.exists(os.path.join(self.botdir, "ready.txt")):
+        # The game client is single-instance: a second Vintagestory.exe hands its arguments to the one already running (which then
+        # leaves its own server for ours) and exits with code 0. So a start waits for any other client (another rig, another
+        # session) to close, and happens under %LOCALAPPDATA%\\vs-client.lock, which other sessions' scripts take before their own
+        # client (rig-locked.sh holds it for the whole run and says so in VS_CLIENT_LOCK_HELD). A client that nevertheless exits
+        # at once with code 0 (it handed itself to a client that started in the same moment) is relaunched, and so is one refused
+        # with "Bad game session" (two logins of one account in the same moment) instead of waiting out the 15 minutes.
+        # Up to 5 attempts.
+        for attempt in range(1, 6):
+            have_vs = False if os.environ.get("VS_CLIENT_LOCK_HELD") else take_vs_lock()
+            try:
+                t_wait = time.time()
+                while running_clients():
+                    if time.time() - t_wait > 1800:
+                        raise RuntimeError("another game client kept running for 30 minutes; it would be taken over by ours")
+                    if int(time.time() - t_wait) % 60 < 5:
+                        log("another game client is running (the client is single-instance); waiting for it to close")
+                    time.sleep(5)
+                log("starting the client" + ("" if attempt == 1 else f" (attempt {attempt})") + " (its window takes focus once; it is moved off-screen when the world has loaded)")
+                log0 = self.client_log()
+                bad0 = log0.count("Bad game session")
+                self.client = subprocess.Popen(args, env=env, cwd=GAME, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                # in the world = the bot has written ready.txt (the level finalized; status.txt only appears after its first command)
+                t0 = time.time()
+                why = None
+                while time.time() - t0 < 900:
+                    if have_vs and time.time() - t0 > 25:
+                        release_vs_lock()   # (the client has taken its single-instance pipe by now)
+                        have_vs = False
+                    if self.client.poll() is not None:
+                        if self.client.returncode == 0 and time.time() - t0 < 90 and not os.path.exists(os.path.join(self.botdir, "ready.txt")):
+                            why = "the client exited at once with code 0 (it handed itself to another running client)"
+                            break
+                        raise RuntimeError(f"the client exited (code {self.client.returncode}) before the world loaded; {self.crash_info()}")
+                    if os.path.exists(os.path.join(self.botdir, "ready.txt")):
+                        break
+                    if self.crash_info():
+                        raise RuntimeError("the client crashed while loading; " + self.crash)
+                    cl = self.client_log()
+                    if cl.count("Bad game session") > bad0 or (len(cl) < len(log0) and "Bad game session" in cl):   # (a new log file starts the count again)
+                        why = "login refused (Bad game session)"
+                        break
+                    time.sleep(1)
+                else:
+                    raise RuntimeError("the client did not reach the world in 15 minutes")
+            finally:
+                if have_vs:
+                    release_vs_lock()
+            if why is None:
                 break
-            if self.crash_info():
-                raise RuntimeError("the client crashed while loading; " + self.crash)
-            time.sleep(1)
+            if self.client.poll() is None:
+                kill_tree(self.client.pid)
+            self.notes.append(f"client start attempt {attempt}: {why}; relaunched")
+            log(f"{why}; relaunching")
+            time.sleep(8 + 7 * attempt)
         else:
-            raise RuntimeError("the client did not reach the world in 15 minutes")
+            raise RuntimeError("the client could not be started or logged in in 5 attempts (last: " + str(why) + ")")
         log("the client is in the world")
         time.sleep(6)
         if not move_offscreen(self.client.pid, restore_to=getattr(self, "fore", None)):
@@ -416,8 +497,11 @@ class Run:
             self.mark_chat()
             ok = self.bot("cmd " + text, 30)
             got = self.bot("waitchat " + str((timeout or 15) * 1000), 40 + (timeout or 15)) and bool(self.chat_since().strip())
-            ok = ok and got
-            return ok, ("reply: " if got else "NO REPLY ") + " | ".join(self.chat_since().strip().splitlines()[:3])[:300]
+            reply = self.chat_since()
+            # the game ends every command error with "For help, type /help <command>": a refused command is a failed step
+            refused = "For help, type" in reply
+            ok = ok and got and not refused
+            return ok, ("REFUSED " if refused else "reply: " if got else "NO REPLY ") + " | ".join(reply.strip().splitlines()[:3])[:300]
         if kind == "showcase":
             # "<level> [prefix]": ask for the level's spots, then shoot each (setup commands, tp, look, shot)
             parts = text.split()
@@ -540,9 +624,14 @@ class Run:
                 self.bot("wait 700")
                 if not self.bot("shot " + text, 60):
                     return False, "the bot did not finish the shot"
-                time.sleep(0.5)
             p = os.path.join(self.botdir, text + ".png")
+            # The frame lands about 2.5 s after the key press, later when the screenshot folder is busy: wait for the file (up to 25 s)
+            # instead of failing a shot that arrives a moment later. expect_shot looks once (the file should be there).
+            deadline = time.time() + (25 if kind == "shot" else 0)
             size = os.path.getsize(p) if os.path.exists(p) else 0
+            while size <= 20 * 1024 and time.time() < deadline:
+                time.sleep(0.5)
+                size = os.path.getsize(p) if os.path.exists(p) else 0
             return size > 20 * 1024, f"{size // 1024} KB"
         if kind == "expect_telemetry":
             files = glob.glob(os.path.join(self.sdata, "**", "*.jsonl"), recursive=True)
@@ -670,6 +759,11 @@ def write_report(run, meta, name, out, boot_error):
     chat = os.path.join(run.botdir, "chat.txt")
     if os.path.exists(chat):
         shutil.copyfile(chat, os.path.join(out, "chat.txt"))
+    # ShotBot's own log (the use / drop / light / fps lines, what a verb found): the next run deletes the whole run folder
+    botlog = os.path.join(run.botdir, "log.txt")
+    if os.path.exists(botlog):
+        os.makedirs(os.path.join(out, "bot"), exist_ok=True)
+        shutil.copyfile(botlog, os.path.join(out, "bot", "log.txt"))
     clog, slog = run.client_log(), run.server_log()
     with open(os.path.join(out, "client-main.log"), "w", encoding="utf-8") as f:
         f.write(clog)
@@ -736,8 +830,14 @@ def main():
     a = ap.parse_args()
     meta, steps = load_scenario(a.scenario)
     a.world = meta.get("world")
-    problems = validate(steps)
+    # step kinds, ShotBot verbs, entity codes and the run time (scenariocheck.py): a run that cannot do its job is refused here
+    # rather than passing empty after twenty minutes
+    import scenariocheck
+    problems, warnings, est = scenariocheck.check(steps, validate)
+    for w in warnings:
+        print("WARNING:", w)
     if a.dry_run:
+        print(f"estimated run time {est:.0f} min")
         for n, st in enumerate(steps, 1):
             print(n, st)
         for p in problems:

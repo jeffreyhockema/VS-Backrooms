@@ -1,4 +1,4 @@
-description: Frame-rate probe while streaming chunks (BACKROOMS_RIG_UNCAPPED=1): creative, 12 blocks east every 1.5 s through Level 3 for 80 s, with the server tick profile (ticks.py-style: work = all minus sleep) in server.log.
+description: 'Frame-rate probe while streaming chunks (BACKROOMS_RIG_UNCAPPED=1): creative, 12 blocks east every 1.5 s through Level 3 for 80 s, with the server tick profile (ticks.py-style: work = all minus sleep) in server.log.'
 steps:
   - expect_no_startup_issues: ""
   - server: /debug logticks 30
