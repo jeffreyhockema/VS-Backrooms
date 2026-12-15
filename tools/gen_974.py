@@ -665,7 +665,7 @@ def furniture():
         "blockmaterial": "Cloth", "sounds": CLOTH, "attributes": FURNITURE,
         "dropsByType": {"*-a-*": drops(("l974-plush-cat", 1, 0), ("l974-plush-bunny", 1, 0), ("l974-plush-bear", 1, 0), ("l974-plush-star", 1, 0)),
                         "*-b-*": drops(("l974-plush-bear", 1, 0), ("l974-plush-bunny", 1, 0), ("l974-plush-cat", 1, 0), ("l974-plush-star", 1, 0))},
-    }, comment="Level 974: a heap of plush toys on the bedroom floor (they are Kitty's: the code marks what it drops)")
+    }, comment="Level 974: a heap of plush toys on the bedroom floor (breaking it offends Kitty; what it drops is cute, and after a day without the gift you brought Kitty will take one)")
 
     # ---- Desks: plain, or with the old computer
     def desk(v):

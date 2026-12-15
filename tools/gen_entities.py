@@ -1083,7 +1083,9 @@ def duller():
                        grabSound="backrooms:entity/grab", soundRange=20,
                        # What it perceives (README 6.1): the wall is its sense; its eyes are for seeing who faces it
                        senses=dict(special="wall", sightLit=20, sightDim=12, sightDark=6, hearing=16, memorySeconds=8, trackSeconds=0),
-                       investigateSeconds=8, searchSeconds=10, retaliateSeconds=60,
+                       investigateSeconds=8, searchSeconds=10,
+                       # (0.707.5) a search that finds nothing sends it away: a shut-out one goes
+                       leavesAfterSearch=True, retaliateSeconds=60,
                        # Faced, it flees at 1.3 times a sprint (a player sprints at 0.05); it can be hurt only from its grab until
                        # 1.5 s after it (the behaviour's hardToCatch)
                        fleeSpeed=0.065, catchWindowSeconds=1.5)
@@ -1468,11 +1470,11 @@ WANDERER_SITES = {
     "outpost": {
         "sells": [("game:gear-temporal", 6, 1, 1), ("backrooms:almondwater", 1, 4, 1), ("backrooms:almondwaterblue", 2, 2, 1), ("backrooms:almondwatergreen", 2, 2, 1),
                   ("backrooms:emptybottle", 1, 3, 1), ("game:bandage-clean", 2, 3, 1), ("game:poultice-linen-horsetail", 3, 2, 1),
-                  ("game:candle", 1, 3, 2), ("backrooms:firesalt", 3, 2, 1, "block"), ("game:seeds-flax", 2, 2, 4), ("game:seeds-cabbage", 2, 2, 4)],
+                  ("game:candle", 1, 3, 2), ("backrooms:firesalt", 3, 2, 1, "block"), ("game:seeds-flax", 2, 2, 4), ("game:seeds-cabbage", 2, 2, 4), ("game:seeds-onion", 2, 2, 4)],
         "buys": [("backrooms:mothquill", 2, 2, 1), ("backrooms:mothjelly", 3, 1, 1), ("backrooms:clumpsinew", 2, 2, 1),
                  ("backrooms:metalbracket", 1, 6, 4), ("backrooms:scrapwire", 1, 6, 5), ("backrooms:glassshard", 1, 4, 8),
                  ("game:paper-parchment", 1, 4, 8), ("game:metalbit-silver", 2, 4, 3)],
-        "sellMax": 9, "buyMax": 7,
+        "sellMax": 10, "buyMax": 7,
     },
     # Level 8, the 9th Road: an M.E.G. camp on the road, stocked by the B.N.T.G.'s caravans. Caving gear, light, food,
     # weapons for the dark; water dearer; saltpeter scraped off the caves' walls (blasting powder, and fertiliser: four

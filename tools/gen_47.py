@@ -22,6 +22,7 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
+import asset_tidy  # noqa: E402
 import matlib as M  # noqa: E402
 import gen_23 as G  # noqa: E402  (the sibling forest's bark, leaf and ground painters, used read-only)
 import gen_47_tex4 as T4  # noqa: E402  (round 4: the surfaces as lit relief)
@@ -845,6 +846,7 @@ def block_lang():
         ("block-l47-roof-*", "Slate Roof"), ("block-l47-bookcase-*", "The Order's Shelves"),
         ("blockdesc-l47-bookcase-*", "Old books in no language you know, scrolls tied with red cord, jars of something pale, a snake's skull, very large, polished by handling."),
         ("block-l47-fire-*", "Hearth Fire"), ("blockdesc-l47-fire-*", "Somebody keeps it fed. You never see them do it."),
+        ("block-l47-firecold", "Cold Fire Ring"),
         ("block-l47-mantel-*", "Mantel"), ("block-l47-table-*", "Trestle Table"), ("block-l47-bench-*", "Bench"),
         ("block-l47-tapestry-*", "The Order's Tapestry"),
         ("blockdesc-l47-tapestry-*", "A red serpent coiled round a dark world, its tail in its mouth. The Order call it the World Snake, and say the Great Old Adder is a scale of it."),
@@ -967,7 +969,7 @@ def main():
     save(coals(4769), "block/47/coals")
     save(wax(4770), "block/47/wax")
     save(flame(4771), "block/47/flame")
-    glass = Image.open(os.path.join(TEX, "block", "23", "lantern-glass.png")).convert("RGBA")
+    glass = Image.open(asset_tidy.resolve(os.path.join(TEX, "block", "23", "lantern-glass.png"))).convert("RGBA")
     save(glass, "block/47/lantern-glass")
     # The sky
     env = os.path.join(TEX, "environment")

@@ -4,7 +4,8 @@
 #   tools/locked.sh mod <tag>            build the mod to $SCRATCH/build-<tag>/Mods/backroomsss/
 #   tools/locked.sh mapgen <tag>         build the layout harness to $SCRATCH/mapgen-<tag>/ (run $SCRATCH/mapgen-<tag>/mapgen.exe)
 #   tools/locked.sh release <tag>        Release build (writes bin/Release and the zip in bin/; the gate's zip stage)
-#   tools/locked.sh run <command...>     run any command (e.g. python tools/gen_fun.py) under the asset lock
+#   tools/locked.sh run <command...>     run any command (e.g. python tools/gen_fun.py) under the asset lock; after a python tools/*.py
+#                                        it runs tools/asset_tidy.py (copies repointed, dropped textures deleted, dismantle behaviour)
 #
 # Builds share obj/, so they take one lock; asset generators (which rewrite lang/en.json and other shared
 # files) take another. A lock is touched every minute while its command runs, so one untouched for 15 minutes is a dead job's and is broken.
@@ -42,6 +43,12 @@ case "$mode" in
         cd "$REPO" && "$DOTNET" build Backrooms.csproj -c Release -nologo -clp:NoSummary ;;
     run)
         take assets
-        cd "$REPO" && "$@" ;;
+        cd "$REPO" || exit 1
+        "$@"; rc=$?
+        # an asset generator (python tools/gen_x.py) leaves the tree as committed: tools/asset_tidy.py
+        if [ $rc -eq 0 ] && [ "${1:-}" = python ] && [[ "${2:-}" =~ ^tools/[A-Za-z0-9_]+\.py$ ]] && [ "${2:-}" != tools/asset_tidy.py ]; then
+            python tools/asset_tidy.py "$(basename "$2")" || rc=$?
+        fi
+        exit $rc ;;
     *) echo "usage: tools/locked.sh mod|mapgen|release <tag> | run <command...>" >&2; exit 2 ;;
 esac

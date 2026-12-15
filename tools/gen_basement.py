@@ -346,7 +346,7 @@ def sounds():
     throb), the hiss of a damp space, and a few drips falling far off in it."""
     from gen_entity_sounds import RATE, band, seconds
     from oggutil import write_ogg
-    fresh(SOUNDS)
+    os.makedirs(SOUNDS, exist_ok=True)   # not emptied: oggutil.write_ogg leaves a sound as committed when it encodes the same
     rng = np.random.default_rng(2201)
     n = int(16.0 * RATE)
     t = np.arange(n) / RATE
