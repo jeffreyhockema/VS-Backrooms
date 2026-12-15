@@ -212,6 +212,12 @@ def prepare_client_data(data):
     ints["screenWidth"], ints["screenHeight"] = 1920, 1080
     for k in MUTED:
         ints[k] = 0
+    if os.environ.get("BACKROOMS_RIG_SOUND"):
+        # sounds that must really play (Closed Captions captions only what is playing): every level on, the master at this
+        # percentage (1 is all but silent)
+        for k in MUTED:
+            ints[k] = 100
+        ints["masterSoundLevel"] = int(os.environ["BACKROOMS_RIG_SOUND"])
     if os.environ.get("BACKROOMS_RIG_UNCAPPED"):
         # frame-rate measurements (shotbot's `fps`): a vsync or fps cap hides the cost of a level behind the cap
         ints["vsyncMode"] = 0
