@@ -28,7 +28,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -43,6 +43,7 @@ public partial class CheatSystem
         {
             "ore" => SmallOre(a, b, c),
             "sip" => SmallSip(a, b, args[4] as string),
+            "pour" => SmallPour(),
             "rain" => SmallRain(a, b, c),
             "turn" => SmallTurn(),
             "forms" => SmallForms(),
@@ -52,7 +53,7 @@ public partial class CheatSystem
             "fishcheck" => SmallFishCheck(args.Caller.Player as IServerPlayer),
             "widegallery" => SmallWideGallery(args.Caller.Player as IServerPlayer),
             "widelook" => SmallWideLook(args.Caller.Player as IServerPlayer, int.TryParse(a, out int row) ? row : 0),
-            _ => TextCommandResult.Error("ore, sip, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery or widelook"),
+            _ => TextCommandResult.Error("ore, sip, pour, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery or widelook"),
         };
     }
 
@@ -482,6 +483,86 @@ public partial class CheatSystem
             if (ba.GetBlockId(p) == 0) return true;
         }
         return false;
+    }
+
+    /// <summary>The water class a container stack holds (stack attribute, absent is 0 = clean).</summary>
+    private static int WaterClassOf(ItemStack s) => s.Attributes.GetInt(VanillaDrinks.ClassKey, 0);
+
+    private TextCommandResult SmallPour()
+    {
+        var bowl = sapi.World.GetBlock(new AssetLocation("game", "bowl-blue-fired")) as BlockLiquidContainerBase;
+        var bucket = sapi.World.GetBlock(new AssetLocation("game", "woodbucket")) as BlockLiquidContainerBase;
+        var jug = sapi.World.GetBlock(new AssetLocation("game", "jug-blue-fired")) as BlockLiquidContainerBase;
+        Item water = sapi.World.GetItem(new AssetLocation("game", "waterportion"));
+        Entity dummy = sapi.World.LoadedEntities.Values.FirstOrDefault(e => e is EntityAgent && e.Alive);
+        if (bowl == null || bucket == null || jug == null || water == null || dummy == null) return TextCommandResult.Error("needs bowl-blue-fired, woodbucket, jug-blue-fired, waterportion and some living entity");
+        if (!Backrooms.Needs.Needs.ThirstOn(sapi.World)) return TextCommandResult.Error("thirst is off in this world");
+        var report = new System.Text.StringBuilder("smalltest pour:");
+        int fails = 0;
+        void Check(string name, int got, int want)
+        {
+            report.Append($" [{(got == want ? "ok" : "FAIL")} {name}: {got} want {want}]");
+            if (got != want) fails++;
+        }
+        ItemStack Full(BlockLiquidContainerBase block, int cls)
+        {
+            var st = new ItemStack(block);
+            block.TryPutLiquid(st, new ItemStack(water, 100000), block.CapacityLitres);
+            if (cls != 0) st.Attributes.SetInt(VanillaDrinks.ClassKey, cls);
+            return st;
+        }
+        // The game's pour: take from the source, put into the sink (also the other way round: put the content read from the source, then take)
+        int Pour(BlockLiquidContainerBase from, ItemStack src, BlockLiquidContainerBase to, ItemStack dst, float litres)
+        {
+            ItemStack content = from.GetContent(src);
+            int moved = to.TryPutLiquid(dst, content, litres);
+            if (moved > 0) from.TryTakeContent(src, moved);
+            return moved;
+        }
+        // 1. a foul bucket into an empty bowl, a jug and a bowl that held something else
+        ItemStack b = Full(bucket, (int)WaterKind.Foul), bw = new ItemStack(bowl);
+        Pour(bucket, b, bowl, bw, 1f);
+        Check("foul bucket into empty bowl", WaterClassOf(bw), (int)WaterKind.Foul);
+        Check("bucket keeps its class while it holds water", WaterClassOf(b), (int)WaterKind.Foul);
+        // 2. mixing takes the worse
+        ItemStack tainted = Full(bowl, (int)WaterKind.Tainted), salt = Full(jug, (int)WaterKind.Salt), clean = Full(bowl, 0);
+        ItemStack jugDst = new ItemStack(jug);
+        Pour(bowl, tainted, jug, jugDst, 1f);
+        Check("tainted bowl into empty jug", WaterClassOf(jugDst), (int)WaterKind.Tainted);
+        Pour(jug, salt, jug, jugDst, 1f);
+        Check("salt into tainted jug (salt is worse)", WaterClassOf(jugDst), (int)WaterKind.Salt);
+        Pour(bowl, clean, jug, jugDst, 1f);
+        Check("clean into salt jug stays salt", WaterClassOf(jugDst), (int)WaterKind.Salt);
+        var dirty = Full(bucket, (int)WaterKind.Tainted);
+        var cleanBowl = Full(bowl, 0);
+        bowl.TryTakeContent(cleanBowl, 1); // (some of it)
+        Pour(bucket, dirty, bowl, cleanBowl, 1f);
+        Check("tainted into a half-full clean bowl", WaterClassOf(cleanBowl), (int)WaterKind.Tainted);
+        // 3. clean into an empty container leaves no class; an emptied container forgets its class
+        ItemStack e = new ItemStack(bowl);
+        Pour(bowl, Full(bowl, 0), bowl, e, 1f);
+        Check("clean into empty bowl", WaterClassOf(e), 0);
+        ItemStack f = Full(bowl, (int)WaterKind.Foul);
+        bowl.TryTakeContent(f, bowl.GetContent(f).StackSize);
+        Check("emptied bowl forgets its class", WaterClassOf(f), 0);
+        // 4. a bowl filled from a stack of bowls (the game splits one off and fills that): it takes the water block's class
+        FieldInfo fk = typeof(VanillaDrinks).GetField("fillKind", BindingFlags.Static | BindingFlags.NonPublic);
+        fk.SetValue(null, (int)WaterKind.Tainted + 1);
+        var stackOf3 = new DummySlot(new ItemStack(bowl, 3));
+        ItemStack split = null;
+        bowl.SplitStackAndPerformAction(dummy, stackOf3, st => { split = st; return bowl.TryPutLiquid(st, new ItemStack(water, 999999), bowl.CapacityLitres); });
+        fk.SetValue(null, 0);
+        Check("bowl split off a stack, filled from tainted water", split == null ? -1 : WaterClassOf(split), (int)WaterKind.Tainted);
+        Check("the bowls left in the stack are untouched", WaterClassOf(stackOf3.Itemstack), 0);
+        // 5. a split-off bowl poured from a foul bucket
+        var stack2 = new DummySlot(new ItemStack(bowl, 2));
+        ItemStack split2 = null;
+        ItemStack fb = Full(bucket, (int)WaterKind.Foul);
+        bowl.SplitStackAndPerformAction(dummy, stack2, st => { split2 = st; return Pour(bucket, fb, bowl, st, 1f); });
+        Check("bowl split off a stack, poured from a foul bucket", split2 == null ? -1 : WaterClassOf(split2), (int)WaterKind.Foul);
+        string result = report + (fails == 0 ? " ALL OK" : $" {fails} FAILED");
+        sapi.Logger.Notification("[backrooms] " + result);
+        return TextCommandResult.Success(result);
     }
 
     private TextCommandResult SmallSip(string liquid, int sips, string container)
