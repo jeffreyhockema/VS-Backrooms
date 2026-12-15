@@ -3992,6 +3992,7 @@
 	"hotkey-mark": "Backrooms: marcar este momento",
 	"mark-needs-privilege": "Marcar un momento (F8) necesita el privilegio controlserver.",
 	"telemetry-notice": "Este servidor guarda un registro local de juego (posiciones, muertes, intercambios) para equilibrar el juego. No se envía nada a ningún lado.",
+	"world-not-backrooms": "Este mundo no se creó con el tipo de mundo Backrooms, así que Backrooms: Survival Story apenas funciona aquí: no hay niveles, notas ni criaturas. Para jugarlo, crea un mundo nuevo y elige el estilo de juego Backrooms (elegir solo su clima en otro estilo de juego no basta).",
 	"note-dialog-title": "Una nota",
 	"note-dialog-journal": "Diario (J)",
 	"note-dialog-close": "Cerrar",

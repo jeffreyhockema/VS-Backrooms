@@ -199,7 +199,11 @@ public class BackroomsModSystem : ModSystem
     private void OnModsAndConfigReady()
     {
         ISaveGame save = sapi.WorldManager.SaveGame;
-        if (save.WorldType != BackroomsWorld.WorldTypeCode) return;
+        if (save.WorldType != BackroomsWorld.WorldTypeCode)
+        {
+            WarnIfHalfBackrooms(save);
+            return;
+        }
 
         // The only creatures in the Backrooms will be ones this mod spawns
         save.EntitySpawning = false;
@@ -239,6 +243,24 @@ public class BackroomsModSystem : ModSystem
             (int x, int z) = layout.FindSpawn();
             save.DefaultSpawn = new PlayerSpawnPos { x = x, y = generator.Geometry.FloorY + 1, z = z };
         }
+    }
+
+    /// <summary>
+    /// A world of another world type that still carries the Backrooms climate or playstyle (the climate is offered among
+    /// the world settings, so it can be picked in a standard world) is half a Backrooms world: clients go by the climate
+    /// and show the levels' atmosphere and names, but the server systems go by the world type, so there are no levels,
+    /// notes or creatures. A player once took that for a broken release (GitHub #5): tell everyone who joins, and the log.
+    /// A plain world of another type (the mod installed for other worlds) says nothing.
+    /// </summary>
+    private void WarnIfHalfBackrooms(ISaveGame save)
+    {
+        bool climate = BackroomsWorld.IsBackroomsClimate(sapi.World.Config);
+        bool playstyle = save.PlayStyle == BackroomsWorld.WorldTypeCode;
+        if (!climate && !playstyle) return;
+        sapi.Logger.Warning("[backrooms] This world's type is '{0}', not '{1}' (climate {2}, playstyle {3}): Backrooms levels, notes and creatures are off. Make a new world with the Backrooms playstyle.",
+            save.WorldType, BackroomsWorld.WorldTypeCode, sapi.World.Config.GetString("worldClimate"), save.PlayStyle);
+        sapi.Event.PlayerNowPlaying += player =>
+            player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:world-not-backrooms"), EnumChatType.Notification);
     }
 
     private void OnMapRegionGen(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams)
