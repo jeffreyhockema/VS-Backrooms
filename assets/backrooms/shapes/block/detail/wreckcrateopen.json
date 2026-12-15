@@ -1,0 +1,1002 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"l7wreckboards": "backrooms:block/detail/l7wreckboards",
+		"wetwood": "backrooms:block/detail/wetwood",
+		"inside": "backrooms:block/detail/wetwood-inside",
+		"hollow": "backrooms:block/detail/emptied-hollow"
+	},
+	"elements": [
+		{
+			"name": "Post0",
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				2.5,
+				13,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Post1",
+			"from": [
+				13.5,
+				0,
+				1
+			],
+			"to": [
+				15.0,
+				13,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Post2",
+			"from": [
+				1,
+				0,
+				13.5
+			],
+			"to": [
+				2.5,
+				13,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Post3",
+			"from": [
+				13.5,
+				0,
+				13.5
+			],
+			"to": [
+				15.0,
+				13,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				}
+			}
+		},
+		{
+			"name": "RailN0",
+			"from": [
+				2.5,
+				0,
+				1
+			],
+			"to": [
+				13.5,
+				1.5,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "RailS0",
+			"from": [
+				2.5,
+				0,
+				14.5
+			],
+			"to": [
+				13.5,
+				1.5,
+				15
+			],
+			"faces": {
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "RailW0",
+			"from": [
+				1,
+				0,
+				2.5
+			],
+			"to": [
+				1.5,
+				1.5,
+				13.5
+			],
+			"faces": {
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				}
+			}
+		},
+		{
+			"name": "RailE0",
+			"from": [
+				14.5,
+				0,
+				2.5
+			],
+			"to": [
+				15,
+				1.5,
+				13.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				}
+			}
+		},
+		{
+			"name": "RailN1",
+			"from": [
+				2.5,
+				11.25,
+				1
+			],
+			"to": [
+				13.5,
+				12.75,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "RailS1",
+			"from": [
+				2.5,
+				11.25,
+				14.5
+			],
+			"to": [
+				13.5,
+				12.75,
+				15
+			],
+			"faces": {
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "RailW1",
+			"from": [
+				1,
+				11.25,
+				2.5
+			],
+			"to": [
+				1.5,
+				12.75,
+				13.5
+			],
+			"faces": {
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				}
+			}
+		},
+		{
+			"name": "RailE1",
+			"from": [
+				14.5,
+				11.25,
+				2.5
+			],
+			"to": [
+				15,
+				12.75,
+				13.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						11.0,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						0.5,
+						11.0
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldFloor",
+			"from": [
+				1.5,
+				0.5,
+				1.5
+			],
+			"to": [
+				14.5,
+				1.1,
+				14.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						13.0
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallN",
+			"from": [
+				1.5,
+				0.5,
+				1.5
+			],
+			"to": [
+				14.5,
+				12.4,
+				2.1
+			],
+			"faces": {
+				"north": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						11.9
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.9
+					]
+				},
+				"south": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						11.9
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.9
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallS",
+			"from": [
+				1.5,
+				0.5,
+				13.9
+			],
+			"to": [
+				14.5,
+				12.4,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						11.9
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.9
+					]
+				},
+				"south": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						11.9
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.9
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallW",
+			"from": [
+				1.5,
+				0.5,
+				2.1
+			],
+			"to": [
+				2.1,
+				12.4,
+				13.9
+			],
+			"faces": {
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						11.8,
+						11.9
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						11.8,
+						11.9
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.8
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallE",
+			"from": [
+				13.9,
+				0.5,
+				2.1
+			],
+			"to": [
+				14.5,
+				12.4,
+				13.9
+			],
+			"faces": {
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						11.8,
+						11.9
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						11.8,
+						11.9
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.6,
+						11.8
+					]
+				}
+			}
+		},
+		{
+			"name": "LidA",
+			"from": [
+				1.5,
+				12.4,
+				1.5
+			],
+			"to": [
+				14.5,
+				12.9,
+				5.75
+			],
+			"faces": {
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						4.25
+					]
+				},
+				"north": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4.25,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4.25,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				12.9,
+				1.5
+			],
+			"rotationX": -38
+		},
+		{
+			"name": "LidBLeant",
+			"from": [
+				0.1,
+				0.0,
+				4.2
+			],
+			"to": [
+				0.6,
+				8.5,
+				8.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				},
+				"south": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				},
+				"down": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						4,
+						8.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				0.6,
+				0.0,
+				6.0
+			],
+			"rotationZ": -7
+		}
+	]
+}

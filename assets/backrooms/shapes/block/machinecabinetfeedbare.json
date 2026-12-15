@@ -1,0 +1,3590 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"cabpaint": "backrooms:block/level2/cabinet-paint",
+		"cabpanel": "backrooms:block/level2/cabinet-panel",
+		"cabdark": "backrooms:block/level2/cabinet-dark",
+		"cabvent": "backrooms:block/level2/cabinet-vent",
+		"cabbezel": "backrooms:block/level2/cabinet-bezel",
+		"cabneedle": "backrooms:block/level2/cabinet-needle",
+		"cabdial": "backrooms:block/level2/cabinet-dial",
+		"cablampred": "backrooms:block/level2/cabinet-lampred",
+		"cablampamber": "backrooms:block/level2/cabinet-lampamber",
+		"cabwarn": "backrooms:block/level2/cabinet-warning",
+		"cabtop": "backrooms:block/level2/cabinet-top",
+		"metal": "backrooms:block/props/metal",
+		"rust": "backrooms:block/level2/pipe-rust"
+	},
+	"elements": [
+		{
+			"name": "Toe",
+			"from": [
+				2.0,
+				0,
+				5.25
+			],
+			"to": [
+				14.0,
+				1.0,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						12.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						10.25,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						10.25,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						12.0,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Cap",
+			"from": [
+				0.75,
+				14.25,
+				4.0
+			],
+			"to": [
+				15.25,
+				15.0,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.5,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.5,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#cabtop",
+					"uv": [
+						0,
+						0,
+						14.5,
+						12.0
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.5,
+						12.0
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontRail0",
+			"from": [
+				1.0,
+				1.0,
+				4.0
+			],
+			"to": [
+				15.0,
+				2.0,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontRail1",
+			"from": [
+				1.0,
+				13.25,
+				4.0
+			],
+			"to": [
+				15.0,
+				14.25,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontRail2",
+			"from": [
+				1.0,
+				7.125,
+				4.0
+			],
+			"to": [
+				15.0,
+				8.125,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontStile0_0",
+			"from": [
+				1.0,
+				2.0,
+				4.0
+			],
+			"to": [
+				2.0,
+				7.125,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontStile0_1",
+			"from": [
+				14.0,
+				2.0,
+				4.0
+			],
+			"to": [
+				15.0,
+				7.125,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontStile1_0",
+			"from": [
+				1.0,
+				8.125,
+				4.0
+			],
+			"to": [
+				2.0,
+				13.25,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				}
+			}
+		},
+		{
+			"name": "FrontStile1_1",
+			"from": [
+				14.0,
+				8.125,
+				4.0
+			],
+			"to": [
+				15.0,
+				13.25,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLFace",
+			"from": [
+				2.85,
+				8.95,
+				4.4
+			],
+			"to": [
+				6.35,
+				12.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabdial",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLBezel0",
+			"from": [
+				3.6255,
+				11.95,
+				3.5
+			],
+			"to": [
+				5.5745,
+				12.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLBezel1",
+			"from": [
+				3.6255,
+				8.95,
+				3.5
+			],
+			"to": [
+				5.5745,
+				9.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLBezel2",
+			"from": [
+				2.85,
+				9.7255,
+				3.5
+			],
+			"to": [
+				3.35,
+				11.6745,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.949
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLBezel3",
+			"from": [
+				5.85,
+				9.7255,
+				3.5
+			],
+			"to": [
+				6.35,
+				11.6745,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.949
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialLBezelD0",
+			"from": [
+				4.6862,
+				11.5107,
+				3.6
+			],
+			"to": [
+				6.6352,
+				12.0107,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				5.6607,
+				11.7607,
+				4.5
+			],
+			"rotationZ": -45
+		},
+		{
+			"name": "DialLBezelD1",
+			"from": [
+				2.5648,
+				11.5107,
+				3.6
+			],
+			"to": [
+				4.5138,
+				12.0107,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				3.5393,
+				11.7607,
+				4.5
+			],
+			"rotationZ": 45
+		},
+		{
+			"name": "DialLBezelD2",
+			"from": [
+				4.6862,
+				9.3893,
+				3.6
+			],
+			"to": [
+				6.6352,
+				9.8893,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				5.6607,
+				9.6393,
+				4.5
+			],
+			"rotationZ": 45
+		},
+		{
+			"name": "DialLBezelD3",
+			"from": [
+				2.5648,
+				9.3893,
+				3.6
+			],
+			"to": [
+				4.5138,
+				9.8893,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				3.5393,
+				9.6393,
+				4.5
+			],
+			"rotationZ": -45
+		},
+		{
+			"name": "DialLNeedle",
+			"from": [
+				4.35,
+				10.42,
+				4.15
+			],
+			"to": [
+				4.85,
+				12.1,
+				4.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"east": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"west": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"up": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				4.6,
+				10.7,
+				4.5
+			],
+			"rotationZ": -30
+		},
+		{
+			"name": "DialLHub",
+			"from": [
+				4.1,
+				10.2,
+				3.9
+			],
+			"to": [
+				5.1,
+				11.2,
+				4.15
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRFace",
+			"from": [
+				9.65,
+				8.95,
+				4.4
+			],
+			"to": [
+				13.15,
+				12.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabdial",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRBezel0",
+			"from": [
+				10.4255,
+				11.95,
+				3.5
+			],
+			"to": [
+				12.3745,
+				12.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRBezel1",
+			"from": [
+				10.4255,
+				8.95,
+				3.5
+			],
+			"to": [
+				12.3745,
+				9.45,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRBezel2",
+			"from": [
+				9.65,
+				9.7255,
+				3.5
+			],
+			"to": [
+				10.15,
+				11.6745,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.949
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRBezel3",
+			"from": [
+				12.65,
+				9.7255,
+				3.5
+			],
+			"to": [
+				13.15,
+				11.6745,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.949
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.949
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "DialRBezelD0",
+			"from": [
+				11.4862,
+				11.5107,
+				3.6
+			],
+			"to": [
+				13.4352,
+				12.0107,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.4607,
+				11.7607,
+				4.5
+			],
+			"rotationZ": -45
+		},
+		{
+			"name": "DialRBezelD1",
+			"from": [
+				9.3648,
+				11.5107,
+				3.6
+			],
+			"to": [
+				11.3138,
+				12.0107,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				10.3393,
+				11.7607,
+				4.5
+			],
+			"rotationZ": 45
+		},
+		{
+			"name": "DialRBezelD2",
+			"from": [
+				11.4862,
+				9.3893,
+				3.6
+			],
+			"to": [
+				13.4352,
+				9.8893,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.4607,
+				9.6393,
+				4.5
+			],
+			"rotationZ": 45
+		},
+		{
+			"name": "DialRBezelD3",
+			"from": [
+				9.3648,
+				9.3893,
+				3.6
+			],
+			"to": [
+				11.3138,
+				9.8893,
+				4.45
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.85,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.949,
+						0.85
+					]
+				}
+			},
+			"rotationOrigin": [
+				10.3393,
+				9.6393,
+				4.5
+			],
+			"rotationZ": -45
+		},
+		{
+			"name": "DialRNeedle",
+			"from": [
+				11.15,
+				10.42,
+				4.15
+			],
+			"to": [
+				11.65,
+				12.1,
+				4.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"east": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"west": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.68
+					]
+				},
+				"up": {
+					"texture": "#cabneedle",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.4,
+				10.7,
+				4.5
+			],
+			"rotationZ": 40
+		},
+		{
+			"name": "DialRHub",
+			"from": [
+				10.9,
+				10.2,
+				3.9
+			],
+			"to": [
+				11.9,
+				11.2,
+				4.15
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "LampRBezel",
+			"from": [
+				7.25,
+				11.15,
+				4.0
+			],
+			"to": [
+				8.75,
+				12.65,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "LampRLens",
+			"from": [
+				7.5,
+				11.4,
+				3.5
+			],
+			"to": [
+				8.5,
+				12.4,
+				4.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cablampred",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#cablampred",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#cablampred",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"up": {
+					"texture": "#cablampred",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#cablampred",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "LampABezel",
+			"from": [
+				7.25,
+				8.85,
+				4.0
+			],
+			"to": [
+				8.75,
+				10.35,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					]
+				},
+				"east": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.5
+					]
+				},
+				"west": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.5
+					]
+				},
+				"up": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabbezel",
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "LampALens",
+			"from": [
+				7.5,
+				9.1,
+				3.5
+			],
+			"to": [
+				8.5,
+				10.1,
+				4.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cablampamber",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#cablampamber",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#cablampamber",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"up": {
+					"texture": "#cablampamber",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#cablampamber",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Gland",
+			"from": [
+				10.5,
+				15.0,
+				9.5
+			],
+			"to": [
+				14.5,
+				15.5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "GlandNut",
+			"from": [
+				10.85,
+				15.5,
+				9.85
+			],
+			"to": [
+				14.15,
+				16.25,
+				13.15
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.3,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.3,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.3,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.3,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.3,
+						3.3
+					]
+				}
+			}
+		},
+		{
+			"name": "Pipe",
+			"from": [
+				11.25,
+				15.5,
+				10.25
+			],
+			"to": [
+				13.75,
+				16,
+				12.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						2.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "BodyUpper",
+			"from": [
+				1.0,
+				7.125,
+				4.5
+			],
+			"to": [
+				15.0,
+				14.25,
+				16.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpanel",
+					"uv": [
+						0.0,
+						0.0,
+						14.0,
+						7.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						11.5,
+						7.125
+					]
+				},
+				"south": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						7.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						11.5,
+						7.125
+					]
+				},
+				"down": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						14.0,
+						11.5
+					]
+				}
+			}
+		},
+		{
+			"name": "BodyLower",
+			"from": [
+				1.0,
+				1.0,
+				8.0
+			],
+			"to": [
+				15.0,
+				7.125,
+				16.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						14.0,
+						6.125
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						8.0,
+						6.125
+					]
+				},
+				"south": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						6.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						8.0,
+						6.125
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						14.0,
+						8.0
+					]
+				}
+			}
+		},
+		{
+			"name": "BodySideW",
+			"from": [
+				1.0,
+				1.0,
+				4.5
+			],
+			"to": [
+				2.0,
+				7.125,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpanel",
+					"uv": [
+						13.0,
+						7.125,
+						14.0,
+						13.25
+					]
+				},
+				"east": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						3.5,
+						6.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						3.5,
+						6.125
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "BodySideE",
+			"from": [
+				14.0,
+				1.0,
+				4.5
+			],
+			"to": [
+				15.0,
+				7.125,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpanel",
+					"uv": [
+						0.0,
+						7.125,
+						1.0,
+						13.25
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						3.5,
+						6.125
+					]
+				},
+				"west": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						3.5,
+						6.125
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						1.0,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "BodySill",
+			"from": [
+				2.0,
+				1.0,
+				4.5
+			],
+			"to": [
+				14.0,
+				2.0,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpanel",
+					"uv": [
+						1.0,
+						12.25,
+						13.0,
+						13.25
+					]
+				},
+				"up": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						12.0,
+						3.5
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						12.0,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "MountRail",
+			"from": [
+				3.0,
+				3.8,
+				7.3
+			],
+			"to": [
+				13.0,
+				4.4,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.7,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.7,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.7
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10.0,
+						0.7
+					]
+				}
+			}
+		},
+		{
+			"name": "Clip0",
+			"from": [
+				5.0,
+				3.6,
+				7.5
+			],
+			"to": [
+				5.6,
+				4.6,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Clip1",
+			"from": [
+				9.4,
+				3.6,
+				7.5
+			],
+			"to": [
+				10.0,
+				4.6,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.6,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "WireA",
+			"from": [
+				4.2,
+				5.4,
+				7.4
+			],
+			"to": [
+				4.5,
+				7.125,
+				7.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"east": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"south": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"west": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"up": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"down": {
+					"texture": "#cablampred",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				}
+			}
+		},
+		{
+			"name": "WireB",
+			"from": [
+				8.1,
+				4.9,
+				7.5
+			],
+			"to": [
+				8.4,
+				7.125,
+				7.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"east": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"south": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"west": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"up": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"down": {
+					"texture": "#cabwarn",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				}
+			}
+		},
+		{
+			"name": "WireC",
+			"from": [
+				11.6,
+				5.8,
+				7.2
+			],
+			"to": [
+				11.9,
+				7.125,
+				7.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"south": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"up": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"down": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				}
+			}
+		},
+		{
+			"name": "WireCEnd",
+			"from": [
+				11.4,
+				5.5,
+				6.9
+			],
+			"to": [
+				11.75,
+				5.85,
+				7.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"south": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"up": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				},
+				"down": {
+					"texture": "#rust",
+					"uv": [
+						7,
+						7,
+						9,
+						9
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.575,
+				5.675,
+				7.2
+			],
+			"rotationZ": 30
+		},
+		{
+			"name": "Hatch",
+			"from": [
+				2.0,
+				2.0,
+				4.0
+			],
+			"to": [
+				14.0,
+				7.125,
+				4.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#cabpanel",
+					"uv": [
+						1.0,
+						7.125,
+						13.0,
+						12.25
+					]
+				},
+				"east": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"south": {
+					"texture": "#cabdark",
+					"uv": [
+						0,
+						0,
+						12.0,
+						5.125
+					]
+				},
+				"west": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.125
+					]
+				},
+				"up": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#cabpaint",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				2.0,
+				4.0
+			],
+			"rotationX": -113,
+			"children": [
+				{
+					"name": "VentRail0",
+					"from": [
+						0.75,
+						0.5,
+						-0.5
+					],
+					"to": [
+						7.75,
+						1.0,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								0.5
+							]
+						},
+						"east": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"west": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								1.0
+							]
+						},
+						"down": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								1.0
+							]
+						}
+					}
+				},
+				{
+					"name": "VentRail1",
+					"from": [
+						0.75,
+						4.125,
+						-0.5
+					],
+					"to": [
+						7.75,
+						4.625,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								0.5
+							]
+						},
+						"east": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"west": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								1.0
+							]
+						},
+						"down": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								7.0,
+								1.0
+							]
+						}
+					}
+				},
+				{
+					"name": "VentStile0_0",
+					"from": [
+						0.75,
+						1.0,
+						-0.5
+					],
+					"to": [
+						1.25,
+						4.125,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								0.5,
+								3.125
+							]
+						},
+						"east": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								3.125
+							]
+						},
+						"west": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								3.125
+							]
+						}
+					}
+				},
+				{
+					"name": "VentStile0_1",
+					"from": [
+						7.25,
+						1.0,
+						-0.5
+					],
+					"to": [
+						7.75,
+						4.125,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								0.5,
+								3.125
+							]
+						},
+						"east": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								3.125
+							]
+						},
+						"west": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								1.0,
+								3.125
+							]
+						}
+					}
+				},
+				{
+					"name": "VentBack",
+					"from": [
+						1.25,
+						1.0,
+						0.25
+					],
+					"to": [
+						7.25,
+						4.125,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabvent",
+							"uv": [
+								0,
+								0,
+								6.0,
+								3.125
+							]
+						}
+					}
+				},
+				{
+					"name": "VentBlade0",
+					"from": [
+						1.25,
+						1.2708,
+						-0.5
+					],
+					"to": [
+						7.25,
+						1.7708,
+						0.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"down": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"south": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						}
+					},
+					"rotationOrigin": [
+						1.25,
+						1.5208,
+						-0.1
+					],
+					"rotationX": -40
+				},
+				{
+					"name": "VentBlade1",
+					"from": [
+						1.25,
+						2.3125,
+						-0.5
+					],
+					"to": [
+						7.25,
+						2.8125,
+						0.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"down": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"south": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						}
+					},
+					"rotationOrigin": [
+						1.25,
+						2.5625,
+						-0.1
+					],
+					"rotationX": -40
+				},
+				{
+					"name": "VentBlade2",
+					"from": [
+						1.25,
+						3.3542,
+						-0.5
+					],
+					"to": [
+						7.25,
+						3.8542,
+						0.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"down": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.8
+							]
+						},
+						"south": {
+							"texture": "#cabpaint",
+							"uv": [
+								0,
+								0,
+								6.0,
+								0.5
+							]
+						}
+					},
+					"rotationOrigin": [
+						1.25,
+						3.6042,
+						-0.1
+					],
+					"rotationX": -40
+				},
+				{
+					"name": "HandleBar",
+					"from": [
+						9.625,
+						1.0,
+						-1.0
+					],
+					"to": [
+						10.375,
+						4.0,
+						-0.25
+					],
+					"faces": {
+						"north": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								3.0
+							]
+						},
+						"east": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								3.0
+							]
+						},
+						"south": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								3.0
+							]
+						},
+						"west": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								3.0
+							]
+						},
+						"up": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.75
+							]
+						},
+						"down": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.75
+							]
+						}
+					}
+				},
+				{
+					"name": "HandlePost0",
+					"from": [
+						9.7,
+						1.075,
+						-0.25
+					],
+					"to": [
+						10.3,
+						1.675,
+						0.5
+					],
+					"faces": {
+						"east": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.6
+							]
+						},
+						"west": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.6
+							]
+						},
+						"up": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.6,
+								0.75
+							]
+						},
+						"down": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.6,
+								0.75
+							]
+						}
+					}
+				},
+				{
+					"name": "HandlePost1",
+					"from": [
+						9.7,
+						3.325,
+						-0.25
+					],
+					"to": [
+						10.3,
+						3.925,
+						0.5
+					],
+					"faces": {
+						"east": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.6
+							]
+						},
+						"west": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.75,
+								0.6
+							]
+						},
+						"up": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.6,
+								0.75
+							]
+						},
+						"down": {
+							"texture": "#cabbezel",
+							"uv": [
+								0,
+								0,
+								0.6,
+								0.75
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

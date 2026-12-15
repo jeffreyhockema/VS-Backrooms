@@ -1,0 +1,323 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"toybox": "backrooms:block/detail/toybox",
+		"wood": "backrooms:block/detail/wood",
+		"inside": "backrooms:block/detail/cabinetbare-inside"
+	},
+	"elements": [
+		{
+			"name": "BoxFloor",
+			"from": [
+				2.0,
+				0.0,
+				4.0
+			],
+			"to": [
+				14.0,
+				0.6,
+				12.0
+			],
+			"faces": {
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						12.0,
+						8.0
+					]
+				},
+				"down": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						12.0,
+						8.0
+					]
+				}
+			}
+		},
+		{
+			"name": "BoxWallN",
+			"from": [
+				2.0,
+				0.0,
+				4.0
+			],
+			"to": [
+				14.0,
+				8.0,
+				4.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#toybox",
+					"uv": [
+						0,
+						0,
+						12,
+						8
+					]
+				},
+				"east": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.0
+					]
+				},
+				"south": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						12.0,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "BoxWallS",
+			"from": [
+				2.0,
+				0.0,
+				11.4
+			],
+			"to": [
+				14.0,
+				8.0,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						12.0,
+						8.0
+					]
+				},
+				"east": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.0
+					]
+				},
+				"south": {
+					"texture": "#toybox",
+					"uv": [
+						0,
+						0,
+						12,
+						8
+					]
+				},
+				"west": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "BoxWallW",
+			"from": [
+				2.0,
+				0.0,
+				4.6
+			],
+			"to": [
+				2.6,
+				8.0,
+				11.4
+			],
+			"faces": {
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						6.8,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						6.8,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						6.8
+					]
+				}
+			}
+		},
+		{
+			"name": "BoxWallE",
+			"from": [
+				13.4,
+				0.0,
+				4.6
+			],
+			"to": [
+				14.0,
+				8.0,
+				11.4
+			],
+			"faces": {
+				"east": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						6.8,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						6.8,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						0.6,
+						6.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Lid",
+			"from": [
+				1.5,
+				8,
+				3.5
+			],
+			"to": [
+				14.5,
+				9,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"east": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						9.0,
+						1
+					]
+				},
+				"south": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						13.0,
+						1
+					]
+				},
+				"west": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						9.0,
+						1
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						13.0,
+						9.0
+					]
+				},
+				"down": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						13.0,
+						9.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				12.4
+			],
+			"rotationX": 100
+		}
+	]
+}

@@ -1,0 +1,626 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"dp-handle": "backrooms:block/detail/dp-handle",
+		"dp-iron": "backrooms:block/detail/dp-iron",
+		"dp-rackwood": "backrooms:block/detail/dp-rackwood"
+	},
+	"elements": [
+		{
+			"name": "Board",
+			"from": [
+				0,
+				4,
+				14
+			],
+			"to": [
+				16,
+				26,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					]
+				},
+				"west": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					]
+				},
+				"up": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					]
+				},
+				"down": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					]
+				}
+			}
+		},
+		{
+			"name": "CleatT",
+			"from": [
+				0.5,
+				21.5,
+				13.2
+			],
+			"to": [
+				15.5,
+				23.3,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						1.8
+					]
+				},
+				"east": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						0.8,
+						1.8
+					]
+				},
+				"west": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						0.8,
+						1.8
+					]
+				},
+				"up": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						0.8
+					]
+				},
+				"down": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						0.8
+					]
+				}
+			}
+		},
+		{
+			"name": "CleatB",
+			"from": [
+				0.5,
+				7.5,
+				13.2
+			],
+			"to": [
+				15.5,
+				9.3,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						1.8
+					]
+				},
+				"east": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						0.8,
+						1.8
+					]
+				},
+				"west": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						0.8,
+						1.8
+					]
+				},
+				"up": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						0.8
+					]
+				},
+				"down": {
+					"texture": "#dp-rackwood",
+					"uv": [
+						0,
+						0,
+						15.0,
+						0.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap3.022.0",
+			"from": [
+				2.1,
+				21.7,
+				11.6
+			],
+			"to": [
+				3.9,
+				22.3,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap3.08.6",
+			"from": [
+				2.1,
+				8.3,
+				11.6
+			],
+			"to": [
+				3.9,
+				8.9,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap7.022.0",
+			"from": [
+				6.1,
+				21.7,
+				11.6
+			],
+			"to": [
+				7.9,
+				22.3,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap11.022.0",
+			"from": [
+				10.1,
+				21.7,
+				11.6
+			],
+			"to": [
+				11.9,
+				22.3,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap14.422.0",
+			"from": [
+				13.5,
+				21.7,
+				11.6
+			],
+			"to": [
+				15.3,
+				22.3,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Strap14.48.6",
+			"from": [
+				13.5,
+				8.3,
+				11.6
+			],
+			"to": [
+				15.3,
+				8.9,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						1.8,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#dp-iron",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Stub",
+			"from": [
+				13.6,
+				0.0,
+				12.4
+			],
+			"to": [
+				14.8,
+				10.5,
+				13.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				},
+				"south": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				},
+				"up": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				},
+				"down": {
+					"texture": "#dp-handle",
+					"uv": [
+						0,
+						0,
+						1.2,
+						10.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				14.2,
+				0.0,
+				13.0
+			],
+			"rotationZ": 9
+		}
+	]
+}

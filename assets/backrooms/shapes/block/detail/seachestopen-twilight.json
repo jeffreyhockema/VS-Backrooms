@@ -1,0 +1,1042 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"brass": "backrooms:block/level5/brass",
+		"canvas": "backrooms:block/detail/canvas",
+		"l7wreckboards": "backrooms:block/detail/l7wreckboards",
+		"rust": "backrooms:block/level2/pipe-rust",
+		"wetwood": "backrooms:block/detail/wetwood",
+		"inside": "backrooms:block/detail/wetwood-inside"
+	},
+	"elements": [
+		{
+			"name": "HoldFloor",
+			"from": [
+				1.5,
+				0.0,
+				3.0
+			],
+			"to": [
+				14.5,
+				0.75,
+				13.0
+			],
+			"faces": {
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						10.0
+					]
+				},
+				"down": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						10.0
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallN",
+			"from": [
+				1.5,
+				0.0,
+				3.0
+			],
+			"to": [
+				14.5,
+				8.0,
+				3.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						8.0
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.0
+					]
+				},
+				"south": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallS",
+			"from": [
+				1.5,
+				0.0,
+				12.25
+			],
+			"to": [
+				14.5,
+				8.0,
+				13.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						13.0,
+						8.0
+					]
+				},
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.0
+					]
+				},
+				"south": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						13.0,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallW",
+			"from": [
+				1.5,
+				0.0,
+				3.75
+			],
+			"to": [
+				2.25,
+				8.0,
+				12.25
+			],
+			"faces": {
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						8.5,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						8.5,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.5
+					]
+				}
+			}
+		},
+		{
+			"name": "HoldWallE",
+			"from": [
+				13.75,
+				0.0,
+				3.75
+			],
+			"to": [
+				14.5,
+				8.0,
+				12.25
+			],
+			"faces": {
+				"east": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						8.5,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						8.5,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#l7wreckboards",
+					"uv": [
+						0,
+						0,
+						0.75,
+						8.5
+					]
+				}
+			}
+		},
+		{
+			"name": "BecketW",
+			"from": [
+				0.5,
+				5,
+				7
+			],
+			"to": [
+				1.5,
+				6,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2
+					]
+				}
+			}
+		},
+		{
+			"name": "BecketE",
+			"from": [
+				14.5,
+				5,
+				7
+			],
+			"to": [
+				15.5,
+				6,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2
+					]
+				}
+			}
+		},
+		{
+			"name": "StrapF0",
+			"from": [
+				3.5,
+				0,
+				2.5
+			],
+			"to": [
+				4.5,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						1.0,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				}
+			}
+		},
+		{
+			"name": "StrapB0",
+			"from": [
+				3.5,
+				0,
+				13
+			],
+			"to": [
+				4.5,
+				8,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						1.0,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				}
+			}
+		},
+		{
+			"name": "StrapF1",
+			"from": [
+				11.5,
+				0,
+				2.5
+			],
+			"to": [
+				12.5,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						1.0,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				}
+			}
+		},
+		{
+			"name": "StrapB1",
+			"from": [
+				11.5,
+				0,
+				13
+			],
+			"to": [
+				12.5,
+				8,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						1.0,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#rust",
+					"uv": [
+						0,
+						0,
+						0.5,
+						10.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Lid",
+			"from": [
+				1.25,
+				8,
+				2.75
+			],
+			"to": [
+				14.75,
+				10.5,
+				13.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						13.5,
+						2.5
+					]
+				},
+				"east": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						10.5,
+						2.5
+					]
+				},
+				"south": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						13.5,
+						2.5
+					]
+				},
+				"west": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						10.5,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						13.5,
+						10.5
+					]
+				},
+				"down": {
+					"texture": "#wetwood",
+					"uv": [
+						0,
+						0,
+						13.5,
+						10.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				12.4
+			],
+			"rotationX": 104,
+			"children": [
+				{
+					"name": "LidTop",
+					"from": [
+						0.5,
+						2.5,
+						1.0
+					],
+					"to": [
+						13.0,
+						3.5,
+						9.5
+					],
+					"faces": {
+						"up": {
+							"texture": "#wetwood",
+							"uv": [
+								0,
+								0,
+								12.5,
+								8.5
+							]
+						},
+						"north": {
+							"texture": "#wetwood",
+							"uv": [
+								0,
+								0,
+								12.5,
+								1.0
+							]
+						},
+						"south": {
+							"texture": "#wetwood",
+							"uv": [
+								0,
+								0,
+								12.5,
+								1.0
+							]
+						},
+						"east": {
+							"texture": "#wetwood",
+							"uv": [
+								0,
+								0,
+								8.5,
+								1.0
+							]
+						},
+						"west": {
+							"texture": "#wetwood",
+							"uv": [
+								0,
+								0,
+								8.5,
+								1.0
+							]
+						}
+					}
+				},
+				{
+					"name": "Hasp",
+					"from": [
+						5.75,
+						-2.0,
+						-0.25
+					],
+					"to": [
+						7.75,
+						1.5,
+						0.25
+					],
+					"faces": {
+						"north": {
+							"texture": "#brass",
+							"uv": [
+								0,
+								0,
+								2,
+								3.5
+							]
+						},
+						"east": {
+							"texture": "#brass",
+							"uv": [
+								0,
+								0,
+								0.5,
+								3.5
+							]
+						},
+						"west": {
+							"texture": "#brass",
+							"uv": [
+								0,
+								0,
+								0.5,
+								3.5
+							]
+						},
+						"up": {
+							"texture": "#brass",
+							"uv": [
+								0,
+								0,
+								2,
+								0.5
+							]
+						},
+						"down": {
+							"texture": "#brass",
+							"uv": [
+								0,
+								0,
+								2,
+								0.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapT0",
+					"from": [
+						2.25,
+						3.5,
+						0.5
+					],
+					"to": [
+						3.25,
+						3.75,
+						10.0
+					],
+					"faces": {
+						"up": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								9.5
+							]
+						},
+						"north": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"south": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								9.5,
+								0.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								9.5,
+								0.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapT1",
+					"from": [
+						10.25,
+						3.5,
+						0.5
+					],
+					"to": [
+						11.25,
+						3.75,
+						10.0
+					],
+					"faces": {
+						"up": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								9.5
+							]
+						},
+						"north": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"south": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								0.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								9.5,
+								0.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								9.5,
+								0.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapF0Lid",
+					"from": [
+						2.25,
+						0.0,
+						-0.25
+					],
+					"to": [
+						3.25,
+						2.5,
+						0.25
+					],
+					"faces": {
+						"north": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								10.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapB0Lid",
+					"from": [
+						2.25,
+						0.0,
+						10.25
+					],
+					"to": [
+						3.25,
+						2.5,
+						10.75
+					],
+					"faces": {
+						"south": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								10.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapF1Lid",
+					"from": [
+						10.25,
+						0.0,
+						-0.25
+					],
+					"to": [
+						11.25,
+						2.5,
+						0.25
+					],
+					"faces": {
+						"north": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								10.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						}
+					}
+				},
+				{
+					"name": "StrapB1Lid",
+					"from": [
+						10.25,
+						0.0,
+						10.25
+					],
+					"to": [
+						11.25,
+						2.5,
+						10.75
+					],
+					"faces": {
+						"south": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								1.0,
+								10.5
+							]
+						},
+						"east": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						},
+						"west": {
+							"texture": "#rust",
+							"uv": [
+								0,
+								0,
+								0.5,
+								10.5
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

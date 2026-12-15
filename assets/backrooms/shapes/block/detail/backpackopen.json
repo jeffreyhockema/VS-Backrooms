@@ -1,0 +1,722 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"canvas": "backrooms:block/detail/canvas",
+		"rubber": "backrooms:block/detail/rubber",
+		"hollow": "backrooms:block/detail/emptied-hollow"
+	},
+	"elements": [
+		{
+			"name": "StrapL",
+			"from": [
+				5,
+				0,
+				11
+			],
+			"to": [
+				6,
+				5.2,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"east": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"south": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"west": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"up": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						1
+					]
+				},
+				"down": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						1
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				11.0
+			],
+			"rotationX": 8
+		},
+		{
+			"name": "StrapR",
+			"from": [
+				10,
+				0,
+				11
+			],
+			"to": [
+				11,
+				5.2,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"east": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"south": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"west": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"up": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						1
+					]
+				},
+				"down": {
+					"texture": "#rubber",
+					"uv": [
+						0,
+						0,
+						1,
+						1
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				11.0
+			],
+			"rotationX": 8
+		},
+		{
+			"name": "Bag",
+			"from": [
+				3.8,
+				0.0,
+				4.8
+			],
+			"to": [
+				12.2,
+				5.6,
+				11.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8,
+						5.6
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						5.6
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8,
+						5.6
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				}
+			}
+		},
+		{
+			"name": "Mouth",
+			"from": [
+				4.6,
+				5.6,
+				5.6
+			],
+			"to": [
+				11.4,
+				5.66,
+				10.4
+			],
+			"faces": {
+				"up": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "CollarN",
+			"from": [
+				4.2,
+				5.6,
+				5.0
+			],
+			"to": [
+				11.8,
+				7.0,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						7.6,
+						1.4
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.4
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						7.6,
+						1.4
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.4
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						7.6,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						7.6,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				5.6,
+				5.0
+			],
+			"rotationX": -18
+		},
+		{
+			"name": "CollarW",
+			"from": [
+				4.0,
+				5.6,
+				5.5
+			],
+			"to": [
+				4.5,
+				6.6,
+				10.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						5.3,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						5.3,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.3
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.3
+					]
+				}
+			},
+			"rotationOrigin": [
+				4.0,
+				5.6,
+				8.0
+			],
+			"rotationZ": 14
+		},
+		{
+			"name": "CollarE",
+			"from": [
+				11.5,
+				5.6,
+				5.5
+			],
+			"to": [
+				12.0,
+				6.6,
+				10.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						5.3,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						5.3,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.3
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						5.3
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.0,
+				5.6,
+				8.0
+			],
+			"rotationZ": -14
+		},
+		{
+			"name": "Flap",
+			"from": [
+				4.0,
+				0.0,
+				0.6
+			],
+			"to": [
+				12.0,
+				0.6,
+				4.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						4.2,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						4.2,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8,
+						4.2
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						4.2
+					]
+				}
+			}
+		},
+		{
+			"name": "FlapFold",
+			"from": [
+				4.0,
+				0.0,
+				4.4
+			],
+			"to": [
+				12.0,
+				2.4,
+				4.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						2.4
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						2.4
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						2.4
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						0.5,
+						2.4
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				4.8
+			],
+			"rotationX": -24
+		},
+		{
+			"name": "Pocket",
+			"from": [
+				5.0,
+				0.4,
+				4.0
+			],
+			"to": [
+				11.0,
+				4.4,
+				5.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						4
+					]
+				},
+				"east": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1,
+						4
+					]
+				},
+				"south": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						4
+					]
+				},
+				"west": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						1,
+						4
+					]
+				},
+				"up": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						1
+					]
+				},
+				"down": {
+					"texture": "#canvas",
+					"uv": [
+						0,
+						0,
+						6,
+						1
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				0.4,
+				4.8
+			],
+			"rotationX": -28
+		},
+		{
+			"name": "Tear",
+			"from": [
+				12.21,
+				1.2,
+				6.5
+			],
+			"to": [
+				12.26,
+				3.6,
+				8.2
+			],
+			"faces": {
+				"east": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		}
+	]
+}
