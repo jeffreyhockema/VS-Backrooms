@@ -56,7 +56,8 @@ public readonly record struct WayBack(int X, int Z, ArchPier Facing, WayBackStyl
 /// Ways back built at arrivals. A two-way door or elevator that would leave a thin spot where it comes out (there being
 /// no threshold of its kind beside the arrival to come back by) has a door or an elevator built there instead, where one
 /// can stand naturally: each level's own (<see cref="WayBackStyle"/>), set in a straight run of the level's own wall
-/// near the arrival, with floor in front, solid wall (or a sealed room) behind, and nothing of the wall's own in the way.
+/// near the arrival, with floor in front, solid wall (or a sealed room) behind, and nothing of the wall's own in the way;
+/// on Level 4's open floors, where no wall is near, a short wall stub of its own stands on the clear floor (<see cref="FreestandingLevels"/>).
 /// Elevator for elevator, door for door. Where there is no such wall, and in every level not dressed here (the open
 /// levels, the dark, the sea, the city's streets, the far places), the thin spot is left as before; so are the ways
 /// back of thresholds that are walked into, fallen or dived through.
@@ -186,9 +187,11 @@ public sealed partial class ThresholdNetwork
         // (The nearest with solid behind it, and the nearest with open floor behind it: a car park's fire wall is one block
         // thick, with the next aisle on its other side)
         (WayBack Way, int X, int Z, int Steps)? solid = null, open = null;
+        var visited = new List<(int X, int Z)>();
         while (queue.Count > 0)
         {
             (int x, int z, int steps) = queue.Dequeue();
+            visited.Add((x, z));
             if (solid != null && (steps > WayBackNear || open != null)) break;
             if (StandsBeforeWayBack(level, layout.TileAt(x, z)) && !links.ContainsKey(Id((x, z))))
                 foreach (ArchPier toWall in WayBackFaces)
@@ -213,7 +216,48 @@ public sealed partial class ThresholdNetwork
         // (Solid behind within reach of the arrival first; else open floor behind if that is near; else the solid one farther off)
         var pick = solid is { Steps: <= WayBackNear } || open == null || open.Value.Steps > WayBackNear && solid != null ? solid : open;
         if (pick is { } p) return (p.Way, p.X, p.Z);
+        // No wall within reach (an open floor's walls are far off and its columns stand alone): a short wall stub of its own
+        // on the open floor, the nearest place by the order the floor was walked in
+        if (FreestandingLevels.Contains(level))
+            foreach ((int x, int z) in visited)
+                if (!links.ContainsKey(Id((x, z))))
+                    foreach (ArchPier toWall in WayBackFaces)
+                        for (int offset = 0; offset >= (wide ? -1 : 0); offset--)
+                            if (StandsFreely(level, style, x, z, toWall, offset) is { } stub) return (stub, x, z);
         return null;
+    }
+
+    /// <summary>
+    /// The levels whose ways back may stand free on the floor, as a short wall stub (the door or lift with a post of wall
+    /// either side), where no wall of the level is near enough: Level 4's open office floors, whose walls are the
+    /// outer ones, far off. Other levels keep the thin spot.
+    /// </summary>
+    private static readonly HashSet<int> FreestandingLevels = new() { 4 };
+
+    /// <summary>
+    /// Whether a way back can stand free on the open floor, with the given tile in front of its first leaf (<paramref name="offset"/> 0) or
+    /// its second (-1): every tile it, its two posts, the floor in front of them and the floor behind them is plain clear
+    /// floor, so the stub (the leaves, a post of wall either side, all the height of the room) blocks nothing of the level's own.
+    /// </summary>
+    private WayBack? StandsFreely(int level, WayBackStyle style, int fx, int fz, ArchPier toWall, int offset)
+    {
+        (int dx, int dz) = Climb(toWall);
+        var way = new WayBack(0, 0, Opposite(toWall), style);
+        (int ax, int az) = way.Along;
+        int width = way.Wide ? 2 : 1;
+        int x0 = fx + offset * ax + dx, z0 = fz + offset * az + dz;
+        for (int k = -1; k <= width; k++)
+        {
+            int wx = x0 + k * ax, wz = z0 + k * az;
+            foreach (int row in new[] { -1, 0, 1 })
+            {
+                (int tx, int tz) = (wx + row * dx, wz + row * dz);
+                if (!StandsBeforeWayBack(level, layout.TileAt(tx, tz)) || links.ContainsKey(Id((tx, tz)))) return null;
+                foreach ((int sx, int sz) in FlightSteps)
+                    if (layout.TileAt(tx + sx, tz + sz).Stair != 0) return null;
+            }
+        }
+        return way with { X = x0, Z = z0 };
     }
 
     /// <summary>

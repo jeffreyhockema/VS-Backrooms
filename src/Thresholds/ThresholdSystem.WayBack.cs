@@ -99,6 +99,23 @@ public partial class ThresholdSystem
         for (int leaf = 0; leaf < tiles.Length; leaf++)
             for (int rel = 1; rel <= WayBackHeight(way.Style); rel++)
                 blocks.Add((new BlockPos(tiles[leaf].X, y + rel - 1, tiles[leaf].Z), sapi.World.GetBlock(new AssetLocation("backrooms", WayBackCode(way, leaf, rel)))));
+        // A way back standing free on the open floor (its tile is floor, not wall): a post of wall either side and wall over the
+        // door, so it is a short wall of its own (Level 4's open floors)
+        if (layout.TileAt(way.X, way.Z).Kind == TileKind.Floor)
+        {
+            (int ax, int az) = way.Along;
+            int height = WayBackHeight(way.Style);
+            Block post = sapi.World.GetBlock(new AssetLocation("backrooms", "officewall")), foot = sapi.World.GetBlock(new AssetLocation("backrooms", "drywallbase-plain"));
+            for (int rel = 1; rel <= 3; rel++)
+            {
+                Block wall = rel == 1 ? foot : post;
+                foreach (int k in new[] { -1, tiles.Length })
+                    blocks.Add((new BlockPos(way.X + k * ax, y + rel - 1, way.Z + k * az), wall));
+                if (rel > height)
+                    for (int leaf = 0; leaf < tiles.Length; leaf++)
+                        blocks.Add((new BlockPos(tiles[leaf].X, y + rel - 1, tiles[leaf].Z), wall));
+            }
+        }
         return blocks;
     }
 
