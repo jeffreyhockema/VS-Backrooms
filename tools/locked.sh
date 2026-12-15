@@ -30,17 +30,30 @@ take() {
     trap "pkill -P $beat 2>/dev/null; kill $beat 2>/dev/null; rmdir '$lock' 2>/dev/null" EXIT
 }
 
+# dotnet build, once more if the only errors are MSB3030 ("Could not copy ... it was not found"): a file another session deleted or
+# renamed in the shared tree while MSBuild was copying it is a race, not a broken build. Prints the build's output either way.
+dotnet_build() {
+    local log rc; log="$(mktemp)"
+    "$DOTNET" build "$@" > "$log" 2>&1; rc=$?
+    if [ $rc -ne 0 ] && grep -q "error MSB3030" "$log" && [ -z "$(grep -E " error " "$log" | grep -v "error MSB3030" | head -1)" ]; then
+        echo "[locked.sh] build hit MSB3030 (a file vanished from the tree during the build): building once more" >&2
+        sleep 5; "$DOTNET" build "$@" > "$log" 2>&1; rc=$?
+    fi
+    cat "$log"; rm -f "$log"
+    return $rc
+}
+
 mode="${1:-}"; shift || true
 case "$mode" in
     mod)
         tag="${1:?tag}"; take build
-        cd "$REPO" && "$DOTNET" build Backrooms.csproj -nologo -clp:NoSummary -p:OutputPath="$SCRATCH/build-$tag/Mods/backroomsss/" ;;
+        cd "$REPO" && dotnet_build Backrooms.csproj -nologo -clp:NoSummary -p:OutputPath="$SCRATCH/build-$tag/Mods/backroomsss/" ;;
     mapgen)
         tag="${1:?tag}"; take build
-        cd "$REPO" && "$DOTNET" build tools/mapgen -c Release -nologo -clp:NoSummary -o "$SCRATCH/mapgen-$tag" ;;
+        cd "$REPO" && dotnet_build tools/mapgen -c Release -nologo -clp:NoSummary -o "$SCRATCH/mapgen-$tag" ;;
     release)
         take build
-        cd "$REPO" && "$DOTNET" build Backrooms.csproj -c Release -nologo -clp:NoSummary ;;
+        cd "$REPO" && dotnet_build Backrooms.csproj -c Release -nologo -clp:NoSummary ;;
     run)
         take assets
         cd "$REPO" || exit 1

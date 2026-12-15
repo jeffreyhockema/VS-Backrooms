@@ -323,11 +323,16 @@ def stage_lang(st, ctx):
     st.note((r.stdout.splitlines() or ["texcheck: no output"])[0])
     if r.returncode != 0:
         bad += ["texcheck " + l for l in r.stdout.splitlines() if l.startswith("[") and not l.startswith("[texcheck]")] or ["texcheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
+    # no animation keyframe at or past quantityframes, no partial offset/rotation/stretch triplet: client-only crashes (tools/clientrig/shapecheck.py)
+    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "clientrig", "shapecheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    st.note((r.stdout.splitlines() or ["shapecheck: no output"])[-1])
+    if r.returncode != 0:
+        bad += [l for l in r.stdout.splitlines() if l.startswith("[shapecheck]")] or ["shapecheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
     if bad:
         for b in bad:
             st.note("PROBLEM " + b)
         return FAIL, "%d problem(s): %s" % (len(bad), bad[0])
-    return PASS, "%d lang files parse, no duplicate keys, six settings in the worldconfig lang, every player-facing name present (langcheck), every texture used once (texcheck)" % len(files)
+    return PASS, "%d lang files parse, no duplicate keys, six settings in the worldconfig lang, every player-facing name present (langcheck), every texture used once (texcheck), no client-crashing shape animation (shapecheck)" % len(files)
 
 
 def stage_build(st, ctx):
