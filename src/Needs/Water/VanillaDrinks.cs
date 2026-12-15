@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -66,6 +67,17 @@ public class VanillaDrinks : ModSystem
                     harmony.Patch(get, postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(GetContentPostfix)));
                 }
                 else api.Logger.Warning("[backrooms] vanilla drinks: the pour hooks were not found; poured water is clean");
+                // The same for a container set down in the world (a barrel, a bucket, a bowl): the water is in its block entity
+                var putAt = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.TryPutLiquid), new[] { typeof(BlockPos), typeof(ItemStack), typeof(float) });
+                var takeAt = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.TryTakeContent), new[] { typeof(BlockPos), typeof(int) });
+                var getAt = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.GetContent), new[] { typeof(BlockPos) });
+                if (putAt != null && takeAt != null && getAt != null)
+                {
+                    harmony.Patch(putAt, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(PutAtPrefix)), postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(PutAtPostfix)));
+                    harmony.Patch(takeAt, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(TakeAtPrefix)), postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(TakeAtPostfix)));
+                    harmony.Patch(getAt, postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(GetContentAtPostfix)));
+                }
+                else api.Logger.Warning("[backrooms] vanilla drinks: the placed-container hooks were not found; water poured into a barrel or a set-down bucket is clean");
                 harmony.Patch(eatStop, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(EatStopPrefix)),
                     postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(EatStopPostfix)));
             }
@@ -183,6 +195,104 @@ public class VanillaDrinks : ModSystem
         catch (Exception e) { WorldOf(__instance)?.Logger.Warning("[backrooms] vanilla drinks: could not record the water class ({0})", e.Message); }
     }
 
+    // ---- Containers set down in the world: the class is kept per block position (the water is a stack in a block entity, and an attribute on
+    // it would stop the next pour of plain water merging with it). Saved by PlacedWaterSystem under its own key; an entry means "the water
+    // in the container at this position has this class", and it is dropped when the container empties, is broken or is built over, and
+    // never trusted for a container that was empty before a pour. ----
+
+    private static readonly Dictionary<string, int> placedClass = new();
+
+    private static string PosKey(BlockPos p) => p.X + " " + p.Y + " " + p.Z;
+
+    /// <summary>The class (<see cref="WaterKind"/> as an int) of the water in the container set down at a position; 0 when clean or unknown.</summary>
+    public static int PlacedClassAt(BlockPos pos)
+    {
+        if (pos == null) return 0;
+        lock (placedClass) return placedClass.TryGetValue(PosKey(pos), out int c) ? c : 0;
+    }
+
+    public static void SetPlacedClass(BlockPos pos, int cls)
+    {
+        if (pos == null) return;
+        lock (placedClass)
+        {
+            if (cls == 0 || cls == (int)WaterKind.Clean) placedClass.Remove(PosKey(pos));
+            else placedClass[PosKey(pos)] = cls;
+        }
+    }
+
+    /// <summary>Every entry, for saving: "x y z class" lines.</summary>
+    public static string PlacedToText()
+    {
+        var sb = new System.Text.StringBuilder();
+        lock (placedClass) foreach (var kv in placedClass) sb.Append(kv.Key).Append(' ').Append(kv.Value).Append('\n');
+        return sb.ToString();
+    }
+
+    public static void PlacedFromText(string text)
+    {
+        lock (placedClass)
+        {
+            placedClass.Clear();
+            foreach (string line in (text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] f = line.Trim().Split(' ');
+                if (f.Length == 4 && int.TryParse(f[0], out int x) && int.TryParse(f[1], out int y) && int.TryParse(f[2], out int z) && int.TryParse(f[3], out int c) && c != 0)
+                    placedClass[x + " " + y + " " + z] = c;
+            }
+        }
+    }
+
+    public static int PlacedCount() { lock (placedClass) return placedClass.Count; }
+
+    /// <summary>What a set-down container's content is, remembered with its water's class.</summary>
+    public static void GetContentAtPostfix(BlockPos pos, ItemStack __result)
+    {
+        try
+        {
+            if (__result == null || !__result.Collectible.Code.Path.StartsWith("waterportion")) return;
+            int cls = PlacedClassAt(pos);
+            if (cls != 0) sourceClass.AddOrUpdate(__result, cls);
+            else sourceClass.Remove(__result); // (this is the container's own stack: it may carry an older tag)
+        }
+        catch (Exception) { }
+    }
+
+    public static void TakeAtPrefix(BlockPos pos, out int __state) => __state = PlacedClassAt(pos);
+
+    public static void TakeAtPostfix(BlockLiquidContainerBase __instance, BlockPos pos, int __state, ItemStack __result)
+    {
+        try
+        {
+            if (__result != null && __state != 0 && __result.Collectible.Code.Path.StartsWith("waterportion")) sourceClass.AddOrUpdate(__result, __state);
+            // (Only the server forgets: in single player the client shares this table and may run its own take first)
+            if (__state != 0 && WorldOf(__instance)?.Side == EnumAppSide.Server && __instance.GetContent(pos) == null) SetPlacedClass(pos, 0);
+        }
+        catch (Exception) { }
+    }
+
+    public static void PutAtPrefix(BlockLiquidContainerBase __instance, BlockPos pos, out float __state)
+    {
+        __state = -1;
+        try { if (pos != null) __state = __instance.GetCurrentLitres(pos); } catch (Exception) { }
+    }
+
+    /// <summary>Water put into a set-down container: the worse of what the water was and what was in there; a container that was empty starts again.</summary>
+    public static void PutAtPostfix(BlockLiquidContainerBase __instance, BlockPos pos, ItemStack liquidStack, int __result, float __state)
+    {
+        try
+        {
+            if (__result <= 0 || pos == null) return;
+            IWorldAccessor world = WorldOf(__instance);
+            if (world == null || world.Side != EnumAppSide.Server || !NeedsApi.ThirstOn(world)) return;
+            int src = 0;
+            if (liquidStack != null && sourceClass.TryGetValue(liquidStack, out object boxed)) src = (int)boxed;
+            int was = __state > 0 ? PlacedClassAt(pos) : 0;
+            SetPlacedClass(pos, Rank((WaterKind)src) > Rank((WaterKind)was) ? src : was);
+        }
+        catch (Exception e) { WorldOf(__instance)?.Logger.Warning("[backrooms] vanilla drinks: could not record the water class of a set-down container ({0})", e.Message); }
+    }
+
     /// <summary>What a container held before the sip: the liquid's code, the litres, and the class its water was filled as.</summary>
     public struct Before { public string Code; public float Litres; public WaterKind Kind; }
 
@@ -235,5 +345,46 @@ public class VanillaDrinks : ModSystem
         if (perLitre != 0) NeedsApi.Hydrate(entity, perLitre * litres);
         if (message != null && (entity as EntityPlayer)?.Player is IServerPlayer sp)
             sp.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(sp, message), EnumChatType.Notification);
+    }
+}
+
+/// <summary>Saves and keeps tidy the water class of containers set down in the world (<see cref="VanillaDrinks.PlacedClassAt"/>): world save
+/// data under <c>backrooms-placedwater</c> (lines of "x y z class"), an entry dropped when its block is broken or built over, and a held
+/// container that carried a class when it was set down handing it to the block.</summary>
+public class PlacedWaterSystem : ModSystem
+{
+    public const string SaveKey = "backrooms-placedwater";
+    private ICoreServerAPI sapi;
+
+    public override bool ShouldLoad(EnumAppSide forSide) => forSide == EnumAppSide.Server;
+
+    public override void StartServerSide(ICoreServerAPI api)
+    {
+        sapi = api;
+        VanillaDrinks.PlacedFromText(null);
+        api.Event.SaveGameLoaded += () =>
+        {
+            try
+            {
+                byte[] data = api.WorldManager.SaveGame.GetData(SaveKey);
+                VanillaDrinks.PlacedFromText(data == null ? null : System.Text.Encoding.UTF8.GetString(data));
+            }
+            catch (Exception e) { api.Logger.Warning("[backrooms] placed water class: could not read the saved data ({0})", e.Message); }
+        };
+        api.Event.GameWorldSave += () =>
+        {
+            if (VanillaDrinks.PlacedCount() > 0 || api.WorldManager.SaveGame.GetData(SaveKey) != null)
+                api.WorldManager.SaveGame.StoreData(SaveKey, System.Text.Encoding.UTF8.GetBytes(VanillaDrinks.PlacedToText()));
+        };
+        api.Event.DidBreakBlock += (byPlayer, oldBlockId, blockSel) => { if (blockSel?.Position != null) VanillaDrinks.SetPlacedClass(blockSel.Position, 0); };
+        api.Event.DidPlaceBlock += (byPlayer, oldBlockId, blockSel, withItem) =>
+        {
+            BlockPos pos = blockSel?.Position;
+            if (pos == null) return;
+            int cls = withItem?.Attributes?.GetInt(VanillaDrinks.ClassKey, 0) ?? 0;
+            Block placed = api.World.BlockAccessor.GetBlock(pos);
+            if (cls != 0 && placed is BlockLiquidContainerBase c && c.GetContent(pos) != null) VanillaDrinks.SetPlacedClass(pos, cls);
+            else VanillaDrinks.SetPlacedClass(pos, 0);
+        };
     }
 }

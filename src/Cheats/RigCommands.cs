@@ -245,7 +245,7 @@ public class RigCommands : ModSystem
             }
             ItemStack[] put =
             {
-                Stack("backrooms:pleather", 7), Stack("backrooms:armor-pleather-body", 1, 100), Stack("backrooms:armor-pleather-head", 1, 175),
+                Stack("backrooms:pleather", 7), Stack("backrooms:armor-pleather-body", 1, 100), Stack("backrooms:armor-pleather-head", 1),
                 Stack("backrooms:armor-pleather-legs", 1, 40), Stack("backrooms" + ":carpetsquare", 3), Stack("game:armor-body-sewn-leather", 1, 500),
             };
             for (int i = 0; i < put.Length; i++) be.Inventory[i].Itemstack = put[i]; // (null where an item is not in this version)
@@ -255,11 +255,7 @@ public class RigCommands : ModSystem
         if (blocks.GetBlockEntity(pos) is not Vintagestory.GameContent.BlockEntityGenericTypedContainer chestBe) return TextCommandResult.Error("rig-error: no chest at " + pos);
         var text = new System.Text.StringBuilder($"rig-stash read at {pos.X} {pos.Y} {pos.Z}:");
         foreach (ItemSlot slot in chestBe.Inventory)
-            if (slot.Itemstack is { } s)
-            {
-                s.Collectible.GetRemainingDurability(s); // (carpet armour that was pleather is scaled to its share the first time it is asked)
-                text.Append($" {s.Collectible.Code} x{s.StackSize} dur {s.Attributes.GetInt("durability", -1)};");
-            }
+            if (slot.Itemstack is { } s) text.Append($" {s.Collectible.Code} x{s.StackSize} dur {s.Attributes.GetInt("durability", -1)};");
         return TextCommandResult.Success(text.ToString());
     }
 
