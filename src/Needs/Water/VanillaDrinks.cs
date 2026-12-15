@@ -265,7 +265,8 @@ public class VanillaDrinks : ModSystem
         try
         {
             if (__result != null && __state != 0 && __result.Collectible.Code.Path.StartsWith("waterportion")) sourceClass.AddOrUpdate(__result, __state);
-            if (__state != 0 && __instance.GetContent(pos) == null) SetPlacedClass(pos, 0);
+            // (Only the server forgets: in single player the client shares this table and may run its own take first)
+            if (__state != 0 && WorldOf(__instance)?.Side == EnumAppSide.Server && __instance.GetContent(pos) == null) SetPlacedClass(pos, 0);
         }
         catch (Exception) { }
     }
