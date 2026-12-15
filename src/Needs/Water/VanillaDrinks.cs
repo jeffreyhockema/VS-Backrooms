@@ -1,4 +1,6 @@
 using System;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using NeedsApi = Backrooms.Needs.Needs;
 using Vintagestory.API.Common;
@@ -52,8 +54,18 @@ public class VanillaDrinks : ModSystem
                 harmony.Patch(perLitre, postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(PerLitrePostfix)));
                 var fill = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.TryFillFromBlock),
                     new[] { typeof(ItemSlot), typeof(EntityAgent), typeof(BlockPos) });
-                if (fill != null) harmony.Patch(fill, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(FillPrefix)), postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(FillPostfix)));
+                if (fill != null) harmony.Patch(fill, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(FillPrefix)), finalizer: new HarmonyMethod(typeof(VanillaDrinks), nameof(FillFinalizer)));
                 else api.Logger.Warning("[backrooms] vanilla drinks: the fill hook was not found; bowls and buckets of world water are all clean");
+                var put = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.TryPutLiquid), new[] { typeof(ItemStack), typeof(ItemStack), typeof(float) });
+                var take = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.TryTakeContent), new[] { typeof(ItemStack), typeof(int) });
+                var get = AccessTools.Method(typeof(BlockLiquidContainerBase), nameof(BlockLiquidContainerBase.GetContent), new[] { typeof(ItemStack) });
+                if (put != null && take != null && get != null)
+                {
+                    harmony.Patch(put, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(PutPrefix)), postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(PutPostfix)));
+                    harmony.Patch(take, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(TakePrefix)), postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(TakePostfix)));
+                    harmony.Patch(get, postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(GetContentPostfix)));
+                }
+                else api.Logger.Warning("[backrooms] vanilla drinks: the pour hooks were not found; poured water is clean");
                 harmony.Patch(eatStop, prefix: new HarmonyMethod(typeof(VanillaDrinks), nameof(EatStopPrefix)),
                     postfix: new HarmonyMethod(typeof(VanillaDrinks), nameof(EatStopPostfix)));
             }
@@ -85,36 +97,90 @@ public class VanillaDrinks : ModSystem
 
     private static int Rank(WaterKind k) => k switch { WaterKind.Tainted => 1, WaterKind.Salt => 2, WaterKind.Foul => 3, _ => 0 };
 
-    /// <summary>The litres a container held before it was filled from a block.</summary>
-    public static void FillPrefix(BlockLiquidContainerBase __instance, ItemSlot itemslot, out float __state)
-    {
-        __state = -1;
-        try { if (itemslot?.Itemstack != null) __state = __instance.GetCurrentLitres(itemslot.Itemstack); } catch (Exception) { }
-    }
+    /// <summary>The class (<see cref="WaterKind"/> as an int) plus one of the water a fill from a block is putting in, or 0 when no such fill is under way.</summary>
+    [ThreadStatic] private static int fillKind;
 
-    /// <summary>A container just filled from water in the world takes that water's class (the worst of it and what was already in it).
-    /// Only a lone container is marked: the game splits one off a stack to fill it, and that one is not in the slot afterwards.</summary>
-    public static void FillPostfix(BlockLiquidContainerBase __instance, ItemSlot itemslot, EntityAgent byEntity, BlockPos pos, float __state)
+    /// <summary>Content stacks that were read out of a container whose water had a class (so a pour into another container can carry it).</summary>
+    private static readonly ConditionalWeakTable<ItemStack, object> sourceClass = new();
+
+    private static readonly FieldInfo apiField = AccessTools.Field(typeof(CollectibleObject), "api");
+
+    private static IWorldAccessor WorldOf(CollectibleObject c) => (apiField?.GetValue(c) as ICoreAPI)?.World;
+
+    /// <summary>A fill from a block starts: the class of the water in that block (the container may be one of a stack, split off by the game
+    /// only inside the call, so the class is applied where the water goes in, in <see cref="PutPostfix"/>).</summary>
+    public static void FillPrefix(BlockLiquidContainerBase __instance, ItemSlot itemslot, EntityAgent byEntity, BlockPos pos)
     {
+        fillKind = 0;
         try
         {
             IWorldAccessor world = byEntity?.World;
-            ItemStack stack = itemslot?.Itemstack;
-            if (world == null || world.Side != EnumAppSide.Server || stack == null || pos == null || stack.StackSize != 1 || !NeedsApi.ThirstOn(world)) return;
-            if (__instance.GetCurrentLitres(stack) <= __state) return;
+            if (world == null || world.Side != EnumAppSide.Server || pos == null || !NeedsApi.ThirstOn(world)) return;
             Block fluid = world.BlockAccessor.GetBlock(pos, BlockLayersAccess.Fluid);
             if (fluid == null || fluid.LiquidCode != "water" && fluid.LiquidCode != "saltwater") return;
             WorldLayout layout = null;
             try { layout = BackroomsWorld.IsBackroomsClimate(world.Config) ? BackroomsWorld.CreateLayout(world) : null; }
             catch (Exception) { /* plain water */ }
-            WaterKind kind = WaterClass.Of(world, layout, fluid, pos);
-            int was = __state > 0 ? stack.Attributes.GetInt(ClassKey, 0) : 0;
-            int now = Rank(kind) > Rank((WaterKind)was) ? (int)kind : was;
-            if (now == 0 || now == (int)WaterKind.Clean) stack.Attributes.RemoveAttribute(ClassKey);
-            else stack.Attributes.SetInt(ClassKey, now);
-            itemslot.MarkDirty();
+            fillKind = (int)WaterClass.Of(world, layout, fluid, pos) + 1;
         }
-        catch (Exception e) { byEntity?.World?.Logger.Warning("[backrooms] vanilla drinks: could not record the water class ({0})", e.Message); }
+        catch (Exception e) { byEntity?.World?.Logger.Warning("[backrooms] vanilla drinks: could not read the water class ({0})", e.Message); }
+    }
+
+    public static void FillFinalizer() => fillKind = 0;
+
+    /// <summary>What the content of a container is, remembered with its water's class when it has one.</summary>
+    public static void GetContentPostfix(ItemStack containerStack, ItemStack __result)
+    {
+        try
+        {
+            if (__result == null || containerStack?.Attributes == null || !__result.Collectible.Code.Path.StartsWith("waterportion")) return;
+            int cls = containerStack.Attributes.GetInt(ClassKey, 0);
+            if (cls != 0) sourceClass.AddOrUpdate(__result, cls);
+        }
+        catch (Exception) { }
+    }
+
+    /// <summary>The class of the water a container gives up (it follows the stack that comes out); an emptied container forgets its class.</summary>
+    public static void TakePrefix(ItemStack containerStack, out int __state) => __state = containerStack?.Attributes?.GetInt(ClassKey, 0) ?? 0;
+
+    public static void TakePostfix(BlockLiquidContainerBase __instance, ItemStack containerStack, int __state, ItemStack __result)
+    {
+        try
+        {
+            if (__result != null && __state != 0 && __result.Collectible.Code.Path.StartsWith("waterportion")) sourceClass.AddOrUpdate(__result, __state);
+            if (__state != 0 && __instance.GetContent(containerStack) == null) containerStack.Attributes.RemoveAttribute(ClassKey);
+        }
+        catch (Exception) { }
+    }
+
+    /// <summary>The litres a container held before water was put in.</summary>
+    public static void PutPrefix(BlockLiquidContainerBase __instance, ItemStack containerStack, out float __state)
+    {
+        __state = -1;
+        try { if (containerStack != null) __state = __instance.GetCurrentLitres(containerStack); } catch (Exception) { }
+    }
+
+    /// <summary>Water put into a container (filled from a block, poured from another container, one of a stack or alone) gives the container
+    /// the water's class: the worse of it and what was already in there. Water of no known class (a pour from a clean container) changes nothing.</summary>
+    public static void PutPostfix(BlockLiquidContainerBase __instance, ItemStack containerStack, ItemStack liquidStack, int __result, float __state)
+    {
+        try
+        {
+            if (__result <= 0 || containerStack == null) return;
+            IWorldAccessor world = WorldOf(__instance);
+            if (world == null || world.Side != EnumAppSide.Server || !NeedsApi.ThirstOn(world)) return;
+            int src = fillKind - 1;
+            if (src < 0)
+            {
+                if (liquidStack == null || !sourceClass.TryGetValue(liquidStack, out object boxed)) return;
+                src = (int)boxed;
+            }
+            int was = __state > 0 ? containerStack.Attributes.GetInt(ClassKey, 0) : 0;
+            int now = Rank((WaterKind)src) > Rank((WaterKind)was) ? src : was;
+            if (now == 0 || now == (int)WaterKind.Clean) containerStack.Attributes.RemoveAttribute(ClassKey);
+            else containerStack.Attributes.SetInt(ClassKey, now);
+        }
+        catch (Exception e) { WorldOf(__instance)?.Logger.Warning("[backrooms] vanilla drinks: could not record the water class ({0})", e.Message); }
     }
 
     /// <summary>What a container held before the sip: the liquid's code, the litres, and the class its water was filled as.</summary>

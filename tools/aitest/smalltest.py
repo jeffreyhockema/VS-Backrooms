@@ -7,6 +7,7 @@ Starts a dedicated server on a fresh world (layout version --layout, default the
 - Level 8's ore round some spots (`/backrooms smalltest ore`): borax in a version 16 world, none (vanilla's only) in a version 15 one;
   and the saltpeter crust on its caves' rock in a version 18 world, none in or over its cave band before (vanilla's lies far under it);
   and bauxite rock, ilmenite and chromite in its cave band in a version 19 world, none there before (vanilla's lie far under it);
+- the water class carried between a bucket, jug and bowls and onto a bowl split off a stack (`/backrooms smalltest pour`);
 - a bowl or jug of each vanilla liquid drunk through the game's own code by a straw dummy (`/backrooms smalltest sip`).
 """
 import argparse
@@ -107,6 +108,11 @@ def main():
             if line and "Dummy #" in line:
                 break
             time.sleep(4)
+        # The water class follows the water between containers (a bucket into a bowl, mixing takes the worse, a bowl split off a stack)
+        line = ask(srv, "/backrooms smalltest pour", r"smalltest pour:|No such|needs |thirst is off", 30)
+        print((line or "no answer for pour").split("] ", 1)[-1])
+        if not line or "ALL OK" not in line:
+            fails.append("pour: the water class did not follow the water: " + (line or "no answer"))
         for liquid in () if a.only_faceling else ("waterportion", "juiceportion-apple", "milkportion", "ciderportion-apple", "ciderportion-mead", "spiritportion-mead",
                        "vinegarportion", "honeyportion", "boilingwaterportion", "saltwaterportion"):
             for container in ("bowl-blue-fired", "jug-blue-fired"):
