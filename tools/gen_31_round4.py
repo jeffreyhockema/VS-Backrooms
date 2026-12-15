@@ -1844,3 +1844,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import l31_tidy
+    l31_tidy.tidy()
