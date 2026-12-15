@@ -3,7 +3,7 @@ steps:
   - expect_no_startup_issues: ""
   - bot: closeguis
   - bot: hud off
-  - cmd: /time set noon
+  - cmd: /time set lunch
   - cmd: /backrooms director off
   - cmd: /backrooms goto 0
   - bot: wait 4000

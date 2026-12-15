@@ -132,6 +132,7 @@ public class ShotBotSystem : ModSystem, IRenderer
     int[] holdKeys = Array.Empty<int>();
     bool? holdImmersive;
     DateTime useUntil = DateTime.MinValue;   // `use`: the right mouse button is held until then
+    string useSeen = "None";                 // `use`: the hand interaction the player was in while it was held (None: the click did nothing)
 
     // cmdseq: the chat lines still to send and when the next one is due (PumpBurst sends them every frame)
     System.Collections.Generic.Queue<string> burst = new System.Collections.Generic.Queue<string>();
@@ -155,6 +156,8 @@ public class ShotBotSystem : ModSystem, IRenderer
         {
             // the real input path: the game's own in-world mouse state, which its interaction code reads every frame
             capi.Input.InWorldMouseButton.Right = now < useUntil;
+            var handUse = capi.World.Player?.Entity?.Controls.HandUse ?? EnumHandInteract.None;
+            if (handUse != EnumHandInteract.None) useSeen = handUse.ToString();
             if (now >= useUntil) useUntil = DateTime.MinValue;
         }
         if (holdKeys.Length == 0) return;
@@ -693,10 +696,11 @@ public class ShotBotSystem : ModSystem, IRenderer
                 holdUntil = DateTime.UtcNow.AddMilliseconds(ms);
                 holdKeys = keys.Length > 0 ? keys : new[] { -1 };   // (-1: so Hold runs and restores the setting when the time is up)
                 useUntil = holdUntil;
+                useSeen = "None";
                 Log("use " + ms + " ms, keys " + string.Join(",", p.Skip(2)) + ", holding " + Stack() + ", crosshair " + Cross());
                 Wait(ms + 400);
                 // (the button is already up by now; the stack is read late so a use that takes a tick to land shows)
-                WaitFor("use done", () => DateTime.UtcNow > useUntil.AddMilliseconds(300), ms + 5000, () => Log("use done, holding " + Stack() + ", crosshair " + Cross()));
+                WaitFor("use done", () => DateTime.UtcNow > useUntil.AddMilliseconds(300), ms + 5000, () => Log("use done, holding " + Stack() + ", crosshair " + Cross() + ", hand interaction while held: " + useSeen));
                 break;
             }
             case "drop":

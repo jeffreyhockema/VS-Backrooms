@@ -4,7 +4,7 @@ steps:
   - server: /debug logticks 30
   - bot: closeguis
   - bot: hud off
-  - cmd: /time set noon
+  - cmd: /time set lunch
   - cmd: /gamemode creative
   - cmd: /backrooms goto 3
   - bot: wait 4000

@@ -311,6 +311,7 @@ public class SearchSystem : ModSystem
             return;
         }
         rummaging[player.PlayerUID] = (pos.Copy(), sapi.World.ElapsedMilliseconds, HealthOf(player.Entity));
+        sapi.Logger.Debug("[backrooms] searching: {0} began on {1} at {2}", player.PlayerName, block.Code, pos);
     }
 
     /// <summary>Server, each step of the hold: false once the player has been hurt (it ends).</summary>
@@ -328,17 +329,20 @@ public class SearchSystem : ModSystem
 
     internal void Cancelled(IPlayer player)
     {
-        if (player != null) rummaging.Remove(player.PlayerUID);
+        if (player != null && rummaging.Remove(player.PlayerUID)) sapi?.Logger.Debug("[backrooms] searching: {0} let go early", player.PlayerName);
     }
 
     /// <summary>Server, on the player letting go: if they held it the whole time and were not hurt, the rummage is done.</summary>
     internal void Finished(IServerPlayer player, BlockPos pos, float secondsUsed)
     {
         if (!rummaging.Remove(player.PlayerUID, out var began)) return;
-        if (secondsUsed < Seconds - 0.1f || sapi.World.ElapsedMilliseconds - began.StartMs < (long)(Seconds * 1000) - LagSlackMs) return;
-        if (!began.Pos.Equals(pos) || HealthOf(player.Entity) < began.Health - 0.01f) return;
-        // (Searching a claimed prop is using it)
-        if (!sapi.World.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use)) return;
+        long heldMs = sapi.World.ElapsedMilliseconds - began.StartMs;
+        string why = secondsUsed < Seconds - 0.1f || heldMs < (long)(Seconds * 1000) - LagSlackMs ? "let go too soon"
+            : !began.Pos.Equals(pos) ? "moved to another block" : HealthOf(player.Entity) < began.Health - 0.01f ? "hurt"
+            // (Searching a claimed prop is using it)
+            : !sapi.World.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use) ? "claimed" : null;
+        sapi.Logger.Debug("[backrooms] searching: {0} let go after {1:0.00} s ({2} ms on the server): {3}", player.PlayerName, secondsUsed, heldMs, why ?? "searched");
+        if (why != null) return;
         Outcome outcome = Search(pos, player.Entity, player, stack => player.InventoryManager.TryGiveItemstack(stack, slotNotifyEffect: true));
         switch (outcome)
         {
