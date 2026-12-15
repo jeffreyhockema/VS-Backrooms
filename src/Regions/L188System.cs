@@ -321,7 +321,7 @@ public class L188System : ModSystem
         var (lx, lz) = WorldLayout.L188RoomTile(wing, k, false, 0, 0);
         var lamp = new BlockPos(layout.L188BuildX0 + lx, Floor + 4 * storey + 1, layout.L188BuildZ0 + lz);
         string lampPath = ba.GetBlock(lamp).Code?.Path;
-        if (lampPath != null && lampPath.StartsWith("l188-nightstand-"))
+        if (lampPath != null && lampPath.StartsWith("l188-nightstand"))
         {
             bool on = state is WState.Glow or WState.Lit or WState.Figure or WState.Beckon;
             string next = on ? lampPath.Replace("-off-", "-on-") : lampPath.Replace("-on-", "-off-");

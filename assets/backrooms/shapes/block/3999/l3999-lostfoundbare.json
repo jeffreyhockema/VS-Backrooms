@@ -1,0 +1,256 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"black": "backrooms:block/3999/black",
+		"bluebin": "backrooms:block/3999/bluebin",
+		"darksteel": "backrooms:block/3999/darksteel",
+		"lostfound": "backrooms:block/3999/lostfound"
+	},
+	"elements": [
+		{
+			"name": "Bin",
+			"from": [
+				2,
+				0,
+				3
+			],
+			"to": [
+				14,
+				13,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#lostfound",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bluebin",
+					"uv": [
+						0,
+						0,
+						10,
+						13
+					]
+				},
+				"south": {
+					"texture": "#bluebin",
+					"uv": [
+						0,
+						0,
+						12,
+						13
+					]
+				},
+				"west": {
+					"texture": "#bluebin",
+					"uv": [
+						0,
+						0,
+						10,
+						13
+					]
+				},
+				"down": {
+					"texture": "#bluebin",
+					"uv": [
+						0,
+						0,
+						12,
+						10
+					]
+				}
+			}
+		},
+		{
+			"name": "Inside",
+			"from": [
+				2.5,
+				12,
+				3.5
+			],
+			"to": [
+				13.5,
+				12.5,
+				12.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#black",
+					"uv": [
+						0,
+						0,
+						11.0,
+						9.0
+					]
+				}
+			}
+		},
+		{
+			"name": "LidOpen",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				0,
+				0,
+				0
+			],
+			"faces": {},
+			"rotationOrigin": [
+				8.0,
+				14.0,
+				13.4
+			],
+			"rotationX": 108,
+			"children": [
+				{
+					"name": "Lid",
+					"from": [
+						1.6,
+						13,
+						2.6
+					],
+					"to": [
+						14.4,
+						14,
+						13.4
+					],
+					"faces": {
+						"north": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								12.8,
+								1
+							]
+						},
+						"east": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								10.8,
+								1
+							]
+						},
+						"south": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								12.8,
+								1
+							]
+						},
+						"west": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								10.8,
+								1
+							]
+						},
+						"up": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								12.8,
+								10.8
+							]
+						},
+						"down": {
+							"texture": "#bluebin",
+							"uv": [
+								0,
+								0,
+								12.8,
+								10.8
+							]
+						}
+					}
+				},
+				{
+					"name": "Flap",
+					"from": [
+						4,
+						14,
+						4
+					],
+					"to": [
+						12,
+						14.4,
+						8
+					],
+					"faces": {
+						"north": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								8,
+								0.5
+							]
+						},
+						"east": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								4,
+								0.5
+							]
+						},
+						"south": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								8,
+								0.5
+							]
+						},
+						"west": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								4,
+								0.5
+							]
+						},
+						"up": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								8,
+								4
+							]
+						},
+						"down": {
+							"texture": "#darksteel",
+							"uv": [
+								0,
+								0,
+								8,
+								4
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

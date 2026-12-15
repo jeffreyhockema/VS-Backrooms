@@ -1,0 +1,518 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"oak": "backrooms:block/188/oak",
+		"robe": "backrooms:block/188/robe",
+		"wall-room": "backrooms:block/188/wall-room"
+	},
+	"elements": [
+		{
+			"name": "Plinth",
+			"from": [
+				1,
+				0,
+				8
+			],
+			"to": [
+				15,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8,
+						1
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8,
+						1
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						14,
+						8
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						14,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "SideL",
+			"from": [
+				14,
+				1,
+				7.6
+			],
+			"to": [
+				15.4,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						15
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8.4,
+						15
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						15
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8.4,
+						15
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						8.4
+					]
+				}
+			}
+		},
+		{
+			"name": "SideR",
+			"from": [
+				0.6,
+				1,
+				7.6
+			],
+			"to": [
+				2,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						15
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8.4,
+						15
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						15
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						8.4,
+						15
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						1.4,
+						8.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Back",
+			"from": [
+				2,
+				1,
+				15.4
+			],
+			"to": [
+				14,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#wall-room",
+					"uv": [
+						0,
+						0,
+						12,
+						15
+					]
+				}
+			}
+		},
+		{
+			"name": "Floor",
+			"from": [
+				2,
+				1,
+				8
+			],
+			"to": [
+				14,
+				1.6,
+				15.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						12,
+						0.6
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						7.4,
+						0.6
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						12,
+						0.6
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						7.4,
+						0.6
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						12,
+						7.4
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						0,
+						0,
+						12,
+						7.4
+					]
+				}
+			}
+		},
+		{
+			"name": "RobeHeap",
+			"from": [
+				3.0,
+				1.6,
+				9.2
+			],
+			"to": [
+				10.5,
+				2.8,
+				14.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						7.5,
+						1.2
+					]
+				},
+				"east": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					]
+				},
+				"south": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						7.5,
+						1.2
+					]
+				},
+				"west": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					]
+				},
+				"up": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						7.5,
+						5.4
+					]
+				},
+				"down": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						7.5,
+						5.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				6.75,
+				2.2,
+				11.9
+			],
+			"rotationY": 9
+		},
+		{
+			"name": "RobeFold",
+			"from": [
+				4.2,
+				2.8,
+				10.0
+			],
+			"to": [
+				8.6,
+				3.8,
+				13.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						4.4,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.4,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						4.4,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.4,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						4.4,
+						3.4
+					]
+				},
+				"down": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						4.4,
+						3.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				6.4,
+				3.3,
+				11.7
+			],
+			"rotationY": -14
+		},
+		{
+			"name": "RobeSleeve",
+			"from": [
+				9.5,
+				1.6,
+				9.4
+			],
+			"to": [
+				12.5,
+				2.3,
+				10.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.0,
+						0.7
+					]
+				},
+				"east": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						1.2,
+						0.7
+					]
+				},
+				"south": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.0,
+						0.7
+					]
+				},
+				"west": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						1.2,
+						0.7
+					]
+				},
+				"up": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.0,
+						1.2
+					]
+				},
+				"down": {
+					"texture": "#robe",
+					"uv": [
+						0,
+						0,
+						3.0,
+						1.2
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.0,
+				1.95,
+				10.0
+			],
+			"rotationY": 31
+		}
+	]
+}
