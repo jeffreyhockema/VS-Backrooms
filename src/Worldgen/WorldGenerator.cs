@@ -1031,6 +1031,9 @@ public sealed partial class WorldGenerator
             {
                 Tile t = tiles[WorldLayout.TileIndex(lx, lz)];
                 if (t.Kind == TileKind.Pit && t.Level == 0) LineShaft(chunks, tiles, lx, lz);
+                // (Layout version 20) a shaft across the chunk's border: its wall on this side is lined from here
+                else if (layout.Version >= 20 && t.Level == 0 && t.Kind != TileKind.Pit && (lx == 0 || lz == 0 || lx == chunkSize - 1 || lz == chunkSize - 1))
+                    LineAcrossBorder(chunks, request.ChunkX * chunkSize + lx, request.ChunkZ * chunkSize + lz, lx, lz);
             }
         }
 
@@ -2227,6 +2230,24 @@ public sealed partial class WorldGenerator
             if (nx < 0 || nz < 0 || nx >= chunkSize || nz >= chunkSize) continue;
             if (tiles[WorldLayout.TileIndex(nx, nz)].Kind == TileKind.Pit) continue;
             for (int y = bottom + 1; y < Geometry.FloorY; y++) SetBlock(chunks, nx, y, nz, floorIds[(int)FloorKind.Carpet]);
+        }
+    }
+
+    /// <summary>
+    /// (Layout version 20) The wall of a shaft that lies in the next chunk: the layout is a pure function of position, so this chunk
+    /// asks it about the tile across the border and lines its own column the way <see cref="LineShaft"/> lines the ones inside.
+    /// </summary>
+    private void LineAcrossBorder(IServerChunk[] chunks, int gx, int gz, int lx, int lz)
+    {
+        foreach ((int dx, int dz) in Neighbours4)
+        {
+            int nx = lx + dx, nz = lz + dz;
+            if (nx >= 0 && nz >= 0 && nx < chunkSize && nz < chunkSize) continue;
+            Tile across = layout.TileAt(gx + dx, gz + dz);
+            if (across.Kind != TileKind.Pit || across.Level != 0) continue;
+            int bottom = Geometry.FloorY - WorldGeometry.ShaftDepth;
+            for (int y = bottom + 1; y < Geometry.FloorY; y++) SetBlock(chunks, lx, y, lz, floorIds[(int)FloorKind.Carpet]);
+            return;
         }
     }
 
