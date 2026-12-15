@@ -54,9 +54,11 @@ public sealed class WorldLighting
 
     /// <summary>
     /// Cells wanted lately, by position and band (a city cell is lit over a lower band than its neighbours, and so on).
-    /// A cell worked out here holds its block ids too, some 300 KB at 40 blocks high, hence the modest number.
+    /// A cell worked out here holds its block ids too, some 200 KB at 40 blocks high, hence the modest number. A column
+    /// is lit from its eight neighbours and the cells go out first in, first out: at 64, 60 to 70% of the cells worked
+    /// out for Level 8 were ones the cache had already held and let go (measured 0.707.5); 192 is some 40 MB.
     /// </summary>
-    private const int CellCacheSize = 64;
+    private const int CellCacheSize = 192;
     private readonly Dictionary<(int, int, int), CellLight> cellCache = new();
     private readonly Queue<(int, int, int)> cellOrder = new();
 
