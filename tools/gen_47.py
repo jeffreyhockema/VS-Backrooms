@@ -846,6 +846,7 @@ def block_lang():
         ("block-l47-roof-*", "Slate Roof"), ("block-l47-bookcase-*", "The Order's Shelves"),
         ("blockdesc-l47-bookcase-*", "Old books in no language you know, scrolls tied with red cord, jars of something pale, a snake's skull, very large, polished by handling."),
         ("block-l47-fire-*", "Hearth Fire"), ("blockdesc-l47-fire-*", "Somebody keeps it fed. You never see them do it."),
+        ("block-l47-firecold", "Cold Fire Ring"),
         ("block-l47-mantel-*", "Mantel"), ("block-l47-table-*", "Trestle Table"), ("block-l47-bench-*", "Bench"),
         ("block-l47-tapestry-*", "The Order's Tapestry"),
         ("blockdesc-l47-tapestry-*", "A red serpent coiled round a dark world, its tail in its mouth. The Order call it the World Snake, and say the Great Old Adder is a scale of it."),
