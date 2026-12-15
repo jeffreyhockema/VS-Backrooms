@@ -262,12 +262,12 @@ def prepare_client_data(data):
     for k in MUTED:
         ints[k] = 0
     if os.environ.get("BACKROOMS_RIG_SOUND"):
-        # sounds that must really play (Closed Captions captions only what is playing): every level on, the master at this
-        # percentage, never above 1 (the user asked: the rig plays beside their own work, sounds and music at 1 % at most),
+        # sounds that must really play (Closed Captions captions only what is playing): every level on, the master at
+        # 1 % whatever the value (the user asked: the rig plays beside their own work, sounds and music at 1 % at most),
         # and the music at 1 % of that
         for k in MUTED:
             ints[k] = 100
-        ints["masterSoundLevel"] = max(1, min(1, int(os.environ["BACKROOMS_RIG_SOUND"])))
+        ints["masterSoundLevel"] = 1
         ints["musicLevel"] = 1
     if os.environ.get("BACKROOMS_RIG_UNCAPPED"):
         # frame-rate measurements (shotbot's `fps`): a vsync or fps cap hides the cost of a level behind the cap
