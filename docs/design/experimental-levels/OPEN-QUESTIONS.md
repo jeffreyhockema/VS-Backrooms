@@ -76,8 +76,8 @@ the 0.700 release except where marked.
 - New entrances appearing in old worlds' unexplored chunks: accepted (2026-11-13); a line in DEVELOPING.md "Keeping saves working".
 - Level 36 gate boards baked in pre-pre.11 tester worlds: accepted; the HUD and chat are authoritative; a changelog line.
 - Container water class: single containers filled from a block carry the class since the 2026-11 review; poured water and bowls filled from a stack stay clean (documented in `docs/design/needs/decisions.md`).
-- Spanish handbook index pages: **retranslate** the level and ways pages plus the marker-bearing bridge keys from the current English, with a langcheck test that fails on a page key whose Spanish text lacks the discovery markers. Main has the same problem; the fix carries to the 0.700 merge.
-- BALANCE.md gets rows for Levels 14 and 47 (class, danger, solitude, the Hunter, the Adder and the Shucks); done from code, not measured.
+- Spanish handbook index pages: **retranslate** the level and ways pages plus the marker-bearing bridge keys from the current English, with a langcheck test that fails on a page key whose Spanish text lacks the discovery markers. Main has the same problem; the fix carries to the 0.700 merge. (Done: the 0.701.0 changelog says the Spanish pages are retranslated and a check fails on a lost marker; status 2026-12-15.)
+- BALANCE.md gets rows for Levels 14 and 47 (class, danger, solitude, the Hunter, the Adder and the Shucks); done from code, not measured. (Done: the rows are in BALANCE.md; status 2026-12-15.)
 - Infinite IKEA: not for this mod; the mod page's "added soon" line gets a reply.
 
 ## To do (from the decisions above)

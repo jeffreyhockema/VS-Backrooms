@@ -1,6 +1,6 @@
 # The balance spec for Backrooms: Survival Story.
 #
-# STATUS: proposed, awaiting the user's approval. Nothing here is tuned: it records the intent where the user has decided
+# STATUS: approved by the user 2026-12-15. Nothing here is tuned: it records the intent where the user has decided
 # and today's measurements where nobody has, so the gate can notice a number that moved without anyone meaning it.
 #
 # Read with: docs/design/progression/decisions.md (5, 8, 14, 20, 21), progression/revision.md, entity-ai-overhaul/decisions.md
@@ -22,7 +22,7 @@
 # re-measured once over 100 hours before it fails.
 # Armour: `hit` is the mean damage of one blow to a 15 health player after the set; `blows` the mean blows to kill.
 
-status: "proposed, awaiting the user's approval"
+status: "approved by the user 2026-12-15"
 spec_version: 1
 measured_on: "2026-10-26"
 measured_build: "branch testing, commit fd61c55, layout version 12, seed 12345"

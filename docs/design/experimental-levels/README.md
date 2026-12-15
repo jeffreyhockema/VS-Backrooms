@@ -16,7 +16,7 @@ out its lore gives wherever the lore names a level this mod has (`LINKS.md`; the
 lists them), and the rest are rumours in its notes. They have entities, loot, notes and handbook pages, and the entrances
 exist in Levels 0 to 20 (drawn by `WorldLayout.ExpLinks.cs`; `BACKROOMS_NO_EXP_ENTRANCES=1` leaves them out to prove the
 released levels' own grids unchanged). The cheats menu (F7) and `/backrooms goto 73|basement|52|31|120|36|15|23|14|47`
-still take you straight there. The questions that are still open for the user are collected in `OPEN-QUESTIONS.md`.
+still take you straight there. The user's answers to the questions are in `OPEN-QUESTIONS.md` (all decided 2026-11-14; D14 not built).
 
 This branch is **meant to merge into `main`**: the merge is the next release (0.700.0, "ten new levels"), and `main`'s next
 layout bump must be 17 (see below). Each level is its own commit after the shared scaffolding commit, so one can be

@@ -83,11 +83,13 @@ is missing). **Nothing has been played in a client.**
   departure waypoint says "Level 974", and a thin spot meant for the original arrival is not placed until someone
   really arrives there. Fixing either needs a change to the shared `Go` (coordinator).
 
-**Still to do:**
-- Assets (asset agent).
-- Then: render a house, put Kitty down headless, and play-test the gift in a client.
-- After the shared generators run, check that the salvage drops reach toy boxes, suitcases and backpacks.
-- The handbook (phase 3).
+**Still to do** (status 2026-12-15: Kitty's House has shipped; CHANGELOG 0.707.3 fixed its trap after a death):
+- Assets (asset agent): done, the house and Kitty are in the released mod.
+- Then: render a house, put Kitty down headless, and play-test the gift in a client. Partly done: 0.707.3 added `/backrooms smalltest kittyspawn` and the client rig scenario `kittyspawn.yaml`; a client play-test of the gift is not recorded in CHANGELOG.md.
+- After the shared generators run, check that the salvage drops reach toy boxes, suitcases and backpacks. Done: the 0.513 entry says Kitty's furniture and plush heaps give what is in them.
+- The handbook (phase 3): not confirmed in CHANGELOG.md; left open.
+
+Still open (not changed by the shipped work): the detour and `Go` limitation and the Internet hint in the deviations above.
 
 Reserved ranges used (from `Tiles.cs`): `WallPattern` 144–148, `FloorKind` 164–166, `Overheads` 80, `Unders` 90,
 `Props` 440–456; salts 0x1801, 0x1810–0x1811, 0x18C1.

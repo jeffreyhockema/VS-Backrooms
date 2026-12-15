@@ -526,7 +526,7 @@ Tiers: A must, B should, C nice. Ticks: `[done]`, `[partly: ...]`, `[skipped: wh
 38. (C) [done: roof lights in the frame over the streets and food courts (not the claim hall)] Skylights in the claim hall.
 
 **4. Lore**
-39. (B) [skipped: round 3's question 3 is still open] "MEETING PLACE n OF 47" placard at the marker (round 3's question 3; lore phrasing only).
+39. (B) [done as D7 (6173d7ae), 2026-11-14: decided in OPEN-QUESTIONS.md] "MEETING PLACE n OF 47" placard at the marker (round 3's question 3; lore phrasing only).
 40. (B) [partly: the chalk cross in one bridge in four; no sleeping bag] Wanderer touches: taped notes and chalk on the bridge walls ("do not board"), a sleeping bag under a seat row.
 41. (C) [done (22)] The clocks with no hands as a real wall clock with a bezel (22).
 

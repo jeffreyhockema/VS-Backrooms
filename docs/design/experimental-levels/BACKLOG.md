@@ -12,11 +12,11 @@ rest wait here. Tick a level off (move it to "Built") when its commit lands.
 | Level 52 "School Halls" | 23 | 1 |
 | Level 31 "Roller Rink" | 24 | 2 |
 | Level 120 "Server Room" (Wikidot "Broken Servos") | 26 | 2 |
-| Level 36 "Airport" (scaffolded; detail pass to come) | 25 | 3 |
-| Level 15 "Futuristic Halls" (scaffolded; detail pass to come) | 27 | 3 |
-| Level 23 "Petrified Garden" (scaffolded; detail pass to come) | 28 | 3 |
-| Level 14 "The Hospital" (Fandom; scaffolded, builder to come) | 29 | 4 |
-| Level 47 "The Adderwood" (Wikidot; scaffolded, builder to come) | 30 | 4 |
+| Level 36 "Airport" (shipped in 0.701.0 but locked: not reachable in play, see README) | 25 | 3 |
+| Level 15 "Futuristic Halls" (shipped in 0.701.0) | 27 | 3 |
+| Level 23 "Petrified Garden" (shipped in 0.701.0) | 28 | 3 |
+| Level 14 "The Hospital" (Fandom; shipped in 0.701.0) | 29 | 4 |
+| Level 47 "The Adderwood" (Wikidot; shipped in 0.701.0) | 30 | 4 |
 
 ## Dropped
 
