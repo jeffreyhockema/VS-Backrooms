@@ -1,0 +1,1422 @@
+[
+	{
+		"op": "addmerge",
+		"path": "/soundMap",
+		"file": "closedcaptions:config/matchconfig.json",
+		"value": [
+			{
+				"group": "backrooms:sounds/ambient/*",
+				"defaultKey": "backrooms:cc-something",
+				"mappings": [
+					{
+						"match": "backrooms:sounds/ambient/120/boot.ogg",
+						"captionKey": "backrooms:cc-a-machine-booting-up",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/fanspin.ogg",
+						"captionKey": "backrooms:cc-a-fan-spinning",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/farstatic.ogg",
+						"captionKey": "backrooms:cc-distant-static",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/hallway.ogg",
+						"captionKey": "backrooms:cc-a-hollow-hum",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/hdd*",
+						"captionKey": "backrooms:cc-a-drive-grinding",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/relay.ogg",
+						"captionKey": "backrooms:cc-a-relay-clicking",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/serverhum.ogg",
+						"captionKey": "backrooms:cc-machinery-humming",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/trip.ogg",
+						"captionKey": "backrooms:cc-a-breaker-tripping",
+						"tags": "machinery,danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/voidtone.ogg",
+						"captionKey": "backrooms:cc-a-low-droning-tone",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/120/window.ogg",
+						"captionKey": "backrooms:cc-a-window-rattling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/air.ogg",
+						"captionKey": "backrooms:cc-air-venting",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/beeps.ogg",
+						"captionKey": "backrooms:cc-a-monitor-beeping",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/buzz.ogg",
+						"captionKey": "backrooms:cc-electric-buzzing",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/chime.ogg",
+						"captionKey": "backrooms:cc-a-soft-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/clatter.ogg",
+						"captionKey": "backrooms:cc-metal-clattering",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/contam.ogg",
+						"captionKey": "backrooms:cc-a-warning-tone",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/creak.ogg",
+						"captionKey": "backrooms:cc-creaking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/door.ogg",
+						"captionKey": "backrooms:cc-a-door-banging",
+						"tags": "block"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/dread.ogg",
+						"captionKey": "backrooms:cc-a-low-uneasy-drone",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/gurney.ogg",
+						"captionKey": "backrooms:cc-a-gurney-rolling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/heartbeat.ogg",
+						"captionKey": "backrooms:cc-a-heartbeat",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/latch.ogg",
+						"captionKey": "backrooms:cc-a-latch-clicking",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/monitor.ogg",
+						"captionKey": "backrooms:cc-a-monitor-humming",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/spark.ogg",
+						"captionKey": "backrooms:cc-electric-sparks",
+						"tags": "machinery,danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/steps*",
+						"captionKey": "backrooms:cc-footsteps",
+						"tags": "walk"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/torture.ogg",
+						"captionKey": "backrooms:cc-a-distant-scream",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/ward.ogg",
+						"captionKey": "backrooms:cc-distant-murmuring",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/14/whisper*",
+						"captionKey": "backrooms:cc-whispering",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/15/airhandler.ogg",
+						"captionKey": "backrooms:cc-air-rushing-through-ducts",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/15/beep*",
+						"captionKey": "backrooms:cc-beeping",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/15/heartbeat.ogg",
+						"captionKey": "backrooms:cc-a-heartbeat",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/15/hum.ogg",
+						"captionKey": "backrooms:cc-machinery-humming",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/15/machine.ogg",
+						"captionKey": "backrooms:cc-a-machine-whirring",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/188/corridor.ogg",
+						"captionKey": "backrooms:cc-a-hollow-echo",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/188/courtyard.ogg",
+						"captionKey": "backrooms:cc-distant-outdoor-sounds",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/188/pipe.ogg",
+						"captionKey": "backrooms:cc-pipes-knocking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/23/sentryscream.ogg",
+						"captionKey": "backrooms:cc-a-distant-scream",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/23/sorry*",
+						"captionKey": "backrooms:cc-a-voice-saying-sorry",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/23/woodgroan.ogg",
+						"captionKey": "backrooms:cc-wood-groaning",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/31/cctv.ogg",
+						"captionKey": "backrooms:cc-electronic-whirring",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/31/doorpop.ogg",
+						"captionKey": "backrooms:cc-a-door-popping-open",
+						"tags": "block"
+					},
+					{
+						"match": "backrooms:sounds/ambient/31/rinkmusic.ogg",
+						"captionKey": "backrooms:cc-music-playing",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/31/skates.ogg",
+						"captionKey": "backrooms:cc-skates-scraping-on-ice",
+						"tags": "walk"
+					},
+					{
+						"match": "backrooms:sounds/ambient/36/belt.ogg",
+						"captionKey": "backrooms:cc-a-conveyor-belt-moving",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/36/cabin.ogg",
+						"captionKey": "backrooms:cc-cabin-noise",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/36/hum.ogg",
+						"captionKey": "backrooms:cc-machinery-humming",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/36/service.ogg",
+						"captionKey": "backrooms:cc-a-service-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/36/static.ogg",
+						"captionKey": "backrooms:cc-static",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/blackout.ogg",
+						"captionKey": "backrooms:cc-power-cutting-out",
+						"tags": "machinery,danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/glitch.ogg",
+						"captionKey": "backrooms:cc-electronic-glitching",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/music-*",
+						"captionKey": "backrooms:cc-music-playing",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/natatorium.ogg",
+						"captionKey": "backrooms:cc-echoing-water",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/neonhum.ogg",
+						"captionKey": "backrooms:cc-neon-buzzing",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/3999/windmill.ogg",
+						"captionKey": "backrooms:cc-a-windmill-creaking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/branchsnap*",
+						"captionKey": "backrooms:cc-a-branch-snapping",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/chant.ogg",
+						"captionKey": "backrooms:cc-distant-chanting",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/crow*",
+						"captionKey": "backrooms:cc-a-crow-cawing",
+						"tags": "animal"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/murmur*",
+						"captionKey": "backrooms:cc-murmuring-voices",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/raven*",
+						"captionKey": "backrooms:cc-a-raven-croaking",
+						"tags": "animal"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/shift*",
+						"captionKey": "backrooms:cc-leaves-rustling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/47/woodpecker.ogg",
+						"captionKey": "backrooms:cc-a-woodpecker-tapping",
+						"tags": "animal"
+					},
+					{
+						"match": "backrooms:sounds/ambient/52/bell.ogg",
+						"captionKey": "backrooms:cc-a-bell-tolling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/chime.ogg",
+						"captionKey": "backrooms:cc-a-soft-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/creak*",
+						"captionKey": "backrooms:cc-creaking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/drowsy.ogg",
+						"captionKey": "backrooms:cc-a-drowsy-hum",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/fridge.ogg",
+						"captionKey": "backrooms:cc-a-fridge-humming",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/lightsout.ogg",
+						"captionKey": "backrooms:cc-lights-switching-off",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/lullaby.ogg",
+						"captionKey": "backrooms:cc-a-lullaby-playing",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/lullaby-warped.ogg",
+						"captionKey": "backrooms:cc-a-warped-lullaby-playing",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/974/mail.ogg",
+						"captionKey": "backrooms:cc-mail-dropping-through-a-slot",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/basement/cellar.ogg",
+						"captionKey": "backrooms:cc-a-hollow-cellar-tone",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/basement/cry.ogg",
+						"captionKey": "backrooms:cc-someone-crying",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/basement/lightson.ogg",
+						"captionKey": "backrooms:cc-lights-switching-on",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/chant.ogg",
+						"captionKey": "backrooms:cc-distant-chanting",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/cityhum.ogg",
+						"captionKey": "backrooms:cc-a-distant-city-hum",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/clock.ogg",
+						"captionKey": "backrooms:cc-a-clock-ticking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/bookfall.ogg",
+						"captionKey": "backrooms:cc-a-book-falling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/breaker.ogg",
+						"captionKey": "backrooms:cc-a-breaker-switching",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/chairscrape.ogg",
+						"captionKey": "backrooms:cc-a-chair-scraping",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/crtbuzz.ogg",
+						"captionKey": "backrooms:cc-a-screen-buzzing",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/crton.ogg",
+						"captionKey": "backrooms:cc-a-screen-switching-on",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/crtstatic.ogg",
+						"captionKey": "backrooms:cc-screen-static",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/distortion.ogg",
+						"captionKey": "backrooms:cc-distorted-noise",
+						"tags": "ambience,danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/echostep.ogg",
+						"captionKey": "backrooms:cc-a-footstep-echoing",
+						"tags": "walk"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/pageturn.ogg",
+						"captionKey": "backrooms:cc-a-page-turning",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/roomtone.ogg",
+						"captionKey": "backrooms:cc-quiet-room-tone",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/shelfcrash.ogg",
+						"captionKey": "backrooms:cc-a-shelf-crashing-down",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/shelfcreak.ogg",
+						"captionKey": "backrooms:cc-a-shelf-creaking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/snowwind.ogg",
+						"captionKey": "backrooms:cc-wind-blowing",
+						"tags": "weather"
+					},
+					{
+						"match": "backrooms:sounds/ambient/end/turnaround.ogg",
+						"captionKey": "backrooms:cc-a-sound-behind-you",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/balloonpop.ogg",
+						"captionKey": "backrooms:cc-a-balloon-popping",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/blower.ogg",
+						"captionKey": "backrooms:cc-a-party-blower",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/cballoon-gas.ogg",
+						"captionKey": "backrooms:cc-gas-hissing-from-a-balloon",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/cballoon-sting.ogg",
+						"captionKey": "backrooms:cc-a-sharp-stab-of-sound",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/cheer.ogg",
+						"captionKey": "backrooms:cc-distant-cheering",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/deckwind.ogg",
+						"captionKey": "backrooms:cc-wind-blowing",
+						"tags": "weather"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/funtune*",
+						"captionKey": "backrooms:cc-a-jaunty-tune-playing",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/hostbreath.ogg",
+						"captionKey": "backrooms:cc-heavy-breathing",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/hostupset.ogg",
+						"captionKey": "backrooms:cc-an-upset-voice",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/hostweep.ogg",
+						"captionKey": "backrooms:cc-someone-weeping",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/partydistant.ogg",
+						"captionKey": "backrooms:cc-a-distant-party",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/partyhorn.ogg",
+						"captionKey": "backrooms:cc-a-party-horn",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/popper.ogg",
+						"captionKey": "backrooms:cc-a-party-popper",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/fun/singing.ogg",
+						"captionKey": "backrooms:cc-distant-singing",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/ambient/hub/silence.ogg",
+						"captionKey": "backrooms:cc-something",
+						"flags": "ignore"
+					},
+					{
+						"match": "backrooms:sounds/ambient/hub/thunder*",
+						"captionKey": "backrooms:cc-thunder",
+						"tags": "weather"
+					},
+					{
+						"match": "backrooms:sounds/ambient/hub/wind.ogg",
+						"captionKey": "backrooms:cc-wind-blowing",
+						"tags": "weather"
+					},
+					{
+						"match": "backrooms:sounds/ambient/hum.ogg",
+						"captionKey": "backrooms:cc-electric-humming",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/jazz.ogg",
+						"captionKey": "backrooms:cc-distant-jazz-music",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/pooldrip.ogg",
+						"captionKey": "backrooms:cc-dripping-water",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/poollap.ogg",
+						"captionKey": "backrooms:cc-water-lapping",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/poolroom.ogg",
+						"captionKey": "backrooms:cc-echoing-water",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/ambient/rain.ogg",
+						"captionKey": "backrooms:cc-rain-falling",
+						"tags": "ambience,weather"
+					},
+					{
+						"match": "backrooms:sounds/ambient/run/alarm-far.ogg",
+						"captionKey": "backrooms:cc-a-distant-alarm",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/run/alarm.ogg",
+						"captionKey": "backrooms:cc-an-alarm-blaring",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/run/horde.ogg",
+						"captionKey": "backrooms:cc-many-footsteps-rushing",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/ambient/run/safezone.ogg",
+						"captionKey": "backrooms:cc-a-calm-steady-tone",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/ambient/sirentune-dusk.ogg",
+						"captionKey": "backrooms:cc-a-distant-siren-tune",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/sirentune.ogg",
+						"captionKey": "backrooms:cc-a-distant-siren-tune",
+						"tags": "ambience",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/ambient/steam.ogg",
+						"captionKey": "backrooms:cc-steam-hissing",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/ambient/subway.ogg",
+						"captionKey": "backrooms:cc-a-train-rumbling",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/transformer.ogg",
+						"captionKey": "backrooms:cc-a-transformer-buzzing",
+						"tags": "ambience,machinery"
+					},
+					{
+						"match": "backrooms:sounds/ambient/waves.ogg",
+						"captionKey": "backrooms:cc-waves-lapping",
+						"tags": "ambience,weather"
+					}
+				]
+			},
+			{
+				"group": "backrooms:sounds/creature/*",
+				"defaultKey": "backrooms:cc-something",
+				"mappings": [
+					{
+						"match": "backrooms:sounds/creature/47/adderhiss*",
+						"captionKey": "backrooms:cc-hissing",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/creature/47/adderroar.ogg",
+						"captionKey": "backrooms:cc-a-deep-roar",
+						"tags": "danger,enemy"
+					},
+					{
+						"match": "backrooms:sounds/creature/47/adderslither.ogg",
+						"captionKey": "backrooms:cc-something-large-slithering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/creature/47/adderstrike.ogg",
+						"captionKey": "backrooms:cc-a-sudden-strike",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/creature/47/adderswallow.ogg",
+						"captionKey": "backrooms:cc-a-heavy-gulp",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/creature/47/snakehiss*",
+						"captionKey": "backrooms:cc-hissing",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/creature/974/exhale.ogg",
+						"captionKey": "backrooms:cc-a-slow-exhale",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/creature/974/purr.ogg",
+						"captionKey": "backrooms:cc-low-purring",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/creature/974/rustle*",
+						"captionKey": "backrooms:cc-rustling",
+						"tags": "environment"
+					}
+				]
+			},
+			{
+				"group": "backrooms:sounds/effect/*",
+				"defaultKey": "backrooms:cc-something",
+				"mappings": [
+					{
+						"match": "backrooms:sounds/effect/188/blinddown.ogg",
+						"captionKey": "backrooms:cc-blinds-rattling-down",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/blindup.ogg",
+						"captionKey": "backrooms:cc-blinds-rolling-up",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/grab.ogg",
+						"captionKey": "backrooms:cc-a-sudden-grab",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/hatch.ogg",
+						"captionKey": "backrooms:cc-a-hatch-opening",
+						"tags": "block"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/icedrop.ogg",
+						"captionKey": "backrooms:cc-ice-dropping",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/knock.ogg",
+						"captionKey": "backrooms:cc-knocking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/liftchime.ogg",
+						"captionKey": "backrooms:cc-an-elevator-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/partymuffled.ogg",
+						"captionKey": "backrooms:cc-a-muffled-party",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/recoil.ogg",
+						"captionKey": "backrooms:cc-something-snapping-back",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/taken.ogg",
+						"captionKey": "backrooms:cc-a-sharp-whoosh",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/thump.ogg",
+						"captionKey": "backrooms:cc-a-heavy-thump",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/tvwall.ogg",
+						"captionKey": "backrooms:cc-televisions-buzzing",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/vacuum.ogg",
+						"captionKey": "backrooms:cc-a-vacuum-whirring",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/188/whisper.ogg",
+						"captionKey": "backrooms:cc-whispering",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/boarding.ogg",
+						"captionKey": "backrooms:cc-a-boarding-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/chime*",
+						"captionKey": "backrooms:cc-a-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/clunk.ogg",
+						"captionKey": "backrooms:cc-a-heavy-clunk",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/ding.ogg",
+						"captionKey": "backrooms:cc-a-ding",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/jet*",
+						"captionKey": "backrooms:cc-a-jet-engine-whining",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/pa*",
+						"captionKey": "backrooms:cc-a-garbled-announcement",
+						"tags": "voice",
+						"flags": "directionless"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/pushback.ogg",
+						"captionKey": "backrooms:cc-a-heavy-vehicle-rumbling",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/takeoff.ogg",
+						"captionKey": "backrooms:cc-a-jet-roaring",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/36/touchdown.ogg",
+						"captionKey": "backrooms:cc-a-heavy-landing",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/attract-*",
+						"captionKey": "backrooms:cc-arcade-music",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/chime.ogg",
+						"captionKey": "backrooms:cc-a-chime",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/lose.ogg",
+						"captionKey": "backrooms:cc-a-losing-jingle",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/play.ogg",
+						"captionKey": "backrooms:cc-a-game-starting",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/revolving.ogg",
+						"captionKey": "backrooms:cc-a-revolving-door-turning",
+						"tags": "block"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/taken.ogg",
+						"captionKey": "backrooms:cc-a-sharp-whoosh",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/voice-*",
+						"captionKey": "backrooms:cc-a-voice-from-a-machine",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/walkway.ogg",
+						"captionKey": "backrooms:cc-a-moving-walkway-humming",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/3999/win.ogg",
+						"captionKey": "backrooms:cc-a-winning-jingle",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/breath.ogg",
+						"captionKey": "backrooms:cc-breathing-close-by",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/chalk.ogg",
+						"captionKey": "backrooms:cc-chalk-scratching",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/flicker*",
+						"captionKey": "backrooms:cc-lights-flickering",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/doorgrind.ogg",
+						"captionKey": "backrooms:cc-a-door-grinding-open",
+						"tags": "block"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/keychime.ogg",
+						"captionKey": "backrooms:cc-a-key-chiming",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/keyjingle.ogg",
+						"captionKey": "backrooms:cc-keys-jingling",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/keymaster.ogg",
+						"captionKey": "backrooms:cc-a-deep-voice",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/keyturn.ogg",
+						"captionKey": "backrooms:cc-a-key-turning",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/hub/manifest.ogg",
+						"captionKey": "backrooms:cc-a-strange-shimmering-sound",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/effect/powerdown.ogg",
+						"captionKey": "backrooms:cc-power-dying",
+						"tags": "machinery,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/alarmclock.ogg",
+						"captionKey": "backrooms:cc-an-alarm-clock-ringing",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/caralarm.ogg",
+						"captionKey": "backrooms:cc-a-car-alarm",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/firebell.ogg",
+						"captionKey": "backrooms:cc-a-fire-bell-ringing",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/fusepop.ogg",
+						"captionKey": "backrooms:cc-a-fuse-popping",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/radio.ogg",
+						"captionKey": "backrooms:cc-a-radio-crackling",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/steamblast.ogg",
+						"captionKey": "backrooms:cc-steam-blasting-out",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/steamwarn.ogg",
+						"captionKey": "backrooms:cc-steam-hissing",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/props/windup.ogg",
+						"captionKey": "backrooms:cc-something-winding-up",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/bang*",
+						"captionKey": "backrooms:cc-a-heavy-bang",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/doorbreak.ogg",
+						"captionKey": "backrooms:cc-a-door-smashing",
+						"tags": "block,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/heartbeat.ogg",
+						"captionKey": "backrooms:cc-a-heartbeat",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/rattle.ogg",
+						"captionKey": "backrooms:cc-rattling",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/signburst.ogg",
+						"captionKey": "backrooms:cc-a-sign-bursting",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/signhiss.ogg",
+						"captionKey": "backrooms:cc-hissing",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/slam.ogg",
+						"captionKey": "backrooms:cc-a-heavy-slam",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/swing.ogg",
+						"captionKey": "backrooms:cc-something-swinging",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/topple.ogg",
+						"captionKey": "backrooms:cc-something-toppling-over",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/trip.ogg",
+						"captionKey": "backrooms:cc-a-clatter-underfoot",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/effect/run/ventburst.ogg",
+						"captionKey": "backrooms:cc-a-vent-bursting",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/effect/scuttle.ogg",
+						"captionKey": "backrooms:cc-skittering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/effect/squelch.ogg",
+						"captionKey": "backrooms:cc-a-wet-squelch",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/effect/whisper.ogg",
+						"captionKey": "backrooms:cc-whispering",
+						"tags": "voice"
+					}
+				]
+			},
+			{
+				"group": "backrooms:sounds/entity/*",
+				"defaultKey": "backrooms:cc-something",
+				"mappings": [
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-death.ogg",
+						"captionKey": "backrooms:cc-a-garbled-cry-fading",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-hunt.ogg",
+						"captionKey": "backrooms:cc-a-rising-electronic-screech",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-hurt.ogg",
+						"captionKey": "backrooms:cc-a-garbled-yelp",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-slice.ogg",
+						"captionKey": "backrooms:cc-a-slicing-hiss",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-static*",
+						"captionKey": "backrooms:cc-harsh-static",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/120/misglitch-step.ogg",
+						"captionKey": "backrooms:cc-heavy-footsteps",
+						"tags": "walk,enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/agent-bite.ogg",
+						"captionKey": "backrooms:cc-a-vicious-bite",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/agent-chitter*",
+						"captionKey": "backrooms:cc-chittering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/agent-death.ogg",
+						"captionKey": "backrooms:cc-a-dying-screech",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/agent-sizzle.ogg",
+						"captionKey": "backrooms:cc-sizzling",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/agent-spit.ogg",
+						"captionKey": "backrooms:cc-something-spitting",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-breath*",
+						"captionKey": "backrooms:cc-heavy-breathing",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-death.ogg",
+						"captionKey": "backrooms:cc-a-dying-shriek",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-drag*",
+						"captionKey": "backrooms:cc-something-dragging",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-hurt.ogg",
+						"captionKey": "backrooms:cc-a-pained-shriek",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-lash.ogg",
+						"captionKey": "backrooms:cc-a-whip-crack",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-release.ogg",
+						"captionKey": "backrooms:cc-a-sudden-release",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/14/hunter-shriek.ogg",
+						"captionKey": "backrooms:cc-a-piercing-shriek",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/chain*",
+						"captionKey": "backrooms:cc-chains-rattling",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/hurt.ogg",
+						"captionKey": "backrooms:cc-a-pained-roar",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/roar.ogg",
+						"captionKey": "backrooms:cc-a-thunderous-roar",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/step*",
+						"captionKey": "backrooms:cc-heavy-footsteps",
+						"tags": "walk,enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/strike*",
+						"captionKey": "backrooms:cc-a-heavy-strike",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/73/coran/voice*",
+						"captionKey": "backrooms:cc-a-deep-voice",
+						"tags": "voice,enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/allglory.ogg",
+						"captionKey": "backrooms:cc-a-voice-repeating-a-phrase",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/clang.ogg",
+						"captionKey": "backrooms:cc-a-heavy-clang",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/death.ogg",
+						"captionKey": "backrooms:cc-a-dying-roar",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/drum.ogg",
+						"captionKey": "backrooms:cc-drumming",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/flame.ogg",
+						"captionKey": "backrooms:cc-flames-roaring",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/hurt.ogg",
+						"captionKey": "backrooms:cc-a-pained-roar",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/roar.ogg",
+						"captionKey": "backrooms:cc-a-thunderous-roar",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/beast/voice.ogg",
+						"captionKey": "backrooms:cc-a-deep-voice",
+						"tags": "voice,enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/caralarm.ogg",
+						"captionKey": "backrooms:cc-a-car-alarm",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/chitter.ogg",
+						"captionKey": "backrooms:cc-chittering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/chorus.ogg",
+						"captionKey": "backrooms:cc-a-chorus-of-voices",
+						"tags": "voice,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/cough.ogg",
+						"captionKey": "backrooms:cc-coughing",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/cowbell.ogg",
+						"captionKey": "backrooms:cc-a-cowbell-clanking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/entity/drag.ogg",
+						"captionKey": "backrooms:cc-something-dragging",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/footsteps.ogg",
+						"captionKey": "backrooms:cc-footsteps-behind-you",
+						"tags": "walk"
+					},
+					{
+						"match": "backrooms:sounds/entity/grab.ogg",
+						"captionKey": "backrooms:cc-a-sudden-grab",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/groan.ogg",
+						"captionKey": "backrooms:cc-a-low-groan",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/gurgle.ogg",
+						"captionKey": "backrooms:cc-wet-gurgling",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/hello.ogg",
+						"captionKey": "backrooms:cc-a-voice-you-know-calls-out",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/howl.ogg",
+						"captionKey": "backrooms:cc-a-long-howl",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/knock.ogg",
+						"captionKey": "backrooms:cc-knocking",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/entity/laughter.ogg",
+						"captionKey": "backrooms:cc-someone-giggling",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/murmur.ogg",
+						"captionKey": "backrooms:cc-murmuring",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/phone.ogg",
+						"captionKey": "backrooms:cc-a-phone-ringing",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/entity/plea.ogg",
+						"captionKey": "backrooms:cc-a-voice-pleading",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/ratscream.ogg",
+						"captionKey": "backrooms:cc-a-shrill-scream",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/robowind.ogg",
+						"captionKey": "backrooms:cc-a-mechanical-whirring",
+						"tags": "machinery"
+					},
+					{
+						"match": "backrooms:sounds/entity/rumble.ogg",
+						"captionKey": "backrooms:cc-a-deep-rumble",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/scratch.ogg",
+						"captionKey": "backrooms:cc-scratching",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/skitter.ogg",
+						"captionKey": "backrooms:cc-skittering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/slam.ogg",
+						"captionKey": "backrooms:cc-a-heavy-slam",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/smiler.ogg",
+						"captionKey": "backrooms:cc-an-eerie-wide-sound",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/snarl.ogg",
+						"captionKey": "backrooms:cc-wet-snarling",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/spiderbite.ogg",
+						"captionKey": "backrooms:cc-a-vicious-bite",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/spiderdeath.ogg",
+						"captionKey": "backrooms:cc-a-dying-screech",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/spiderhiss.ogg",
+						"captionKey": "backrooms:cc-hissing",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/spiderhurt.ogg",
+						"captionKey": "backrooms:cc-a-pained-screech",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/squeak.ogg",
+						"captionKey": "backrooms:cc-squeaking",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/static.ogg",
+						"captionKey": "backrooms:cc-static",
+						"tags": "ambience"
+					},
+					{
+						"match": "backrooms:sounds/entity/stealer-attack*",
+						"captionKey": "backrooms:cc-a-sudden-attack",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/stealer-breath*",
+						"captionKey": "backrooms:cc-breathing-close-by",
+						"tags": "enemy,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/stealer-cry*",
+						"captionKey": "backrooms:cc-a-voice-crying-out",
+						"tags": "voice"
+					},
+					{
+						"match": "backrooms:sounds/entity/watch-notice.ogg",
+						"captionKey": "backrooms:cc-a-sharp-tone",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/watch-slam.ogg",
+						"captionKey": "backrooms:cc-a-heavy-slam",
+						"tags": "environment,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/watch-steps.ogg",
+						"captionKey": "backrooms:cc-footsteps",
+						"tags": "walk"
+					},
+					{
+						"match": "backrooms:sounds/entity/watch-tap.ogg",
+						"captionKey": "backrooms:cc-tapping",
+						"tags": "environment"
+					},
+					{
+						"match": "backrooms:sounds/entity/watcher-beam.ogg",
+						"captionKey": "backrooms:cc-a-rising-electric-whine",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/watcher-charge.ogg",
+						"captionKey": "backrooms:cc-something-charging-up",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/watcher-hum.ogg",
+						"captionKey": "backrooms:cc-a-low-hum",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/wings.ogg",
+						"captionKey": "backrooms:cc-wings-fluttering",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/carapace.ogg",
+						"captionKey": "backrooms:cc-a-hard-shell-cracking",
+						"tags": "combat"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/claw.ogg",
+						"captionKey": "backrooms:cc-claws-scraping",
+						"tags": "combat,danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/die.ogg",
+						"captionKey": "backrooms:cc-a-dying-cry",
+						"tags": "enemy"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/gaze.ogg",
+						"captionKey": "backrooms:cc-a-piercing-note",
+						"tags": "danger"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/latch.ogg",
+						"captionKey": "backrooms:cc-a-latch-clicking",
+						"tags": "interaction"
+					},
+					{
+						"match": "backrooms:sounds/entity/partygoer/step*",
+						"captionKey": "backrooms:cc-footsteps",
+						"tags": "walk"
+					}
+				]
+			}
+		]
+	}
+]
