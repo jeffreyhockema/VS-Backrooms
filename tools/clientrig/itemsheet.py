@@ -121,7 +121,7 @@ def index(out, codes):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mods", required=True)
-    ap.add_argument("--port", type=int, default=42797)
+    ap.add_argument("--port", type=int, default=42897)  # (not 42797: the Real World rig, from the same root, uses that one)
     ap.add_argument("--out", required=True)
     ap.add_argument("--list", help="a file of item codes, one per line")
     ap.add_argument("--seed", default="424242")

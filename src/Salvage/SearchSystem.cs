@@ -7,6 +7,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.API.Util;
@@ -84,9 +85,29 @@ public class SearchSystem : ModSystem
         return (loc.Domain, loc.Path);
     }
 
+    /// <summary>
+    /// The block attribute the server marks a searchable prop with ("full") or its emptied block ("emptied"), for the
+    /// client: the loot that makes a prop searchable is added to its drops on the server only, so the client cannot work
+    /// out the table itself (it found 96 of the server's 454 and so never began a search on a fridge).
+    /// </summary>
+    public const string SearchAttribute = "backroomsSearch";
+
     public override void AssetsFinalize(ICoreAPI api)
     {
         this.api = api;
+        if (api.Side == EnumAppSide.Client)
+        {
+            int marked = 0;
+            foreach (Block block in api.World.Blocks)
+            {
+                string mark = block?.Code == null || block.Id == 0 ? null : block.Attributes?[SearchAttribute].AsString(null);
+                if (mark is not ("full" or "emptied")) continue;
+                block.BlockBehaviors = new BlockBehavior[] { new BlockBehaviorSearchable(block, mark == "full") }.Concat(block.BlockBehaviors ?? Array.Empty<BlockBehavior>()).ToArray();
+                marked++;
+            }
+            api.Logger.Notification("[backrooms] searching: {0} blocks can be searched or were searched (as the server marked them)", marked);
+            return;
+        }
         try
         {
             IAsset asset = api.Assets.TryGet(new AssetLocation("backrooms", TablePath));
@@ -139,6 +160,11 @@ public class SearchSystem : ModSystem
             bool isFull = full.TryGetValue(block.Id, out Prop prop);
             if (!isFull && !emptiedBlocks.TryGetValue(block.Id, out prop)) continue;
             block.BlockBehaviors = new BlockBehavior[] { new BlockBehaviorSearchable(block, isFull) }.Concat(block.BlockBehaviors ?? Array.Empty<BlockBehavior>()).ToArray();
+            // (for the client, which is sent the block types with their attributes after this)
+            string json = block.Attributes?.ToString()?.Trim();
+            string mark = "\"" + SearchAttribute + "\": \"" + (isFull ? "full" : "emptied") + "\"";
+            if (string.IsNullOrEmpty(json) || json == "null") block.Attributes = JsonObject.FromJson("{" + mark + "}");
+            else if (json.StartsWith("{")) block.Attributes = JsonObject.FromJson("{" + mark + (json.TrimStart('{').TrimStart().StartsWith("}") ? "" : ",") + json.Substring(1));
         }
         api.Logger.Notification("[backrooms] searching: {0} kinds of prop can be searched, {1} turn into an emptied block, {2} entries name a block that does not exist", full.Count, full.Values.Count(p => p.Emptied != null), missing);
     }

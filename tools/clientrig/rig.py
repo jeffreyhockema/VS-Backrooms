@@ -1,7 +1,7 @@
 """Client test rig: runs the real game client against a dedicated test server, off-screen, from a scenario file.
 
     python tools/clientrig/rig.py --mods <Mods dir with backroomsss> --scenario tools/clientrig/scenarios/boot.yaml
-                                  [--seed 424242] [--port 42797] [--out review/clientrig/<date>] [--keep-open] [--dry-run]
+                                  [--seed 424242] [--port 42897] [--out review/clientrig/<date>] [--keep-open] [--dry-run]
 
 See docs/DEVELOPING.md, section "Client rig". The steps of a scenario (a YAML or JSON list):
 
@@ -378,8 +378,14 @@ class Run:
         smods = prepare_mods(a.mods, self.root)
         log("starting the server")
         self.srv = Server(smods, self.sdata, a.port, a.seed, getattr(a, "world", None))
-        if not self.srv.ready.wait(600):
-            raise RuntimeError("the server did not come up in 10 minutes; see " + os.path.join(self.sdata, "console.txt"))
+        # (a server that exits, e.g. its port taken by another project's rig, fails at once instead of after the 10 minutes)
+        t0 = time.time()
+        while not self.srv.ready.wait(2):
+            if self.srv.p.poll() is not None:
+                tail = " | ".join(l for l in self.srv.text().splitlines()[-40:] if "Exception" in l or "error" in l.lower())[:300]
+                raise RuntimeError(f"the server exited (code {self.srv.p.returncode}) before it came up: {tail}; see " + os.path.join(self.sdata, "console.txt"))
+            if time.time() - t0 > 600:
+                raise RuntimeError("the server did not come up in 10 minutes; see " + os.path.join(self.sdata, "console.txt"))
         log("server ready")
         self.fore = user32.GetForegroundWindow()  # (the user's terminal: focus goes back to it)
         env = dict(os.environ, SHOTBOT_DIR=self.botdir)
@@ -825,7 +831,7 @@ def main():
     ap.add_argument("--mods", default=None, help="the Mods dir holding backroomsss/ (tools/locked.sh mod <tag>)")
     ap.add_argument("--scenario", required=True)
     ap.add_argument("--seed", default="424242")
-    ap.add_argument("--port", type=int, default=42797)
+    ap.add_argument("--port", type=int, default=42897)  # (not 42797: the Real World rig, from the same root, uses that one)
     ap.add_argument("--out", default=None)
     ap.add_argument("--keep-open", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="validate the scenario and print its steps; launches nothing")
