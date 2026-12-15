@@ -63,10 +63,12 @@ encounters and logging through the telemetry; a headless two-hour session per le
 
 ## 3. Status
 
+Status (2026-12-15): every layer below is built and in use; the table keeps the 2026-10 plan's columns.
+
 | Layer | Branch | State |
 |---|---|---|
-| Gate | testing/gate | building |
-| Telemetry | testing/telemetry | building |
-| Client rig | testing-clientrig | built; boot.yaml run, the other scenarios untested (tracker.md) |
-| Balance spec | | after the above |
-| Simulated players | | after the above |
+| Gate | testing/gate | built: `tools/gate.py` (see docs/DEVELOPING.md, "The gate") |
+| Telemetry | testing/telemetry | built: play log, F8 marks and `tools/telemetry/report.py` |
+| Client rig | testing-clientrig | built: `tools/clientrig` with its scenarios; which ones have been run is in tracker.md (boot.yaml run in 2026-10) |
+| Balance spec | | approved by the user 2026-12-15 (`docs/design/balance-spec.yaml`) |
+| Simulated players | | built: the walkers (`src/Entities/MenaceSystem.Walker.cs`, `/backrooms walker`, `tools/aitest/walk.py`) |

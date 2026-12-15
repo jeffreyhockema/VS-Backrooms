@@ -4,7 +4,7 @@ Levels players have asked for, or that we have thought of, which are not built y
 
 ## Level 73: The Redlands
 
-Asked for on the mod database (October 2026). **Built in 0.700** (id 21; its plan is [experimental-levels/73-plan.md](experimental-levels/73-plan.md)); the notes below are the idea as it was written down before.
+Asked for on the mod database (October 2026). **Built in 0.700** (id 21; its plan is [experimental-levels/73-plan.md](experimental-levels/73-plan.md)); the notes below are the idea as it was written down before. Status 2026-12-15: shipped in 0.701.0 ("Level 73 'The Redlands'", with Coran, who leads you out).
 
 **Lore** (Wikidot, [Level 73](http://backrooms-wiki.wikidot.com/level-73), survival difficulty 5):
 - **The island:** one medium-sized island of dark red-black ground in an unexplored, dangerous ocean.
@@ -20,11 +20,11 @@ Asked for on the mod database (October 2026). **Built in 0.700** (id 21; its pla
 - the Suburbs' night sky and atmosphere blending;
 - the menace director and several of its entities: Hounds, Deathmoths, Death Rats and Smilers where we have them.
 
-**Open questions:**
-- **No exits:** a one-way trap only makes sense if waking up on Level 0 is the way out, as it is elsewhere.
+**Open questions** (status 2026-12-15: the first, third and fourth are answered in [experimental-levels/OPEN-QUESTIONS.md](experimental-levels/OPEN-QUESTIONS.md) and CHANGELOG 0.701.0; the second is not recorded as decided):
+- **No exits:** a one-way trap only makes sense if waking up on Level 0 is the way out, as it is elsewhere. Answered: the level has ways out (Coran leads you out, CHANGELOG 0.701.0).
 - **Entity density:** the wiki's crowd would need its own director rules: a "run to the castle" level rather than a stalk-and-hunt one.
-- **CORAN:** whether he is a neutral NPC, a protector, or only lore in notes.
-- **The castle:** whether it becomes a sanctuary with renewable food at the dining table, and how that fits the scarcity setting.
+- **CORAN:** whether he is a neutral NPC, a protector, or only lore in notes. Answered in part: no lantern and no hood; he is blind and armless, the tattered mantle stays as a marked invention (OPEN-QUESTIONS.md).
+- **The castle:** whether it becomes a sanctuary with renewable food at the dining table, and how that fits the scarcity setting. Answered: the table feeds each player once per 12 game hours (CHANGELOG 0.701.0, balance).
 
 ## Infinite IKEA (SCP-3008)
 
