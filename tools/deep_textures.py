@@ -69,11 +69,7 @@ def level6():
         img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
         draw(ImageDraw.Draw(img))
         save(chalky(img, seed_of("chalkmark-" + name)), f"chalkmark-{name}")
-    img = sprite()
-    d = ImageDraw.Draw(img)
-    d.polygon([(8, 26), (22, 6), (27, 10), (13, 29)], fill=(240, 238, 230, 255), outline=(170, 168, 160, 255))
-    d.polygon([(8, 26), (13, 29), (10, 30), (6, 28)], fill=(200, 198, 190, 255))
-    save_item(img, "chalk")
+    # (The chalk stick's look is tools/gen_items_paper.py's: its flat icon was dropped in 0.707.5)
 
 
 # ---------------- Level 6.1 ----------------

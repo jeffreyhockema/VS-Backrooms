@@ -2167,6 +2167,52 @@ def merge_lang():
     json.loads(text)  # still valid
 
 
+# 0.707.5 kept one file of each set of byte-identical textures (tools/texcheck.py fails on a copy). The generator still
+# draws these under their own names, so after it has written everything it points every reference at the file that
+# was kept and drops the copy: {the copy's name under block/detail: the kept texture's path under textures/}.
+TEXTURE_ALIASES = {
+    "facade-brick-wall": "block/detail/pier-brick",
+    "facade-brickdark-wall": "block/detail/pier-brickdark",
+    "facade-concrete-wall": "block/detail/pier-concrete",
+    "facade-glass-lit": "block/detail/citypane-concrete-lit",
+    "facade-glass-wall": "block/detail/facade-glass-band",
+    "facade-mirror-blinds": "block/detail/facade-mirror-lit",
+    "facade-mirror-wall": "block/detail/facade-mirror-lit",
+    "facade-mirror-window": "block/detail/facade-mirror-lit",
+    "glassmountain-3": "block/detail/glassmountain",
+    "housefloor-garage": "block/level1/concretefloor-plain",
+    "levelsign-p2": "block/detail/levelsign",
+    "officeceiling-sprinkler": "block/level4/officeceiling-2",
+    "officeceiling-vent": "block/level4/officeceiling",
+    "towertank-2": "block/detail/towertank",
+}
+
+
+def apply_texture_aliases():
+    import re
+    textures = os.path.join(ASSETS, "textures")
+    for name in TEXTURE_ALIASES:
+        p = os.path.join(textures, "block", "detail", name + ".png")
+        if os.path.exists(p):
+            os.remove(p)
+    pattern = re.compile(r'(?<=[":])block/detail/(' + "|".join(re.escape(n) for n in TEXTURE_ALIASES) + r')(?=")')
+    changed = 0
+    for sub in (("blocktypes", "detail"), ("shapes", "block", "detail")):
+        folder = os.path.join(ASSETS, *sub)
+        for f in os.listdir(folder):
+            if not f.endswith(".json"):
+                continue
+            path = os.path.join(folder, f)
+            with open(path, encoding="utf-8", newline="") as fh:
+                text = fh.read()
+            new = pattern.sub(lambda m: TEXTURE_ALIASES[m.group(1)], text)
+            if new != text:
+                with open(path, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new)
+                changed += 1
+    print(f"texture aliases: {changed} files pointed at the kept copy")
+
+
 def write_decor_table():
     """Writes the wall decorations as a C# table, so the generator always matches the blocks made here."""
     rows = []
@@ -2218,4 +2264,6 @@ if __name__ == "__main__":
     write_decor_table()
     import salvage
     salvage.apply()
+    salvage.apply_files()
+    apply_texture_aliases()
     print(f"detail written: {len(LANG)} names")

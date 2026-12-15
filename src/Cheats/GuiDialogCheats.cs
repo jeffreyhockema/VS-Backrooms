@@ -337,7 +337,7 @@ public class GuiDialogCheats : GuiDialog
                 .AddStaticText("world: " + current, CairoFont.WhiteDetailText(), ElementBounds.Fixed(345, y + 5, Width - 345, ButtonHeight));
             y += ButtonHeight + Gap;
         }
-        int version = config?.GetInt(BackroomsWorld.LayoutVersionKey, 1) ?? 1;
+        int version = config?.GetAsInt(BackroomsWorld.LayoutVersionKey, 1) ?? 1;
         string food = config?.HasAttribute(BackroomsWorld.WorldgenFoodKey) == true ? $"{config.GetFloat(BackroomsWorld.WorldgenFoodKey):0.##}"
             : version < 7 ? "1 (before v7)" : "not recorded";
         int levelSize = config?.GetInt(BackroomsWorld.LayoutLevelSizeKey, 100) ?? 100;

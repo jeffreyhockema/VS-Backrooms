@@ -29,9 +29,23 @@ class LayoutServer(run.Server):
         self.lock = threading.Lock()
         self.ready = threading.Event()
         exe = self.find_server()
-        extra = ", backroomsLayoutVersion: %d" % layout if layout else ""
+        # The game keeps only the world settings some mod declares (WorldConfig.loadWorldConfigValues), and the Backrooms mod
+        # does not declare its layout version (it must never show in the create-world screen), so a value passed in
+        # WorldConfig is dropped and the new world gets the current layout. A throwaway content mod that declares the key,
+        # loaded beside the mod, lets the value through (as WorldConfiguration, the part of the config that holds settings).
+        extra = ""
+        mod_paths = ["--addModPath", mods.replace("\\", "/")]  # (one option with several values: repeating it fails to parse)
+        if layout:
+            pin = os.path.join(data, "pin-mods")
+            os.makedirs(os.path.join(pin, "layoutpin"))
+            with open(os.path.join(pin, "layoutpin", "modinfo.json"), "w") as f:
+                f.write('{ "type": "content", "modid": "layoutpin", "name": "Layout pin", "version": "1.0.0" }')
+            with open(os.path.join(pin, "layoutpin", "worldconfig.json"), "w") as f:
+                f.write('{ "worldConfigAttributes": [ { "code": "backroomsLayoutVersion", "dataType": "intinput", "default": "%d" } ] }' % layout)
+            mod_paths.append(pin.replace("\\", "/"))
+            extra = ", WorldConfiguration: { backroomsLayoutVersion: %d }" % layout
         cfg = "{ Port: %d, WorldConfig: { Seed: '12345', WorldType: 'backrooms', PlayStyle: 'backrooms'%s } }" % (port, extra)
-        self.p = subprocess.Popen([exe, "--dataPath", data, "--addModPath", mods.replace("\\", "/"), "--withconfig", cfg],
+        self.p = subprocess.Popen([exe, "--dataPath", data] + mod_paths + ["--withconfig", cfg],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         threading.Thread(target=self.read, daemon=True).start()
 

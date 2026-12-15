@@ -565,11 +565,7 @@ def items():
     write_json(os.path.join(ASSETS, "itemtypes", "motion", "crownshard.json"), data, "A shard of the King's crown")
     LANG["item-crownshard"] = "Machination's Crown Shard"
     LANG["itemdesc-crownshard"] = "A gilt shard of the King's crown, left when he burst into light. While you carry it, the Animations of Level 94 take you for one of their own."
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.polygon([(6, 26), (10, 8), (14, 18), (18, 5), (22, 18), (26, 10), (25, 26)], fill=(222, 178, 60, 255), outline=(150, 110, 30, 255))
-    d.ellipse([15, 19, 19, 23], fill=(190, 30, 40, 255))
-    T.save(img, "item/crownshard.png")
+    # (The shard's look is tools/gen_items_paper.py's: its flat icon was dropped in 0.707.5)
 
 
 def lang():
