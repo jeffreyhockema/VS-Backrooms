@@ -8,6 +8,7 @@ Starts a dedicated server on a fresh world (layout version --layout, default the
   and the saltpeter crust on its caves' rock in a version 18 world, none in or over its cave band before (vanilla's lies far under it);
   and bauxite rock, ilmenite and chromite in its cave band in a version 19 world, none there before (vanilla's lie far under it);
 - the water class carried between a bucket, jug and bowls and onto a bowl split off a stack (`/backrooms smalltest pour`);
+- the water class kept by barrels and set-down buckets, poured into and out of (`/backrooms smalltest placed set`), and read back after a restart of the server (`placed check`);
 - a bowl or jug of each vanilla liquid drunk through the game's own code by a straw dummy (`/backrooms smalltest sip`).
 """
 import argparse
@@ -127,6 +128,13 @@ def main():
         print((line or "no answer for pour").split("] ", 1)[-1])
         if not line or "ALL OK" not in line:
             fails.append("pour: the water class did not follow the water: " + (line or "no answer"))
+        placed_at = None
+        if not a.only_faceling:
+            line = ask(srv, "/backrooms smalltest placed set", r"smalltest placed:|No such|needs |thirst is off", 30)
+            print((line or "no answer for placed set").split("] ", 1)[-1])
+            if not line or "ALL OK" not in line:
+                fails.append("placed: the water class did not follow the water in set-down containers: " + (line or "no answer"))
+            placed_at = re.search(r"set at (-?\d+) (-?\d+) (-?\d+)", line or "")
         for liquid in () if a.only_faceling else ("waterportion", "juiceportion-apple", "milkportion", "ciderportion-apple", "ciderportion-mead", "spiritportion-mead",
                        "vinegarportion", "honeyportion", "boilingwaterportion", "saltwaterportion"):
             for container in ("bowl-blue-fired", "jug-blue-fired"):
@@ -161,6 +169,24 @@ def main():
         else:
             fails.append("faceling tell: no dummy placed")
         bad = [l for l in srv.since(0) if re.search(r"\[backrooms\].*(error|exception)|\[Server Error\]|vanilla drinks:", l, re.I)]
+        # The set-down containers' classes survive a restart of the server (same world, same data)
+        if placed_at:
+            srv.stop()
+            srv = LayoutServer(a.mods, data, a.port, 0)
+            if not srv.ready.wait(600):
+                fails.append("placed: the server did not start again")
+            else:
+                time.sleep(3)
+                line = None
+                for _ in range(20):
+                    line = ask(srv, "/backrooms smalltest placed check %s %s %s" % (placed_at.group(1), placed_at.group(2), placed_at.group(3)), r"smalltest placed:|loading|No such|needs |thirst is off|check needs", 30)
+                    if line and "smalltest placed:" in line:
+                        break
+                    time.sleep(4)
+                print((line or "no answer for placed check").split("] ", 1)[-1])
+                if not line or "ALL OK" not in line:
+                    fails.append("placed: after a restart: " + (line or "no answer"))
+                bad += [l for l in srv.since(0) if re.search(r"\[backrooms\].*(error|exception)|\[Server Error\]|vanilla drinks:", l, re.I)]
         for l in bad[:10]:
             print("LOG:", l)
         for f in fails:

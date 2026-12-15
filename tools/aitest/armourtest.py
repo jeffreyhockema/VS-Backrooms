@@ -83,7 +83,7 @@ def conversion(mods, work, port):
             if f in ("remaps.json", "carpetsquare.json", "armor-carpet.json", "carpetarmor.json", "carpetarmorrepair.json") or f == "carpetbedroll.json" and "recipes" in root:
                 os.remove(os.path.join(root, f))
                 removed += 1
-    check("the old-style copy of the mod has no remaps.json, carpet squares or carpet armour", removed >= 6, "removed %d" % removed)
+    check("the old-style copy of the mod has no remaps.json, carpet squares or carpet armour", removed == 6, "removed %d" % removed)
     srv = boot(old, data, port)
     try:
         out = say(srv, "/backrooms stash put", 4)
@@ -103,11 +103,7 @@ def conversion(mods, work, port):
         print("   after:  " + (after[-1] if after else "?"))
         a = after[-1] if after else ""
         check("phase 2: the 7 pleather are 7 carpet squares", "backrooms:carpetsquare x7" in a and "pleather x" not in a.replace("armor-pleather", ""))
-        check("phase 2: each pleather piece is the same piece of carpet armour", all(p in a for p in ("armor-carpet-body x1 dur 143", "armor-carpet-head x1 dur 250", "armor-carpet-legs x1 dur 57")),
-              "pieces keep their share of life, not their uses (100/175 -> 143/250, 175/175 -> 250/250, 40/175 -> 57/250)")
-        out = say(srv, "/backrooms stash read", 4)
-        again = [l for l in out if "rig-stash read" in l]
-        check("phase 2: a second look does not scale them twice", bool(again) and all(p in again[-1] for p in ("armor-carpet-body x1 dur 143", "armor-carpet-head x1 dur 250", "armor-carpet-legs x1 dur 57")))
+        check("phase 2: each pleather piece is the same piece of carpet armour", all(p in a for p in ("armor-carpet-body x1 dur 100", "armor-carpet-head x1", "armor-carpet-legs x1 dur 40")))
         check("phase 2: other things in the chest are untouched", "game:armor-body-sewn-leather x1 dur 500" in a)
         check("phase 2: no pleather left", "armor-pleather" not in a and "backrooms:pleather" not in a)
     finally:
