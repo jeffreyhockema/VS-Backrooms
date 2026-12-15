@@ -94,7 +94,7 @@ public class ScarcitySystem : ModSystem
         ClassDrops(api, (string)args[0], (int)args[1], (int)args[2], (int)args[3]);
 
     /// <summary>Headless tests only (/backrooms partydrops): the straw dummy that breaks the block while no player does.</summary>
-    [ThreadStatic] private static Entity testBreaker;
+    [ThreadStatic] internal static Entity testBreaker;
 
     /// <summary>
     /// /backrooms partydrops: rolls a block's drops as if the first straw dummy put down broke it where it stands, so the party

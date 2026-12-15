@@ -135,6 +135,15 @@ def main():
             if not line or "ALL OK" not in line:
                 fails.append("placed: the water class did not follow the water in set-down containers: " + (line or "no answer"))
             placed_at = re.search(r"set at (-?\d+) (-?\d+) (-?\d+)", line or "")
+        # Searching a prop (hold right-click): the fridge gives food and turns into the fridge ajar, a prop with no emptied block is remembered,
+        # a full inventory drops what it cannot take, and a searched prop breaks into its materials only
+        search_at = None
+        if not a.only_faceling:
+            line = ask(srv, "/backrooms smalltest search set", r"smalltest search:|No such|needs ", 30)
+            print((line or "no answer for search set").split("] ", 1)[-1])
+            if not line or "ALL OK" not in line:
+                fails.append("search: " + (line or "no answer"))
+            search_at = re.search(r"set at (-?\d+) (-?\d+) (-?\d+)", line or "")
         for liquid in () if a.only_faceling else ("waterportion", "juiceportion-apple", "milkportion", "ciderportion-apple", "ciderportion-mead", "spiritportion-mead",
                        "vinegarportion", "honeyportion", "boilingwaterportion", "saltwaterportion"):
             for container in ("bowl-blue-fired", "jug-blue-fired"):
@@ -197,6 +206,22 @@ def main():
                 if not line or "ALL OK" not in line:
                     fails.append("placed: after a restart: " + (line or "no answer"))
                 bad += [l for l in srv.since(0) if re.search(r"\[backrooms\].*(error|exception)|\[Server Error\]|vanilla drinks:", l, re.I)]
+        if search_at:
+            srv.stop()
+            srv = LayoutServer(a.mods, data, a.port, 0)
+            if not srv.ready.wait(600):
+                fails.append("search: the server did not start again")
+            else:
+                time.sleep(3)
+                line = None
+                for _ in range(20):
+                    line = ask(srv, "/backrooms smalltest search check %s %s %s" % (search_at.group(1), search_at.group(2), search_at.group(3)), r"smalltest search:|loading|No such|needs ", 30)
+                    if line and "smalltest search: [" in line:
+                        break
+                    time.sleep(4)
+                print((line or "no answer for search check").split("] ", 1)[-1])
+                if not line or "ALL OK" not in line:
+                    fails.append("search: after a restart: " + (line or "no answer"))
         for l in bad[:10]:
             print("LOG:", l)
         for f in fails:

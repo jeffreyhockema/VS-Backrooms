@@ -1,0 +1,529 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Backrooms.Entities;
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.API.Util;
+
+namespace Backrooms.Salvage;
+
+/// <summary>One prop of <c>config/searchables.json</c>: a block (wildcards ok), the block it turns into once searched (or null), the materials it is made of.</summary>
+public class SearchEntry
+{
+    /// <summary>The full block's code path (a wildcard pattern, ours; "fridge-*").</summary>
+    public string block;
+    /// <summary>The emptied block's code path, with {variant} placeholders ("fridgeajar-{side}"), or null: the block stays and its position is remembered as searched.</summary>
+    public string emptied;
+    /// <summary>What this prop is made of (item codes, wildcards ok), in place of the table's default list: searching never gives it, and breaking a searched prop gives only it.</summary>
+    public string[] materials;
+}
+
+/// <summary>The searchables table: which props can be searched, and what counts as the material they are made of.</summary>
+public class SearchTable
+{
+    public string[] materials = Array.Empty<string>();
+    public List<SearchEntry> props = new();
+}
+
+/// <summary>
+/// Searching: right-click and hold on a prop that gives loot when broken (a fridge, a cupboard, a box, a dresser) for
+/// <see cref="Seconds"/> and rummage through it: the loot it would give comes now, the prop stays, and it is searched
+/// from then on. A searched prop breaks for its materials only (planks, brackets, wire, cloth), the loot is not
+/// rolled twice. Which props, and what they turn into, is data: <c>config/searchables.json</c>. A prop with an emptied
+/// block (the stripped fridge, the open drum) swaps to it; one without keeps its block and its position is kept in the
+/// save data ("backrooms-searched"), and forgotten when the block is gone.
+/// </summary>
+public class SearchSystem : ModSystem
+{
+    public const float Seconds = 1.5f;
+    public const string SaveKey = "backrooms-searched";
+    public const string TablePath = "config/searchables.json";
+
+    /// <summary>What a prop's search came to.</summary>
+    public enum Outcome { NotSearchable, AlreadySearched, Found, FoundNothing }
+
+    /// <summary>A prop from the table, resolved against the blocks that exist.</summary>
+    internal sealed class Prop
+    {
+        public SearchEntry Entry;
+        public Block Emptied;
+        public (string Domain, string Path)[] Materials;
+    }
+
+    private ICoreAPI api;
+    private ICoreServerAPI sapi;
+    private SearchTable table = new();
+    private (string Domain, string Path)[] defaultMaterials = Array.Empty<(string, string)>();
+    /// <summary>Full blocks by id, and the blocks they turn into (with what they are made of) by id.</summary>
+    private readonly Dictionary<int, Prop> full = new();
+    private readonly Dictionary<int, Prop> emptiedBlocks = new();
+    /// <summary>Server: positions searched whose block stays as it was (position to the block's code when it was searched).</summary>
+    private readonly Dictionary<(int, int, int), string> remembered = new();
+    private bool dirty;
+
+    public override double ExecuteOrder() => 1.35;
+
+    public static SearchSystem Of(IWorldAccessor world) => world?.Api?.ModLoader?.GetModSystem<SearchSystem>();
+
+    public override void Start(ICoreAPI api)
+    {
+        this.api = api;
+    }
+
+    private static (string Domain, string Path) Split(string code, string domain = "backrooms")
+    {
+        var loc = AssetLocation.Create(code, domain);
+        return (loc.Domain, loc.Path);
+    }
+
+    public override void AssetsFinalize(ICoreAPI api)
+    {
+        this.api = api;
+        try
+        {
+            IAsset asset = api.Assets.TryGet(new AssetLocation("backrooms", TablePath));
+            table = asset == null ? new SearchTable() : JsonUtil.FromString<SearchTable>(asset.ToText()) ?? new SearchTable();
+        }
+        catch (Exception ex)
+        {
+            api.Logger.Error("[backrooms] searching: could not read {0}; nothing can be searched: {1}", TablePath, ex);
+            table = new SearchTable();
+        }
+        defaultMaterials = (table.materials ?? Array.Empty<string>()).Select(c => Split(c)).ToArray();
+        full.Clear();
+        emptiedBlocks.Clear();
+        int missing = 0;
+        foreach (SearchEntry entry in table.props)
+        {
+            (string, string)[] mats = entry.materials == null ? defaultMaterials : entry.materials.Select(c => Split(c)).ToArray();
+            foreach (Block block in api.World.Blocks)
+            {
+                if (block?.Code == null || block.Code.Domain != "backrooms" || block.IsMissing || block.Id == 0) continue;
+                bool wild = entry.block.Contains('*');
+                if (!(wild ? WildcardUtil.Match(entry.block, block.Code.Path) : block.Code.Path == entry.block || block.Code.Path.StartsWith(entry.block + "-", StringComparison.Ordinal))) continue;
+                var prop = new Prop { Entry = entry, Materials = mats };
+                // (A part of a prop that gives nothing, or only what it is made of, has nothing to find)
+                if (block.Drops == null || !block.Drops.Any(d => d?.Code != null && !IsMaterial(prop, d.Code))) continue;
+                if (entry.emptied != null)
+                {
+                    string code = entry.emptied;
+                    foreach (var pair in block.Variant) code = code.Replace("{" + pair.Key + "}", pair.Value);
+                    Block bare = api.World.GetBlock(new AssetLocation("backrooms", code));
+                    if (bare == null || bare.Id == 0)
+                    {
+                        missing++;
+                        api.Logger.Warning("[backrooms] searching: no block {0} for {1}: it is searched where it stands", code, block.Code.Path);
+                    }
+                    else
+                    {
+                        prop.Emptied = bare;
+                        emptiedBlocks[bare.Id] = prop;
+                    }
+                }
+                full[block.Id] = prop;
+            }
+        }
+        // Ahead of the block's own behaviours: a searched prop gives only what it is made of, and a rummage is not a try of the door
+        foreach (Block block in api.World.Blocks)
+        {
+            if (block?.Code == null || block.Id == 0) continue;
+            bool isFull = full.TryGetValue(block.Id, out Prop prop);
+            if (!isFull && !emptiedBlocks.TryGetValue(block.Id, out prop)) continue;
+            block.BlockBehaviors = new BlockBehavior[] { new BlockBehaviorSearchable(block, isFull) }.Concat(block.BlockBehaviors ?? Array.Empty<BlockBehavior>()).ToArray();
+        }
+        api.Logger.Notification("[backrooms] searching: {0} kinds of prop can be searched, {1} turn into an emptied block, {2} entries name a block that does not exist", full.Count, full.Values.Count(p => p.Emptied != null), missing);
+    }
+
+    // ----- What a block is -----
+
+    /// <summary>Whether the prop at a position has been searched: it is an emptied block, or its position is remembered.</summary>
+    public bool IsSearched(BlockPos pos, Block block)
+    {
+        if (block == null) return false;
+        if (emptiedBlocks.ContainsKey(block.Id)) return true;
+        if (!full.ContainsKey(block.Id)) return false;
+        return remembered.TryGetValue((pos.X, pos.Y, pos.Z), out string code) && code == block.Code.ToString();
+    }
+
+    /// <summary>Whether a block is one of the searchable props (full or emptied).</summary>
+    public bool Knows(Block block) => block != null && (full.ContainsKey(block.Id) || emptiedBlocks.ContainsKey(block.Id));
+
+    /// <summary>Whether this block is the emptied form of a searchable prop (it is searched everywhere).</summary>
+    public bool IsEmptiedBlock(int blockId) => emptiedBlocks.ContainsKey(blockId);
+
+    private bool IsMaterial(Prop prop, CollectibleObject thing)
+    {
+        AssetLocation code = thing?.Code;
+        if (code == null) return false;
+        foreach (var (domain, path) in prop.Materials)
+            if (domain == code.Domain && WildcardUtil.Match(path, code.Path)) return true;
+        return false;
+    }
+
+    private bool IsMaterial(Prop prop, AssetLocation code)
+    {
+        if (code == null) return false;
+        foreach (var (domain, path) in prop.Materials)
+            if (domain == code.Domain && WildcardUtil.Match(path, code.Path)) return true;
+        return false;
+    }
+
+    /// <summary>What a searched prop gives when broken: only its materials (the entries of its drops that are materials, rolled as the game rolls them).</summary>
+    internal ItemStack[] RollMaterials(IWorldAccessor world, Block block, IPlayer byPlayer, float quantity)
+    {
+        Prop prop = full.TryGetValue(block.Id, out Prop p) ? p : emptiedBlocks.GetValueOrDefault(block.Id);
+        if (prop == null || block.Drops == null) return null;
+        var rolled = new List<ItemStack>();
+        foreach (BlockDropItemStack drop in block.Drops)
+        {
+            if (drop?.Code == null || !IsMaterial(prop, drop.Code)) continue;
+            ItemStack stack = drop.ToRandomItemstackForPlayer(byPlayer, world, quantity);
+            if (stack != null) rolled.Add(stack);
+        }
+        return rolled.ToArray();
+    }
+
+    // ----- The search itself (server) -----
+
+    /// <summary>
+    /// Searches the prop at <paramref name="pos"/> as <paramref name="actor"/> (a player's entity, or a straw dummy in the tests): rolls the
+    /// loot it would give broken (the scarcity setting, the level's class and the party all apply, as the same drop code
+    /// rolls it; <paramref name="player"/>'s level-depth extras too), without its materials, hands each stack to
+    /// <paramref name="give"/> (which takes what it can off the stack) and sets down what is left at the prop. The prop is
+    /// swapped for its emptied block or its position remembered before anything is given, so two searchers never both get it.
+    /// </summary>
+    public Outcome Search(BlockPos pos, Entity actor, IServerPlayer player, System.Func<ItemStack, bool> give, List<ItemStack> given = null)
+    {
+        IWorldAccessor world = sapi.World;
+        IBlockAccessor ba = world.BlockAccessor;
+        Block block = ba.GetBlock(pos);
+        if (!full.TryGetValue(block.Id, out Prop prop)) return emptiedBlocks.ContainsKey(block.Id) ? Outcome.AlreadySearched : Outcome.NotSearchable;
+        if (IsSearched(pos, block)) return Outcome.AlreadySearched;
+
+        // Roll it all first, then mark: the roll reads the block as it stands
+        var loot = new List<ItemStack>();
+        Entity previous = ScarcitySystem.testBreaker;
+        ScarcitySystem.testBreaker = actor;
+        try
+        {
+            // (No player: a saw in hand would take the prop whole. The party counts the actor)
+            ItemStack[] rolled = block.GetDrops(world, pos, null, 1f);
+            if (rolled != null)
+                foreach (ItemStack stack in rolled)
+                    if (stack != null && stack.StackSize > 0 && !IsMaterial(prop, stack.Collectible)) loot.Add(stack);
+            // The deeper levels' fuller caches (Rewards): its contents again and what else was in it, as when it is broken
+            if (player != null && player.WorldData.CurrentGameMode == EnumGameMode.Survival)
+                sapi.ModLoader.GetModSystem<Rewards>()?.SearchBonus(player, pos, block, (stack, _) =>
+                {
+                    if (stack == null || stack.StackSize <= 0 || IsMaterial(prop, stack.Collectible)) return;
+                    // (A saw in hand makes "its contents again" the prop itself: not loot)
+                    if (stack.Collectible is Block b && b.Code.Domain == "backrooms" && b.FirstCodePart() == block.FirstCodePart()) return;
+                    loot.Add(stack);
+                });
+        }
+        finally { ScarcitySystem.testBreaker = previous; }
+
+        MarkSearched(pos, block, prop);
+        var centre = pos.ToVec3d().Add(0.5, 0.5, 0.5);
+        sapi.ModLoader.GetModSystem<MenaceSystem>()?.RaiseNoise(centre.AddCopy(0, 0.5, 0), actor != null && Senses.Sneaking(actor) ? MenaceSystem.QuietDoorLoudness : MenaceSystem.DoorLoudness, "search", actor);
+        world.PlaySoundAt(new AssetLocation("game:sounds/block/basketopen"), centre.X, centre.Y, centre.Z, null, true, 12, 0.6f);
+
+        foreach (ItemStack stack in loot)
+        {
+            given?.Add(stack.Clone());
+            give(stack);
+            // What does not fit falls at the prop, as if it were broken
+            if (stack.StackSize > 0) world.SpawnItemEntity(stack, centre);
+        }
+        return loot.Count > 0 ? Outcome.Found : Outcome.FoundNothing;
+    }
+
+    private void MarkSearched(BlockPos pos, Block block, Prop prop)
+    {
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        if (prop.Emptied != null)
+        {
+            ba.ExchangeBlock(prop.Emptied.Id, pos);
+            ba.MarkBlockDirty(pos);
+            return;
+        }
+        remembered[(pos.X, pos.Y, pos.Z)] = block.Code.ToString();
+        dirty = true;
+    }
+
+    /// <summary>Forgets a remembered position once the block there has been broken (a tick later: the break's other handlers still see it searched).</summary>
+    private void OnBrokeBlock(IServerPlayer byPlayer, int oldBlockId, BlockSelection sel)
+    {
+        if (sel?.Position == null) return;
+        var key = (sel.Position.X, sel.Position.Y, sel.Position.Z);
+        if (!remembered.ContainsKey(key)) return;
+        sapi.Event.EnqueueMainThreadTask(() =>
+        {
+            if (remembered.Remove(key)) dirty = true;
+        }, "backrooms-searched-forget");
+    }
+
+    /// <summary>Whether the block just broken at a position (the id it had) was a searched prop; Rewards' extra rolls are not made for one.</summary>
+    internal bool BrokeSearched(BlockPos pos, int oldBlockId)
+    {
+        if (emptiedBlocks.ContainsKey(oldBlockId)) return true;
+        return full.ContainsKey(oldBlockId) && remembered.ContainsKey((pos.X, pos.Y, pos.Z));
+    }
+
+    // ----- Held interactions (server: who began, and when) -----
+
+    private const long LagSlackMs = 300;
+    private readonly Dictionary<string, (BlockPos Pos, long StartMs, float Health)> rummaging = new();
+
+    private static float HealthOf(Entity entity) => entity?.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth") ?? 0f;
+
+    internal void Began(IPlayer player, BlockPos pos)
+    {
+        if (sapi == null || player?.Entity == null) return;
+        Block block = sapi.World.BlockAccessor.GetBlock(pos);
+        if (IsSearched(pos, block))
+        {
+            rummaging.Remove(player.PlayerUID);
+            if (player is IServerPlayer sp)
+                sp.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(sp, "backrooms:search-empty"), EnumChatType.Notification);
+            return;
+        }
+        rummaging[player.PlayerUID] = (pos.Copy(), sapi.World.ElapsedMilliseconds, HealthOf(player.Entity));
+    }
+
+    /// <summary>Server, each step of the hold: false once the player has been hurt (it ends).</summary>
+    internal bool Holding(IPlayer player)
+    {
+        if (sapi == null || player?.Entity == null) return true;
+        if (!rummaging.TryGetValue(player.PlayerUID, out var began)) return true;
+        if (HealthOf(player.Entity) < began.Health - 0.01f)
+        {
+            rummaging.Remove(player.PlayerUID);
+            return false;
+        }
+        return true;
+    }
+
+    internal void Cancelled(IPlayer player)
+    {
+        if (player != null) rummaging.Remove(player.PlayerUID);
+    }
+
+    /// <summary>Server, on the player letting go: if they held it the whole time and were not hurt, the rummage is done.</summary>
+    internal void Finished(IServerPlayer player, BlockPos pos, float secondsUsed)
+    {
+        if (!rummaging.Remove(player.PlayerUID, out var began)) return;
+        if (secondsUsed < Seconds - 0.1f || sapi.World.ElapsedMilliseconds - began.StartMs < (long)(Seconds * 1000) - LagSlackMs) return;
+        if (!began.Pos.Equals(pos) || HealthOf(player.Entity) < began.Health - 0.01f) return;
+        // (Searching a claimed prop is using it)
+        if (!sapi.World.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use)) return;
+        Outcome outcome = Search(pos, player.Entity, player, stack => player.InventoryManager.TryGiveItemstack(stack, slotNotifyEffect: true));
+        switch (outcome)
+        {
+            case Outcome.AlreadySearched:
+                player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:search-empty"), EnumChatType.Notification);
+                break;
+            case Outcome.FoundNothing:
+                player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:search-nothing"), EnumChatType.Notification);
+                break;
+        }
+    }
+
+    // ----- Saving -----
+
+    public override void StartServerSide(ICoreServerAPI api)
+    {
+        sapi = api;
+        api.Event.SaveGameLoaded += Load;
+        api.Event.GameWorldSave += Save;
+        api.Event.PlayerDisconnect += player => rummaging.Remove(player.PlayerUID);
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => api.Event.DidBreakBlock += OnBrokeBlock);
+        api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () => api.ChatCommands.Get("backrooms")?
+            .BeginSubCommand("searchlist")
+                .WithDescription("Dev test: lists every prop that can be searched (config/searchables.json), what it gives to a search and what it is made of, and its emptied block; the full list goes to a file in the temp folder")
+                .RequiresPrivilege(Privilege.controlserver)
+                .HandleWith(_ => ListSearchables())
+            .EndSubCommand());
+    }
+
+    private void Load()
+    {
+        remembered.Clear();
+        try
+        {
+            byte[] data = sapi.WorldManager.SaveGame.GetData(SaveKey);
+            if (data == null) return;
+            foreach (string line in Encoding.UTF8.GetString(data).Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] part = line.Trim().Split(' ', 4);
+                if (part.Length == 4 && int.TryParse(part[0], out int x) && int.TryParse(part[1], out int y) && int.TryParse(part[2], out int z))
+                    remembered[(x, y, z)] = part[3];
+            }
+        }
+        catch (Exception ex)
+        {
+            sapi.Logger.Error("[backrooms] searching: could not read the searched props; they count as unsearched: {0}", ex);
+            try
+            {
+                byte[] raw = sapi.WorldManager.SaveGame.GetData(SaveKey);
+                if (raw != null && sapi.WorldManager.SaveGame.GetData(SaveKey + "-unreadable") == null) sapi.WorldManager.SaveGame.StoreData(SaveKey + "-unreadable", raw);
+            }
+            catch (Exception) { }
+            remembered.Clear();
+        }
+    }
+
+    private void Save()
+    {
+        if (!dirty) return;
+        dirty = false;
+        var text = new StringBuilder();
+        foreach (var ((x, y, z), code) in remembered) text.Append(x).Append(' ').Append(y).Append(' ').Append(z).Append(' ').Append(code).Append('\n');
+        sapi.WorldManager.SaveGame.StoreData(SaveKey, Encoding.UTF8.GetBytes(text.ToString()));
+    }
+
+    /// <summary>How many positions are remembered as searched (tests).</summary>
+    public int RememberedCount => remembered.Count;
+
+    /// <summary>Saves the remembered positions now, and forgets them in memory so that the next read comes from the save data (tests of a restart).</summary>
+    public void ReloadForTest()
+    {
+        dirty = true;
+        Save();
+        Load();
+    }
+
+    // ----- The list (dev) -----
+
+    private TextCommandResult ListSearchables()
+    {
+        var all = new StringBuilder();
+        var groups = new SortedDictionary<string, (string Emptied, SortedSet<string> Loot, SortedSet<string> Materials)>();
+        foreach (Block block in api.World.Blocks)
+        {
+            if (block?.Code == null || !full.TryGetValue(block.Id, out Prop prop)) continue;
+            string family = block.Code.Domain + ":" + prop.Entry.block;
+            if (!groups.TryGetValue(family, out var g)) groups[family] = g = (prop.Entry.emptied ?? "(remembered)", new SortedSet<string>(), new SortedSet<string>());
+            if (block.Drops != null)
+                foreach (BlockDropItemStack drop in block.Drops)
+                    if (drop?.Code != null) (IsMaterial(prop, drop.Code) ? g.Materials : g.Loot).Add(drop.Code.ToShortString());
+        }
+        foreach (var (family, g) in groups)
+            all.Append(family).Append(" -> ").Append(g.Emptied).Append("\n  loot: ").Append(string.Join(", ", g.Loot)).Append("\n  materials: ").Append(string.Join(", ", g.Materials)).Append('\n');
+        // And every block of ours that gives drops but is not in the table, for the table's author
+        var rest = new SortedDictionary<string, SortedSet<string>>();
+        foreach (Block block in api.World.Blocks)
+        {
+            if (block?.Code == null || block.Code.Domain != "backrooms" || block.Id == 0 || block.Drops == null || block.Drops.Length == 0) continue;
+            if (full.ContainsKey(block.Id) || emptiedBlocks.ContainsKey(block.Id)) continue;
+            string first = block.FirstCodePart();
+            // (A level's own props share their first part: l14-cabinet, fun-shelf)
+            if (System.Text.RegularExpressions.Regex.IsMatch(first, "^(l[0-9]+|fun|end|run|basement|hub)$") && block.Code.Path.Split('-').Length > 1) first += "-" + block.Code.Path.Split('-')[1];
+            if (!rest.TryGetValue(first, out var set)) rest[first] = set = new SortedSet<string>();
+            foreach (BlockDropItemStack drop in block.Drops)
+                if (drop?.Code != null && drop.Code.Path is not ("rubble" or "carpetfibre" or "wallpaperstrip") && !IsMaterial(new Prop { Materials = defaultMaterials }, drop.Code)) set.Add(drop.Code.ToShortString());
+        }
+        all.Append("\nNOT IN THE TABLE (first code part: drops that are not default materials)\n");
+        foreach (var (first, set) in rest.Where(r => r.Value.Count > 0)) all.Append(first).Append(": ").Append(string.Join(", ", set)).Append('\n');
+        string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "night-r2search");
+        System.IO.Directory.CreateDirectory(dir);
+        string file = System.IO.Path.Combine(dir, "searchlist.txt");
+        System.IO.File.WriteAllText(file, all.ToString());
+        return TextCommandResult.Success($"{groups.Count} searchable families, {full.Count} blocks, {emptiedBlocks.Count} emptied blocks; full list in {file}");
+    }
+}
+
+/// <summary>
+/// Gives a searchable prop (and its emptied block) the search: hold right-click on it for <see cref="SearchSystem.Seconds"/>.
+/// Letting go, looking away or being hurt before then ends it with nothing found; the loot comes in
+/// <see cref="OnBlockInteractStop"/> on the server, on the server's own count of how long it was held. It also makes a
+/// searched prop break for its materials only.
+/// </summary>
+public class BlockBehaviorSearchable : BlockBehavior
+{
+    private readonly bool isFull;
+    private WorldInteraction[] help;
+
+    public BlockBehaviorSearchable(Block block, bool isFull) : base(block)
+    {
+        this.isFull = isFull;
+    }
+
+    private static bool Wanted(IPlayer player)
+    {
+        EntityPlayer entity = player?.Entity;
+        if (entity == null) return false;
+        // (Crouched with something in hand, a right-click sets it down)
+        return !(entity.Controls.ShiftKey && player.InventoryManager?.ActiveHotbarSlot?.Empty == false);
+    }
+
+    public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+    {
+        if (blockSel?.Position == null || !Wanted(byPlayer)) return false;
+        handling = EnumHandling.PreventSubsequent;
+        BlockPos pos = blockSel.Position;
+        if (world.Side == EnumAppSide.Server) SearchSystem.Of(world)?.Began(byPlayer, pos);
+        world.PlaySoundAt(new AssetLocation("game:sounds/block/cloth"), pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, byPlayer, true, 10, 0.5f);
+        EntityPlayer entity = byPlayer.Entity;
+        world.RegisterCallback(_ => Rustle(world, entity, byPlayer, pos, 5), 450);
+        return true;
+    }
+
+    /// <summary>The sound of rummaging, every so often while the hold lasts.</summary>
+    private static void Rustle(IWorldAccessor world, EntityPlayer entity, IPlayer player, BlockPos pos, int repeats)
+    {
+        if (repeats <= 0 || entity.Controls.HandUse != EnumHandInteract.BlockInteract) return;
+        world.PlaySoundAt(new AssetLocation("game:sounds/block/cloth"), pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, player, true, 10, 0.5f);
+        world.RegisterCallback(_ => Rustle(world, entity, player, pos, repeats - 1), 450);
+    }
+
+    public override bool OnBlockInteractStep(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+    {
+        if (!Wanted(byPlayer)) return false;
+        handling = EnumHandling.PreventSubsequent;
+        // (The server keeps it open until the client's stop arrives, unless the player was hurt)
+        if (world.Side == EnumAppSide.Server) return SearchSystem.Of(world)?.Holding(byPlayer) ?? true;
+        return secondsUsed < SearchSystem.Seconds;
+    }
+
+    public override void OnBlockInteractStop(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+    {
+        if (!Wanted(byPlayer)) return;
+        handling = EnumHandling.PreventSubsequent;
+        if (world.Side != EnumAppSide.Server || byPlayer is not IServerPlayer player || blockSel?.Position == null) return;
+        SearchSystem.Of(world)?.Finished(player, blockSel.Position, secondsUsed);
+    }
+
+    public override bool OnBlockInteractCancel(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+    {
+        if (!Wanted(byPlayer)) return false;
+        handling = EnumHandling.PreventSubsequent;
+        if (world.Side == EnumAppSide.Server) SearchSystem.Of(world)?.Cancelled(byPlayer);
+        return true;
+    }
+
+    public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, ref float dropQuantityMultiplier, ref EnumHandling handling)
+    {
+        if (world.Side != EnumAppSide.Server) return null;
+        SearchSystem search = SearchSystem.Of(world);
+        if (search == null || !search.IsSearched(pos, block)) return null;
+        // (Taken apart whole with a saw or hammer: the other behaviour's drop)
+        if (block.GetBehavior<BlockBehaviorDismantle>() is { } dismantle && dismantle.TakesWhole(byPlayer?.InventoryManager?.ActiveHotbarSlot)) return null;
+        handling = EnumHandling.PreventSubsequent;
+        return search.RollMaterials(world, block, byPlayer, dropQuantityMultiplier);
+    }
+
+    public override int GetPlacedBlockInteractionHelpCount(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling) => 1;
+
+    public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling)
+    {
+        help ??= new[] { new WorldInteraction { ActionLangCode = "backrooms:heldhelp-search", MouseButton = EnumMouseButton.Right } };
+        return help;
+    }
+}
