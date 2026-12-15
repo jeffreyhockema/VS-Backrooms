@@ -1,0 +1,1007 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"hotelbookpages": "backrooms:block/detail/hotelbookpages",
+		"hotelbookspines": "backrooms:block/detail/hotelbookspines",
+		"mahogany": "backrooms:block/level5/mahogany"
+	},
+	"elements": [
+		{
+			"name": "SideL",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				1,
+				30,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "SideR",
+			"from": [
+				15,
+				0,
+				8
+			],
+			"to": [
+				16,
+				30,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Back",
+			"from": [
+				1,
+				0,
+				15.5
+			],
+			"to": [
+				15,
+				30,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Crown",
+			"from": [
+				-0.5,
+				30,
+				7.5
+			],
+			"to": [
+				16.5,
+				31,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8.5,
+						1
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8.5,
+						1
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						8.5
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						8.5
+					]
+				}
+			}
+		},
+		{
+			"name": "CrownTop",
+			"from": [
+				0,
+				31,
+				8
+			],
+			"to": [
+				16,
+				31.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						8,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						16,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Plinth",
+			"from": [
+				1,
+				0,
+				8
+			],
+			"to": [
+				15,
+				1,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.5,
+						1
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.5,
+						1
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.5
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Shelf0",
+			"from": [
+				1,
+				7.5,
+				8.5
+			],
+			"to": [
+				15,
+				8.25,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Lip0",
+			"from": [
+				1,
+				7.5,
+				8
+			],
+			"to": [
+				15,
+				8.5,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Shelf1",
+			"from": [
+				1,
+				15,
+				8.5
+			],
+			"to": [
+				15,
+				15.75,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Lip1",
+			"from": [
+				1,
+				15,
+				8
+			],
+			"to": [
+				15,
+				16,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Shelf2",
+			"from": [
+				1,
+				22.5,
+				8.5
+			],
+			"to": [
+				15,
+				23.25,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						7.0,
+						0.75
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						7.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Lip2",
+			"from": [
+				1,
+				22.5,
+				8
+			],
+			"to": [
+				15,
+				23.5,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"south": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#mahogany",
+					"uv": [
+						0,
+						0,
+						14,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Book1460_3",
+			"from": [
+				4.9382,
+				1,
+				9.4102
+			],
+			"to": [
+				5.9382,
+				6.3,
+				15.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"east": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"west": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"up": {
+					"texture": "#hotelbookpages",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5.8398
+					]
+				}
+			},
+			"rotationOrigin": [
+				5.9382,
+				1,
+				12
+			],
+			"rotationZ": -22.5
+		},
+		{
+			"name": "Flat1463_0",
+			"from": [
+				7.3229,
+				23.5,
+				9.75
+			],
+			"to": [
+				11.1488,
+				24.4,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"east": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"west": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"up": {
+					"texture": "#hotelbookpages",
+					"uv": [
+						0,
+						0,
+						3.8259,
+						5.25
+					]
+				}
+			}
+		},
+		{
+			"name": "Book1462_5",
+			"from": [
+				7.4791,
+				16,
+				9.4232
+			],
+			"to": [
+				8.2291,
+				20.6989,
+				15.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"east": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"west": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						2,
+						8,
+						4,
+						14
+					]
+				},
+				"up": {
+					"texture": "#hotelbookpages",
+					"uv": [
+						0,
+						0,
+						0.75,
+						5.8268
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.2291,
+				16,
+				12
+			],
+			"rotationZ": -22.5
+		},
+		{
+			"name": "Fallen",
+			"from": [
+				8.2696,
+				8.5,
+				9.9551
+			],
+			"to": [
+				9.7696,
+				13.5206,
+				15.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						14,
+						8,
+						16,
+						14
+					]
+				},
+				"east": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						14,
+						8,
+						16,
+						14
+					]
+				},
+				"west": {
+					"texture": "#hotelbookspines",
+					"uv": [
+						14,
+						8,
+						16,
+						14
+					]
+				},
+				"up": {
+					"texture": "#hotelbookpages",
+					"uv": [
+						0,
+						0,
+						1.5,
+						5.2949
+					]
+				}
+			},
+			"rotationOrigin": [
+				9.7696,
+				8.5,
+				12.0
+			],
+			"rotationZ": -90
+		}
+	]
+}

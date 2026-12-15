@@ -1,0 +1,507 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"dresserfront": "backrooms:block/detail/dresserfront",
+		"dresserwood": "backrooms:block/detail/dresserwood",
+		"hollow": "backrooms:block/detail/emptied-hollow",
+		"inside": "backrooms:block/detail/cabinetbare-inside"
+	},
+	"elements": [
+		{
+			"name": "Body",
+			"from": [
+				1,
+				0,
+				4
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"east": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						11,
+						15
+					]
+				},
+				"west": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						11,
+						15
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						14,
+						11
+					]
+				},
+				"south": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						14,
+						15
+					]
+				}
+			}
+		},
+		{
+			"name": "Front",
+			"from": [
+				1,
+				0,
+				4
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#dresserfront",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Slot0",
+			"from": [
+				1.875,
+				10.3125,
+				3.94
+			],
+			"to": [
+				14.125,
+				14.0625,
+				4.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Front0",
+			"from": [
+				1.875,
+				10.3125,
+				0.1
+			],
+			"to": [
+				14.125,
+				14.0625,
+				0.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#dresserfront",
+					"uv": [
+						1,
+						1,
+						15,
+						5
+					]
+				},
+				"east": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.7,
+						3.75
+					]
+				},
+				"south": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						12.25,
+						3.75
+					]
+				},
+				"west": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.7,
+						3.75
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						12.25,
+						0.7
+					]
+				},
+				"down": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						12.25,
+						0.7
+					]
+				}
+			}
+		},
+		{
+			"name": "D0SideW",
+			"from": [
+				2.275,
+				10.6125,
+				0.8
+			],
+			"to": [
+				2.625,
+				13.4625,
+				4.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						3.2,
+						2.85
+					]
+				},
+				"west": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						3.2,
+						2.85
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.35,
+						3.2
+					]
+				}
+			}
+		},
+		{
+			"name": "D0SideE",
+			"from": [
+				13.375,
+				10.6125,
+				0.8
+			],
+			"to": [
+				13.725,
+				13.4625,
+				4.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						3.2,
+						2.85
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						3.2,
+						2.85
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.35,
+						3.2
+					]
+				}
+			}
+		},
+		{
+			"name": "D0Bottom",
+			"from": [
+				2.275,
+				10.6125,
+				0.8
+			],
+			"to": [
+				13.725,
+				10.9625,
+				4.0
+			],
+			"faces": {
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						11.45,
+						3.2
+					]
+				},
+				"down": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						11.45,
+						3.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Slot1",
+			"from": [
+				1.875,
+				5.625,
+				3.94
+			],
+			"to": [
+				14.125,
+				9.375,
+				4.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Front1",
+			"from": [
+				1.875,
+				5.625,
+				1.7
+			],
+			"to": [
+				14.125,
+				9.375,
+				2.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#dresserfront",
+					"uv": [
+						1,
+						6,
+						15,
+						10
+					]
+				},
+				"east": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.7,
+						3.75
+					]
+				},
+				"south": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						12.25,
+						3.75
+					]
+				},
+				"west": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.7,
+						3.75
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						12.25,
+						0.7
+					]
+				},
+				"down": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						12.25,
+						0.7
+					]
+				}
+			}
+		},
+		{
+			"name": "D1SideW",
+			"from": [
+				2.275,
+				5.925,
+				2.4
+			],
+			"to": [
+				2.625,
+				8.775,
+				4.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.85
+					]
+				},
+				"west": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.85
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.35,
+						1.6
+					]
+				}
+			}
+		},
+		{
+			"name": "D1SideE",
+			"from": [
+				13.375,
+				5.925,
+				2.4
+			],
+			"to": [
+				13.725,
+				8.775,
+				4.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.85
+					]
+				},
+				"west": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.85
+					]
+				},
+				"up": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						0.35,
+						1.6
+					]
+				}
+			}
+		},
+		{
+			"name": "D1Bottom",
+			"from": [
+				2.275,
+				5.925,
+				2.4
+			],
+			"to": [
+				13.725,
+				6.275,
+				4.0
+			],
+			"faces": {
+				"up": {
+					"texture": "#inside",
+					"uv": [
+						0,
+						0,
+						11.45,
+						1.6
+					]
+				},
+				"down": {
+					"texture": "#dresserwood",
+					"uv": [
+						0,
+						0,
+						11.45,
+						1.6
+					]
+				}
+			}
+		}
+	]
+}

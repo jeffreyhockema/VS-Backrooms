@@ -1,0 +1,2117 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"filing": "backrooms:block/level4/filing",
+		"filingtop": "backrooms:block/level4/filing-top",
+		"metal": "backrooms:block/props/metal",
+		"metaldark": "backrooms:block/props/metal-dark",
+		"filinglabel": "backrooms:block/detail/filinglabel",
+		"hollow": "backrooms:block/detail/emptied-hollow"
+	},
+	"elements": [
+		{
+			"name": "Carcass",
+			"from": [
+				2,
+				0.75,
+				2.5
+			],
+			"to": [
+				14,
+				15.5,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12,
+						14.75
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12,
+						14.75
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						14.75
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						14.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Plinth",
+			"from": [
+				2.5,
+				0,
+				3
+			],
+			"to": [
+				13.5,
+				0.75,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				},
+				"south": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				},
+				"east": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						10.5,
+						0.75
+					]
+				},
+				"west": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						10.5,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Lid",
+			"from": [
+				1.75,
+				15.5,
+				2.25
+			],
+			"to": [
+				14.25,
+				16,
+				14.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#filingtop",
+					"uv": [
+						0,
+						0,
+						12.5,
+						12.0
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						12.5,
+						12.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer0Z",
+			"from": [
+				2.5,
+				1.25,
+				1.75
+			],
+			"to": [
+				13.5,
+				5.0,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						3.75
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						3.75
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						3.75
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						3.75
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer0X",
+			"from": [
+				2.25,
+				1.25,
+				2.0
+			],
+			"to": [
+				13.75,
+				5.0,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						3.75
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						3.75
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						3.75
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						3.75
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer0Y",
+			"from": [
+				2.5,
+				1.0,
+				2.0
+			],
+			"to": [
+				13.5,
+				5.25,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull0Bar",
+			"from": [
+				6.25,
+				2.5,
+				0.75
+			],
+			"to": [
+				9.75,
+				3.0,
+				1.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull0Post0",
+			"from": [
+				6.3,
+				2.55,
+				1.25
+			],
+			"to": [
+				6.7,
+				2.95,
+				1.75
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull0Post1",
+			"from": [
+				9.3,
+				2.55,
+				1.25
+			],
+			"to": [
+				9.7,
+				2.95,
+				1.75
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Label0",
+			"from": [
+				6.75,
+				3.75,
+				1.5
+			],
+			"to": [
+				9.25,
+				4.5,
+				1.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#filinglabel",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer2Z",
+			"from": [
+				2.5,
+				10.75,
+				-2.25
+			],
+			"to": [
+				13.5,
+				15.0,
+				-1.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						4.25
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						4.25
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer2X",
+			"from": [
+				2.25,
+				10.75,
+				-2.0
+			],
+			"to": [
+				13.75,
+				15.0,
+				-1.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						4.25
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						4.25
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer2Y",
+			"from": [
+				2.5,
+				10.5,
+				-2.0
+			],
+			"to": [
+				13.5,
+				15.25,
+				-1.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.75
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.75
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.75
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.75
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull2Bar",
+			"from": [
+				6.25,
+				12.5,
+				-3.25
+			],
+			"to": [
+				9.75,
+				13.0,
+				-2.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull2Post0",
+			"from": [
+				6.3,
+				12.55,
+				-2.75
+			],
+			"to": [
+				6.7,
+				12.95,
+				-2.25
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull2Post1",
+			"from": [
+				9.3,
+				12.55,
+				-2.75
+			],
+			"to": [
+				9.7,
+				12.95,
+				-2.25
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Label2",
+			"from": [
+				6.75,
+				13.75,
+				-2.5
+			],
+			"to": [
+				9.25,
+				14.5,
+				-2.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#filinglabel",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Lock",
+			"from": [
+				11.5,
+				13.75,
+				-2.75
+			],
+			"to": [
+				12.5,
+				14.75,
+				-2.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						1.0
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "D2SideW",
+			"from": [
+				2.8,
+				10.9,
+				-1.5
+			],
+			"to": [
+				3.15,
+				14.4,
+				2.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						4.0,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						4.0,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.35,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "D2SideE",
+			"from": [
+				12.85,
+				10.9,
+				-1.5
+			],
+			"to": [
+				13.2,
+				14.4,
+				2.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						4.0,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						4.0,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.35,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "D2Bottom",
+			"from": [
+				2.8,
+				10.9,
+				-1.5
+			],
+			"to": [
+				13.2,
+				11.25,
+				2.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						10.4,
+						4.0
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						10.4,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "D2RailW",
+			"from": [
+				3.2,
+				13.8,
+				-1.5
+			],
+			"to": [
+				3.45,
+				14.05,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.25
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.25
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						4.0
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "D2RailE",
+			"from": [
+				12.55,
+				13.8,
+				-1.5
+			],
+			"to": [
+				12.8,
+				14.05,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.25
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.25
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						4.0
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						4.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Slot2",
+			"from": [
+				2.5,
+				10.5,
+				2.44
+			],
+			"to": [
+				13.5,
+				15.0,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer1Z",
+			"from": [
+				2.5,
+				5.75,
+				0.0
+			],
+			"to": [
+				13.5,
+				10.0,
+				0.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						4.25
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.25
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.75,
+						4.25
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer1X",
+			"from": [
+				2.25,
+				5.75,
+				0.25
+			],
+			"to": [
+				13.75,
+				10.0,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						4.25
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						4.25
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.25
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Drawer1Y",
+			"from": [
+				2.5,
+				5.5,
+				0.25
+			],
+			"to": [
+				13.5,
+				10.25,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.75
+					]
+				},
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.75
+					]
+				},
+				"south": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						4.75
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.5,
+						4.75
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						11.0,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull1Bar",
+			"from": [
+				6.25,
+				7.5,
+				-1.0
+			],
+			"to": [
+				9.75,
+				8.0,
+				-0.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						3.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull1Post0",
+			"from": [
+				6.3,
+				7.55,
+				-0.5
+			],
+			"to": [
+				6.7,
+				7.95,
+				0.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Pull1Post1",
+			"from": [
+				9.3,
+				7.55,
+				-0.5
+			],
+			"to": [
+				9.7,
+				7.95,
+				0.0
+			],
+			"faces": {
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.5,
+						0.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Label1",
+			"from": [
+				6.75,
+				8.75,
+				-0.25
+			],
+			"to": [
+				9.25,
+				9.5,
+				0.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#filinglabel",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0.5,
+						0.5,
+						7.5,
+						3.5
+					]
+				}
+			}
+		},
+		{
+			"name": "D1SideW",
+			"from": [
+				2.8,
+				5.9,
+				0.75
+			],
+			"to": [
+				3.15,
+				9.4,
+				2.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						1.75,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						1.75,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.35,
+						1.75
+					]
+				}
+			}
+		},
+		{
+			"name": "D1SideE",
+			"from": [
+				12.85,
+				5.9,
+				0.75
+			],
+			"to": [
+				13.2,
+				9.4,
+				2.5
+			],
+			"faces": {
+				"east": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						1.75,
+						3.5
+					]
+				},
+				"west": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						1.75,
+						3.5
+					]
+				},
+				"up": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						0.35,
+						1.75
+					]
+				}
+			}
+		},
+		{
+			"name": "D1Bottom",
+			"from": [
+				2.8,
+				5.9,
+				0.75
+			],
+			"to": [
+				13.2,
+				6.25,
+				2.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						10.4,
+						1.75
+					]
+				},
+				"down": {
+					"texture": "#filing",
+					"uv": [
+						0,
+						0,
+						10.4,
+						1.75
+					]
+				}
+			}
+		},
+		{
+			"name": "D1RailW",
+			"from": [
+				3.2,
+				8.8,
+				0.75
+			],
+			"to": [
+				3.45,
+				9.05,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.75,
+						0.25
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.75,
+						0.25
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						1.75
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						1.75
+					]
+				}
+			}
+		},
+		{
+			"name": "D1RailE",
+			"from": [
+				12.55,
+				8.8,
+				0.75
+			],
+			"to": [
+				12.8,
+				9.05,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.75,
+						0.25
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						0.25
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						1.75,
+						0.25
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						1.75
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						0.25,
+						1.75
+					]
+				}
+			}
+		},
+		{
+			"name": "Slot1",
+			"from": [
+				2.5,
+				5.5,
+				2.44
+			],
+			"to": [
+				13.5,
+				10.0,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#hollow",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		}
+	]
+}
