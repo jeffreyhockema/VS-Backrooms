@@ -1093,7 +1093,7 @@ public sealed partial class WorldLayout
     }
 
     /// <summary>Each level's usual temperature, by the number it is kept as (14-30: Level !, Fun, the End, the Hub, 974, 3999, 188, 73, the Basement, 52, 31, 36, 120, 15, 23, 14, 47).</summary>
-    private static readonly float[] LevelTemperatures = { 22f, 28f, 38f, 35f, 15f, 20f, 8f, 12f, 9f, 14f, 18f, 17f, 29f, 21f, 20f, 22f, 19f, 20f, 21f, 24f, 21f, 30f, 14f, 18f, 16f, 21f, 26f, 20f, 16f, 19f, 11f };
+    private static readonly float[] LevelTemperatures = { 22f, 28f, 38f, 35f, 15f, 20f, 8f, 12f, 9f, 14f, 18f, 17f, 29f, 21f, 20f, 22f, 19f, 20f, 21f, 24f, 21f, 30f, 14f, 18f, 12f, 21f, 26f, 20f, 16f, 19f, 11f };
 
     /// <summary>Indices along an edge that can be walked through.</summary>
     private static List<int> Passages(Edge edge)
