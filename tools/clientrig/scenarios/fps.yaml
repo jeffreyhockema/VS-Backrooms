@@ -1,4 +1,4 @@
-description: Frame-rate probe (run with BACKROOMS_RIG_UNCAPPED=1; change the level in the goto lines to compare levels): three arrivals in Level 3, 20 s still and 10 s each way, shotbot `fps` lines in chat.txt, and the server tick profile in server.log.
+description: 'Frame-rate probe (run with BACKROOMS_RIG_UNCAPPED=1; change the level in the goto lines to compare levels): three arrivals in Level 3, 20 s still and 10 s each way, shotbot `fps` lines in chat.txt, and the server tick profile in server.log.'
 steps:
   - expect_no_startup_issues: ""
   - server: /debug logticks 30
