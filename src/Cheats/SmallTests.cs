@@ -687,7 +687,48 @@ public partial class CheatSystem
                 if (materialCodes.Contains(st.Collectible.Code.ToString())) mats += st.StackSize; else food += st.StackSize;
         Check("an unsearched fridge breaks into food and materials", food > 0 && mats > 0, $" ({food} food, {mats} materials in {rolls} breaks)");
 
-        // 5. The one that stays for a restart
+        // 5. A kitchen cabinet the world made stripped: its leftovers (what breaking it gives) can be searched once, then nothing; unsearched, breaking it gives them
+        Block cabinet = Get("kitchencabinet-north"), bare = Get("kitchencabinetbare-north");
+        if (cabinet == null || bare == null) return TextCommandResult.Error("needs kitchencabinet-north and kitchencabinetbare-north");
+        BlockPos bpos = at.AddCopy(4, 0, 0);
+        ba.SetBlock(bare.Id, bpos);
+        long bareLoot = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, bpos, null, 1f) ?? Array.Empty<ItemStack>()) bareLoot += st.StackSize;
+        Check("an unsearched stripped cabinet still breaks into its leftovers", bareLoot > 0, $" ({bareLoot} items in {rolls} breaks)");
+        var bgiven = new List<ItemStack>();
+        var bout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 80 && bout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            bgiven.Clear();
+            ba.SetBlock(bare.Id, bpos);
+            bout = search.Search(bpos, actor, null, st => { st.StackSize = 0; return true; }, bgiven);
+        }
+        Check("a stripped cabinet is searched once for its leftovers", bout == Backrooms.Salvage.SearchSystem.Outcome.Found && ba.GetBlock(bpos).Id == bare.Id, " (" + string.Join(", ", bgiven.Select(g => g.StackSize + " " + g.Collectible.Code.ToShortString())) + ")");
+        Check("and then there is nothing left", search.Search(bpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        long bareAfter = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, bpos, null, 1f) ?? Array.Empty<ItemStack>()) bareAfter++;
+        Check("a searched stripped cabinet breaks into nothing more", bareAfter == 0, $" ({bareAfter} stacks in {rolls} breaks)");
+        // A full cabinet a player searches: its loot (knife, candle, seeds too) once, it becomes the bare cabinet, searched, and breaks into no more
+        BlockPos cpos = at.AddCopy(4, 0, 1);
+        var cgiven = new List<ItemStack>();
+        var cout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 80 && cout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            cgiven.Clear();
+            ba.SetBlock(cabinet.Id, cpos);
+            cout = search.Search(cpos, actor, null, st => { st.StackSize = 0; return true; }, cgiven);
+        }
+        Check("a full cabinet searched gives its loot", cout == Backrooms.Salvage.SearchSystem.Outcome.Found, " (" + string.Join(", ", cgiven.Select(g => g.StackSize + " " + g.Collectible.Code.ToShortString())) + ")");
+        Check("it became the bare cabinet", ba.GetBlock(cpos).Id == bare.Id);
+        Check("searched again: nothing left", search.Search(cpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        long cafter = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, cpos, null, 1f) ?? Array.Empty<ItemStack>()) cafter++;
+        Check("broken after, the knife, candle and seeds do not come twice", cafter == 0, $" ({cafter} stacks in {rolls} breaks)");
+
+        // 6. The one that stays for a restart
         if (phase == "set")
         {
             BlockPos keep = at.AddCopy(5, 0, 0);

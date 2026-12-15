@@ -1,5 +1,5 @@
 {
-	"_about": "Props that can be searched (hold right-click): block is a code path (it matches itself and its variants, desk matches desk-north; * wildcards ok), emptied is the block it becomes once searched (with {variant} placeholders, copying the full block's variants), or left out: the block stays and its position is remembered as searched. materials replaces the default list for that prop: item codes (wildcards ok) of what the prop is made of, which a search never gives and a searched prop still breaks into. To add an emptied block later, just give its code here.",
+	"_about": "Props that can be searched (hold right-click): block is a code path (it matches itself and its variants, desk matches desk-north; * wildcards ok), emptied is the block it becomes once searched (with {variant} placeholders, copying the full block's variants), or left out: the block stays and its position is remembered as searched. materials replaces the default list for that prop (extraMaterials adds to it): item codes (wildcards ok) of what the prop is made of, which a search never gives and a searched prop still breaks into. To add an emptied block later, just give its code here. A stripped block the world made (an emptied block nobody searched) can be searched once for what breaking it gives, minus materials; a full prop a player searches becomes its emptied block and is remembered as searched there.",
 	"materials": [
 		"game:plank-*", "game:stick", "game:firewood", "game:metalnailsandstrips-*", "metalbracket", "scrapwire", "game:cloth-plain", "game:linen-*", "glassshard", "potshard", "game:rope", "game:metalbit-*", "game:gear-rusty", "rottenwood", "game:soil-*", "game:charcoal"
 	],
@@ -66,6 +66,35 @@
 		{"block": "backpack"},
 		{"block": "toybox"},
 		{"block": "seedsacks"},
-		{"block": "suitcase"}
+		{"block": "suitcase"},
+		{"block": "l974-closetrod"},
+		{"block": "l974-nightstand"},
+		{"block": "l974-plushheap"},
+		{"block": "run-bedside"},
+		{"block": "run-boxes"},
+		{"block": "run-crashcart"},
+		{"block": "run-medcabinet"},
+		{"block": "run-safeshelf"},
+		{"block": "run-shelf"},
+		{"block": "run-tray"},
+		{"block": "end-shelf"},
+		{"block": "end-wallshelf"},
+		{"block": "end-catalogue"},
+		{"block": "l120-shelf"},
+		{"block": "l47-bookcase"},
+		{"block": "l47-shelf"},
+		{"block": "consoletable"},
+		{"block": "candelabra"},
+		{"block": "candlestubs"},
+		{"block": "stove"},
+		{"block": "fryer"},
+		{"block": "laundry"},
+		{"block": "l14-waitchair"},
+		{"block": "fun-caketins"},
+		{"block": "fun-magazinetable"},
+		{"block": "l3999-ticketpile"},
+		{"block": "end-tallshelf", "extraMaterials": ["game:shelf-*"]},
+		{"block": "end-stock", "extraMaterials": ["game:ladder-*"]},
+		{"block": "l3999-cabinet", "extraMaterials": ["l3999-circuitboard", "l3999-coinmech", "l3999-plastic"]}
 	]
 }

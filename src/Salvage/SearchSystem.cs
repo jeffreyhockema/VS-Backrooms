@@ -22,6 +22,8 @@ public class SearchEntry
     public string emptied;
     /// <summary>What this prop is made of (item codes, wildcards ok), in place of the table's default list: searching never gives it, and breaking a searched prop gives only it.</summary>
     public string[] materials;
+    /// <summary>What this prop is made of besides the table's default list.</summary>
+    public string[] extraMaterials;
 }
 
 /// <summary>The searchables table: which props can be searched, and what counts as the material they are made of.</summary>
@@ -101,7 +103,8 @@ public class SearchSystem : ModSystem
         int missing = 0;
         foreach (SearchEntry entry in table.props)
         {
-            (string, string)[] mats = entry.materials == null ? defaultMaterials : entry.materials.Select(c => Split(c)).ToArray();
+            (string, string)[] mats = entry.materials != null ? entry.materials.Select(c => Split(c)).ToArray()
+                : entry.extraMaterials == null ? defaultMaterials : defaultMaterials.Concat(entry.extraMaterials.Select(c => Split(c))).ToArray();
             foreach (Block block in api.World.Blocks)
             {
                 if (block?.Code == null || block.Code.Domain != "backrooms" || block.IsMissing || block.Id == 0) continue;
@@ -109,7 +112,7 @@ public class SearchSystem : ModSystem
                 if (!(wild ? WildcardUtil.Match(entry.block, block.Code.Path) : block.Code.Path == entry.block || block.Code.Path.StartsWith(entry.block + "-", StringComparison.Ordinal))) continue;
                 var prop = new Prop { Entry = entry, Materials = mats };
                 // (A part of a prop that gives nothing, or only what it is made of, has nothing to find)
-                if (block.Drops == null || !block.Drops.Any(d => d?.Code != null && !IsMaterial(prop, d.Code))) continue;
+                if (!HasLoot(prop, block)) continue;
                 if (entry.emptied != null)
                 {
                     string code = entry.emptied;
@@ -146,15 +149,27 @@ public class SearchSystem : ModSystem
     public bool IsSearched(BlockPos pos, Block block)
     {
         if (block == null) return false;
-        if (emptiedBlocks.ContainsKey(block.Id)) return true;
-        if (!full.ContainsKey(block.Id)) return false;
+        if (!full.ContainsKey(block.Id) && !emptiedBlocks.ContainsKey(block.Id)) return false;
         return remembered.TryGetValue((pos.X, pos.Y, pos.Z), out string code) && code == block.Code.ToString();
     }
+
+    /// <summary>
+    /// Whether there is nothing to find in the prop at a position: it has been searched (a player's search, which swaps a full prop
+    /// to its emptied block and remembers it there, or a search of one the world made stripped), or it is an emptied block that
+    /// gives nothing but its materials anyway.
+    /// </summary>
+    public bool NothingToFind(BlockPos pos, Block block)
+    {
+        if (IsSearched(pos, block)) return true;
+        return emptiedBlocks.TryGetValue(block.Id, out Prop prop) && !HasLoot(prop, block);
+    }
+
+    private bool HasLoot(Prop prop, Block block) => block.Drops != null && block.Drops.Any(d => d?.Code != null && !IsMaterial(prop, d.Code));
 
     /// <summary>Whether a block is one of the searchable props (full or emptied).</summary>
     public bool Knows(Block block) => block != null && (full.ContainsKey(block.Id) || emptiedBlocks.ContainsKey(block.Id));
 
-    /// <summary>Whether this block is the emptied form of a searchable prop (it is searched everywhere).</summary>
+    /// <summary>Whether this block is the emptied form of a searchable prop.</summary>
     public bool IsEmptiedBlock(int blockId) => emptiedBlocks.ContainsKey(blockId);
 
     private bool IsMaterial(Prop prop, CollectibleObject thing)
@@ -203,8 +218,8 @@ public class SearchSystem : ModSystem
         IWorldAccessor world = sapi.World;
         IBlockAccessor ba = world.BlockAccessor;
         Block block = ba.GetBlock(pos);
-        if (!full.TryGetValue(block.Id, out Prop prop)) return emptiedBlocks.ContainsKey(block.Id) ? Outcome.AlreadySearched : Outcome.NotSearchable;
-        if (IsSearched(pos, block)) return Outcome.AlreadySearched;
+        if (!full.TryGetValue(block.Id, out Prop prop) && !emptiedBlocks.TryGetValue(block.Id, out prop)) return Outcome.NotSearchable;
+        if (NothingToFind(pos, block)) return Outcome.AlreadySearched;
 
         // Roll it all first, then mark: the roll reads the block as it stands
         var loot = new List<ItemStack>();
@@ -247,13 +262,15 @@ public class SearchSystem : ModSystem
     private void MarkSearched(BlockPos pos, Block block, Prop prop)
     {
         IBlockAccessor ba = sapi.World.BlockAccessor;
-        if (prop.Emptied != null)
+        // (A full prop with an emptied block becomes it, and is remembered as searched in that form, so searching or breaking it gives no more of the loot; a stripped prop the world made is remembered as it is)
+        Block now = block;
+        if (prop.Emptied != null && block.Id != prop.Emptied.Id && full.ContainsKey(block.Id))
         {
             ba.ExchangeBlock(prop.Emptied.Id, pos);
             ba.MarkBlockDirty(pos);
-            return;
+            now = prop.Emptied;
         }
-        remembered[(pos.X, pos.Y, pos.Z)] = block.Code.ToString();
+        remembered[(pos.X, pos.Y, pos.Z)] = now.Code.ToString();
         dirty = true;
     }
 
@@ -272,8 +289,7 @@ public class SearchSystem : ModSystem
     /// <summary>Whether the block just broken at a position (the id it had) was a searched prop; Rewards' extra rolls are not made for one.</summary>
     internal bool BrokeSearched(BlockPos pos, int oldBlockId)
     {
-        if (emptiedBlocks.ContainsKey(oldBlockId)) return true;
-        return full.ContainsKey(oldBlockId) && remembered.ContainsKey((pos.X, pos.Y, pos.Z));
+        return (full.ContainsKey(oldBlockId) || emptiedBlocks.ContainsKey(oldBlockId)) && remembered.ContainsKey((pos.X, pos.Y, pos.Z));
     }
 
     // ----- Held interactions (server: who began, and when) -----
@@ -287,7 +303,7 @@ public class SearchSystem : ModSystem
     {
         if (sapi == null || player?.Entity == null) return;
         Block block = sapi.World.BlockAccessor.GetBlock(pos);
-        if (IsSearched(pos, block))
+        if (NothingToFind(pos, block))
         {
             rummaging.Remove(player.PlayerUID);
             if (player is IServerPlayer sp)
