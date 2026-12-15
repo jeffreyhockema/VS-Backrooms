@@ -304,7 +304,7 @@ public class GuiDialogCheats : GuiDialog
             B("Mangled's weather", "/backrooms mangled", "Its cold weather comes down on you; in the Suburbs, it then comes"),
             B("L10 fog spell", "/backrooms fogspell", "Moves the calendar on to the thick of the next spell of fog over Level 10's fields"),
             B("Stability blackout", "/backrooms blackout", "The blackout of a minute at zero stability, now: the lights go, then you wake a level back"),
-            B("L Fun Party Fever", "/backrooms fever 0.5", "Gives you half a bar of Party Fever (stability capped, hunger up); /backrooms fever 0 clears it, 1 makes you join the party"),
+            B("Party Fever", "/backrooms fever 0.5", "Gives you half a bar of Party Fever (stability capped, hunger up); /backrooms fever 0 clears it, 1 makes you join the party"),
             B("End distortion", "/backrooms distort", "One of The End's distortions: the floor shakes and for twelve seconds you are shown somewhere else; walk into a wall to go through (in The End only)"),
             B("L5 Beast", "/backrooms beast", "The Beast of Level 5 chooses you: the music stops, a drum, then he comes with his offer (anywhere)"),
         }, 4);
