@@ -87,6 +87,7 @@ public class EntityClasses : ModSystem
         AiTaskRegistry.Register<AiTaskSpider>("backrooms-spider");
         AiTaskRegistry.Register<AiTaskBait>("backrooms-bait");
         api.RegisterItemClass("BackroomsMothJelly", typeof(ItemMothJelly));
+        api.RegisterItemClass("BackroomsCreature", typeof(ItemBackroomsCreature));
         api.RegisterBlockClass("BackroomsFiresalt", typeof(BlockFiresalt));
         api.RegisterBlockEntityClass("BackroomsFiresalt", typeof(BlockEntityFiresalt));
         api.RegisterBlockClass("BackroomsMothHiveHeart", typeof(BlockMothHiveHeart));

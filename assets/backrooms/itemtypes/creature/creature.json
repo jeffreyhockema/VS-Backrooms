@@ -1,0 +1,2577 @@
+{
+	"code": "creature",
+	"class": "BackroomsCreature",
+	"maxstacksize": 64,
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"animation-clay",
+				"animation-paper",
+				"animation-wooden",
+				"bacteria",
+				"beast",
+				"beast-unveiled",
+				"clump",
+				"deathmoth-female",
+				"deathmoth-male",
+				"deathrat",
+				"duller",
+				"faceling",
+				"faceling-child",
+				"giantspider",
+				"hound",
+				"hub-keymaster",
+				"l120-misglitch",
+				"l14-agent",
+				"l14-hunter",
+				"l188-arm",
+				"l31-coach",
+				"l31-shadow",
+				"l31-staff",
+				"l3999-attendant",
+				"l47-greatadder",
+				"l47-ophion",
+				"l47-shuck",
+				"l47-snake",
+				"l73-coran",
+				"l974-kitty",
+				"lureballoon",
+				"mangled",
+				"neighborhoodwatch",
+				"partygoer",
+				"partygoer-intern",
+				"partyhost",
+				"roboman",
+				"skinstealer",
+				"smiler",
+				"thething",
+				"wanderer-male",
+				"watcher",
+				"wretch"
+			]
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"creatures": [
+			"*"
+		]
+	},
+	"materialDensity": 600,
+	"heldTpIdleAnimation": "holdunderarm",
+	"shapeByType": {
+		"creature-animation-clay": {
+			"base": "backrooms:entity/animation-clay"
+		},
+		"creature-animation-paper": {
+			"base": "backrooms:entity/animation-paper"
+		},
+		"creature-animation-wooden": {
+			"base": "backrooms:entity/animation-wooden"
+		},
+		"creature-bacteria": {
+			"base": "backrooms:entity/bacteria"
+		},
+		"creature-beast": {
+			"base": "backrooms:entity/beast"
+		},
+		"creature-beast-unveiled": {
+			"base": "backrooms:entity/beast"
+		},
+		"creature-clump": {
+			"base": "backrooms:entity/clump"
+		},
+		"creature-deathmoth-female": {
+			"base": "backrooms:entity/deathmoth-female"
+		},
+		"creature-deathmoth-male": {
+			"base": "backrooms:entity/deathmoth-male"
+		},
+		"creature-deathrat": {
+			"base": "backrooms:entity/deathrat"
+		},
+		"creature-duller": {
+			"base": "backrooms:entity/duller"
+		},
+		"creature-faceling": {
+			"base": "backrooms:entity/faceling"
+		},
+		"creature-faceling-child": {
+			"base": "backrooms:entity/faceling-child"
+		},
+		"creature-giantspider": {
+			"base": "backrooms:entity/giantspider"
+		},
+		"creature-hound": {
+			"base": "backrooms:entity/hound"
+		},
+		"creature-hub-keymaster": {
+			"base": "backrooms:entity/hub-keymaster"
+		},
+		"creature-l120-misglitch": {
+			"base": "backrooms:entity/120/l120-misglitch"
+		},
+		"creature-l14-agent": {
+			"base": "backrooms:entity/14/l14-agent"
+		},
+		"creature-l14-hunter": {
+			"base": "backrooms:entity/14/l14-hunter"
+		},
+		"creature-l188-arm": {
+			"base": "backrooms:entity/188/l188-arm"
+		},
+		"creature-l31-coach": {
+			"base": "backrooms:entity/faceling"
+		},
+		"creature-l31-shadow": {
+			"base": "backrooms:entity/faceling"
+		},
+		"creature-l31-staff": {
+			"base": "backrooms:entity/faceling"
+		},
+		"creature-l3999-attendant": {
+			"base": "backrooms:entity/3999/attendant"
+		},
+		"creature-l47-greatadder": {
+			"base": "backrooms:entity/47/l47-greatadder"
+		},
+		"creature-l47-ophion": {
+			"base": "backrooms:entity/47/l47-ophion"
+		},
+		"creature-l47-shuck": {
+			"base": "game:entity/animal/mammal/wolf/eurasian-adult"
+		},
+		"creature-l47-snake": {
+			"base": "backrooms:entity/47/l47-snake"
+		},
+		"creature-l73-coran": {
+			"base": "backrooms:entity/73/l73-coran"
+		},
+		"creature-l974-kitty": {
+			"base": "backrooms:entity/974/l974-kitty"
+		},
+		"creature-lureballoon": {
+			"base": "backrooms:entity/fun-lureballoon"
+		},
+		"creature-mangled": {
+			"base": "backrooms:entity/mangled"
+		},
+		"creature-neighborhoodwatch": {
+			"base": "backrooms:entity/neighborhoodwatch"
+		},
+		"creature-partygoer": {
+			"base": "backrooms:entity/fun-partygoer"
+		},
+		"creature-partygoer-intern": {
+			"base": "backrooms:entity/fun-partygoer-intern"
+		},
+		"creature-partyhost": {
+			"base": "backrooms:entity/fun-partyhost"
+		},
+		"creature-roboman": {
+			"base": "backrooms:entity/roboman"
+		},
+		"creature-skinstealer": {
+			"base": "backrooms:entity/skinstealer"
+		},
+		"creature-smiler": {
+			"base": "backrooms:entity/smiler"
+		},
+		"creature-thething": {
+			"base": "backrooms:entity/thething"
+		},
+		"creature-wanderer-male": {
+			"base": "game:entity/humanoid/trader-female"
+		},
+		"creature-watcher": {
+			"base": "backrooms:entity/watcher"
+		},
+		"creature-wretch": {
+			"base": "backrooms:entity/wretch"
+		}
+	},
+	"texturesByType": {
+		"creature-animation-clay": {
+			"skin": {
+				"base": "backrooms:entity/animation-clay"
+			}
+		},
+		"creature-animation-paper": {
+			"skin": {
+				"base": "backrooms:entity/animation-paper"
+			}
+		},
+		"creature-animation-wooden": {
+			"skin": {
+				"base": "backrooms:entity/animation-wooden"
+			}
+		},
+		"creature-bacteria": {
+			"skin": {
+				"base": "backrooms:entity/bacteria"
+			}
+		},
+		"creature-beast": {
+			"skin": {
+				"base": "backrooms:entity/beast"
+			}
+		},
+		"creature-beast-unveiled": {
+			"skin": {
+				"base": "backrooms:entity/beast-unveiled"
+			}
+		},
+		"creature-clump": {
+			"skin": {
+				"base": "backrooms:entity/clump"
+			}
+		},
+		"creature-deathmoth-female": {
+			"skin": {
+				"base": "backrooms:entity/deathmoth-female"
+			}
+		},
+		"creature-deathmoth-male": {
+			"skin": {
+				"base": "backrooms:entity/deathmoth-male"
+			}
+		},
+		"creature-deathrat": {
+			"skin": {
+				"base": "backrooms:entity/deathrat"
+			}
+		},
+		"creature-duller": {
+			"skin": {
+				"base": "backrooms:entity/duller"
+			}
+		},
+		"creature-faceling": {
+			"skin": {
+				"base": "backrooms:entity/faceling-casual"
+			}
+		},
+		"creature-faceling-child": {
+			"skin": {
+				"base": "backrooms:entity/faceling-child-stripes"
+			}
+		},
+		"creature-giantspider": {
+			"skin": {
+				"base": "backrooms:entity/giantspider"
+			}
+		},
+		"creature-hound": {
+			"skin": {
+				"base": "backrooms:entity/hound"
+			}
+		},
+		"creature-hub-keymaster": {
+			"skin": {
+				"base": "backrooms:entity/hub-keymaster"
+			}
+		},
+		"creature-l120-misglitch": {
+			"skin": {
+				"base": "backrooms:entity/120/l120-misglitch"
+			}
+		},
+		"creature-l14-agent": {
+			"skin": {
+				"base": "backrooms:entity/14/l14-agent"
+			}
+		},
+		"creature-l14-hunter": {
+			"skin": {
+				"base": "backrooms:entity/14/l14-hunter"
+			}
+		},
+		"creature-l188-arm": {
+			"skin": {
+				"base": "backrooms:entity/188/l188-arm"
+			}
+		},
+		"creature-l31-coach": {
+			"skin": {
+				"base": "backrooms:entity/31/coach"
+			}
+		},
+		"creature-l31-shadow": {
+			"skin": {
+				"base": "backrooms:entity/31/shadow"
+			}
+		},
+		"creature-l31-staff": {
+			"skin": {
+				"base": "backrooms:entity/31/employee"
+			}
+		},
+		"creature-l3999-attendant": {
+			"skin": {
+				"base": "backrooms:entity/3999/attendant"
+			}
+		},
+		"creature-l47-greatadder": {
+			"skin": {
+				"base": "backrooms:entity/47/l47-greatadder"
+			}
+		},
+		"creature-l47-ophion": {
+			"skin": {
+				"base": "backrooms:entity/47/l47-ophion"
+			}
+		},
+		"creature-l47-shuck": {
+			"wolf5": {
+				"base": "backrooms:entity/47/l47-shuck"
+			}
+		},
+		"creature-l47-snake": {
+			"skin": {
+				"base": "backrooms:entity/47/l47-snake"
+			}
+		},
+		"creature-l73-coran": {
+			"skin": {
+				"base": "backrooms:entity/73/l73-coran"
+			}
+		},
+		"creature-l974-kitty": {
+			"skin": {
+				"base": "backrooms:entity/974/l974-kitty"
+			}
+		},
+		"creature-lureballoon": {
+			"skin": {
+				"base": "backrooms:entity/fun-lureballoon"
+			}
+		},
+		"creature-mangled": {
+			"skin": {
+				"base": "backrooms:entity/mangled"
+			}
+		},
+		"creature-neighborhoodwatch": {
+			"skin": {
+				"base": "backrooms:entity/neighborhoodwatch"
+			}
+		},
+		"creature-partygoer": {
+			"skin": {
+				"base": "backrooms:entity/fun-partygoer"
+			}
+		},
+		"creature-partygoer-intern": {
+			"skin": {
+				"base": "backrooms:entity/fun-partygoer-intern"
+			}
+		},
+		"creature-partyhost": {
+			"skin": {
+				"base": "backrooms:entity/fun-partyhost"
+			}
+		},
+		"creature-roboman": {
+			"skin": {
+				"base": "backrooms:entity/roboman"
+			}
+		},
+		"creature-skinstealer": {
+			"skin": {
+				"base": "backrooms:entity/skinstealer"
+			}
+		},
+		"creature-smiler": {
+			"skin": {
+				"base": "backrooms:entity/smiler"
+			}
+		},
+		"creature-thething": {
+			"skin": {
+				"base": "backrooms:entity/thething"
+			}
+		},
+		"creature-wanderer-male": {
+			"skin1": {
+				"base": "game:entity/humanoid/villagerbody/skin/normal14"
+			}
+		},
+		"creature-watcher": {
+			"skin": {
+				"base": "backrooms:entity/watcher"
+			}
+		},
+		"creature-wretch": {
+			"skin": {
+				"base": "backrooms:entity/wretch"
+			}
+		}
+	},
+	"guiTransformByType": {
+		"creature-animation-clay": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.61
+		},
+		"creature-animation-paper": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.25
+		},
+		"creature-animation-wooden": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.42
+		},
+		"creature-bacteria": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.93
+		},
+		"creature-beast": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.32
+		},
+		"creature-beast-unveiled": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.32
+		},
+		"creature-clump": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.43
+		},
+		"creature-deathmoth-female": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.57
+		},
+		"creature-deathmoth-male": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 2.07
+		},
+		"creature-deathrat": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 2.28
+		},
+		"creature-duller": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.08
+		},
+		"creature-faceling": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.14
+		},
+		"creature-faceling-child": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.14
+		},
+		"creature-giantspider": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.69
+		},
+		"creature-hound": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.03
+		},
+		"creature-hub-keymaster": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.82
+		},
+		"creature-l120-misglitch": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.48
+		},
+		"creature-l14-agent": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 2.5
+		},
+		"creature-l14-hunter": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.19
+		},
+		"creature-l188-arm": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.25
+		},
+		"creature-l31-coach": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.14
+		},
+		"creature-l31-shadow": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.14
+		},
+		"creature-l31-staff": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.14
+		},
+		"creature-l3999-attendant": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.59
+		},
+		"creature-l47-greatadder": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.42
+		},
+		"creature-l47-ophion": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.38
+		},
+		"creature-l47-shuck": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.67
+		},
+		"creature-l47-snake": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 2.29
+		},
+		"creature-l73-coran": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.02
+		},
+		"creature-l974-kitty": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.79
+		},
+		"creature-lureballoon": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.02
+		},
+		"creature-mangled": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.28
+		},
+		"creature-neighborhoodwatch": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"creature-partygoer": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.31
+		},
+		"creature-partygoer-intern": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.87
+		},
+		"creature-partyhost": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.58
+		},
+		"creature-roboman": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.91
+		},
+		"creature-skinstealer": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.2
+		},
+		"creature-smiler": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.29
+		},
+		"creature-thething": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.52
+		},
+		"creature-wanderer-male": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.43
+		},
+		"creature-watcher": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 0.87
+		},
+		"creature-wretch": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 4,
+				"y": -59,
+				"z": -180
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5
+			},
+			"scale": 1.43
+		}
+	},
+	"tpHandTransformByType": {
+		"creature-animation-clay": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.81
+		},
+		"creature-animation-paper": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.62
+		},
+		"creature-animation-wooden": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.71
+		},
+		"creature-bacteria": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.47
+		},
+		"creature-beast": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.66
+		},
+		"creature-beast-unveiled": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.66
+		},
+		"creature-clump": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.71
+		},
+		"creature-deathmoth-female": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.79
+		},
+		"creature-deathmoth-male": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 1.03
+		},
+		"creature-deathrat": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 1.14
+		},
+		"creature-duller": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.54
+		},
+		"creature-faceling": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.57
+		},
+		"creature-faceling-child": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.57
+		},
+		"creature-giantspider": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.34
+		},
+		"creature-hound": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.52
+		},
+		"creature-hub-keymaster": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.41
+		},
+		"creature-l120-misglitch": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.74
+		},
+		"creature-l14-agent": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 1.25
+		},
+		"creature-l14-hunter": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.59
+		},
+		"creature-l188-arm": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.62
+		},
+		"creature-l31-coach": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.57
+		},
+		"creature-l31-shadow": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.57
+		},
+		"creature-l31-staff": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.57
+		},
+		"creature-l3999-attendant": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.8
+		},
+		"creature-l47-greatadder": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.21
+		},
+		"creature-l47-ophion": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.69
+		},
+		"creature-l47-shuck": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.83
+		},
+		"creature-l47-snake": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 1.15
+		},
+		"creature-l73-coran": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.51
+		},
+		"creature-l974-kitty": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.4
+		},
+		"creature-lureballoon": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.51
+		},
+		"creature-mangled": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.14
+		},
+		"creature-neighborhoodwatch": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.3
+		},
+		"creature-partygoer": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.66
+		},
+		"creature-partygoer-intern": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.43
+		},
+		"creature-partyhost": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.29
+		},
+		"creature-roboman": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.95
+		},
+		"creature-skinstealer": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.6
+		},
+		"creature-smiler": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.65
+		},
+		"creature-thething": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.26
+		},
+		"creature-wanderer-male": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.71
+		},
+		"creature-watcher": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.43
+		},
+		"creature-wretch": {
+			"translation": {
+				"x": -0.5,
+				"y": -0.4,
+				"z": -0.6
+			},
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": -100
+			},
+			"scale": 0.71
+		}
+	},
+	"groundTransformByType": {
+		"creature-animation-clay": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.93
+		},
+		"creature-animation-paper": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.5
+		},
+		"creature-animation-wooden": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.7
+		},
+		"creature-bacteria": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.12
+		},
+		"creature-beast": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.58
+		},
+		"creature-beast-unveiled": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.58
+		},
+		"creature-clump": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.72
+		},
+		"creature-deathmoth-female": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.88
+		},
+		"creature-deathmoth-male": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 2.48
+		},
+		"creature-deathrat": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 2.74
+		},
+		"creature-duller": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.3
+		},
+		"creature-faceling": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.37
+		},
+		"creature-faceling-child": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.37
+		},
+		"creature-giantspider": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.83
+		},
+		"creature-hound": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.24
+		},
+		"creature-hub-keymaster": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.98
+		},
+		"creature-l120-misglitch": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.78
+		},
+		"creature-l14-agent": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 3.0
+		},
+		"creature-l14-hunter": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.43
+		},
+		"creature-l188-arm": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.5
+		},
+		"creature-l31-coach": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.37
+		},
+		"creature-l31-shadow": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.37
+		},
+		"creature-l31-staff": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.37
+		},
+		"creature-l3999-attendant": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.91
+		},
+		"creature-l47-greatadder": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.5
+		},
+		"creature-l47-ophion": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.66
+		},
+		"creature-l47-shuck": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 2.0
+		},
+		"creature-l47-snake": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 2.75
+		},
+		"creature-l73-coran": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.22
+		},
+		"creature-l974-kitty": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.95
+		},
+		"creature-lureballoon": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.22
+		},
+		"creature-mangled": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.34
+		},
+		"creature-neighborhoodwatch": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.72
+		},
+		"creature-partygoer": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.57
+		},
+		"creature-partygoer-intern": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.04
+		},
+		"creature-partyhost": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.7
+		},
+		"creature-roboman": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 2.29
+		},
+		"creature-skinstealer": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.44
+		},
+		"creature-smiler": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.55
+		},
+		"creature-thething": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.62
+		},
+		"creature-wanderer-male": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.72
+		},
+		"creature-watcher": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.04
+		},
+		"creature-wretch": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 1.72
+		}
+	},
+	"attributes": {
+		"handbook": {
+			"exclude": true
+		}
+	}
+}
