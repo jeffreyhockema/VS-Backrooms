@@ -255,10 +255,22 @@
 		"creature-faceling": {
 			"skin": {
 				"base": "backrooms:entity/faceling-casual"
+			},
+			"null": {
+				"base": "backrooms:entity/faceling-casual"
+			},
+			"seraph": {
+				"base": "backrooms:entity/faceling-casual"
 			}
 		},
 		"creature-faceling-child": {
 			"skin": {
+				"base": "backrooms:entity/faceling-child-stripes"
+			},
+			"null": {
+				"base": "backrooms:entity/faceling-child-stripes"
+			},
+			"seraph": {
 				"base": "backrooms:entity/faceling-child-stripes"
 			}
 		},
@@ -300,15 +312,33 @@
 		"creature-l31-coach": {
 			"skin": {
 				"base": "backrooms:entity/31/coach"
+			},
+			"null": {
+				"base": "backrooms:entity/31/coach"
+			},
+			"seraph": {
+				"base": "backrooms:entity/31/coach"
 			}
 		},
 		"creature-l31-shadow": {
 			"skin": {
 				"base": "backrooms:entity/31/shadow"
+			},
+			"null": {
+				"base": "backrooms:entity/31/shadow"
+			},
+			"seraph": {
+				"base": "backrooms:entity/31/shadow"
 			}
 		},
 		"creature-l31-staff": {
 			"skin": {
+				"base": "backrooms:entity/31/employee"
+			},
+			"null": {
+				"base": "backrooms:entity/31/employee"
+			},
+			"seraph": {
 				"base": "backrooms:entity/31/employee"
 			}
 		},
@@ -399,6 +429,9 @@
 		},
 		"creature-wanderer-male": {
 			"skin1": {
+				"base": "game:entity/humanoid/villagerbody/skin/normal14"
+			},
+			"null": {
 				"base": "game:entity/humanoid/villagerbody/skin/normal14"
 			}
 		},

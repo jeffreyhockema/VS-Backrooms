@@ -66,6 +66,8 @@ def main():
         if os.path.exists(p):
             s = json.loads(re.sub(r"(?m)^\s*//.*$", "", read(p)))
             codes = list(s.get("textures", {}).keys()) or codes
+            # (and every code a face uses: the seraph-based shapes' faces say #seraph, which the entity fills from its skin)
+            codes += [c for c in sorted(set(re.findall(r'"texture"\s*:\s*"#([^"]+)"', read(p)))) if c not in codes]
             acc = [[1e9] * 3, [-1e9] * 3]
             bbox(s.get("elements", []), acc)
             extent = max(acc[1][i] - acc[0][i] for i in range(3))
