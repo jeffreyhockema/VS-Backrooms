@@ -48,6 +48,11 @@ public class SalvageSystem : ModSystem
         "dumpsteropen", "wheeliebinopen", "trashbagstorn", "trashcanopen", "wastebasketbare", "mailboxopen", "postboxopen", "newsboxopen",
         "roomservicetraybare", "servicetrolleybare", "brokenvendingbare", "vendingpilebare", "consoletablebare", "candelabrabare",
         "candlestubsbare", "stoveopen", "fryerbare", "laundryopen",
+        // (tools/gen_emptied_a.py)
+        "seachestopen", "wreckcrateopen", "deskbare", "writingdeskbare", "receptiondeskbare", "officebookshelfbare", "hotelbookshelfbare",
+        "medcabinetbare", "clothesrackbare", "dresserbare", "toolboxopen", "toolshelfbare", "toolrackbare", "snackshelfbare", "backpackopen",
+        "toyboxopen", "seedsacksopen", "suitcaseopen", "machinecabinetbare", "machinecabinetfeedbare", "filingcabinetbare", "wardrobebare",
+        "nightstandbare",
         // The survival loop: what is left of a hive
         "mothhive",
         // Level 37: what the pool leaves on its rims; Level 94: the 1950s, and what heaps up on the hills
