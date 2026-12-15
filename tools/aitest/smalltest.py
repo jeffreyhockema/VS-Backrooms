@@ -33,7 +33,7 @@ class LayoutServer(run.Server):
         # WorldConfig is dropped and the new world gets the current layout. A throwaway content mod that declares the key,
         # loaded beside the mod, lets the value through (as WorldConfiguration, the part of the config that holds settings).
         extra = ""
-        mod_paths = ["--addModPath", mods.replace("\\", "/")]
+        mod_paths = ["--addModPath", mods.replace("\\", "/")]  # (one option with several values: repeating it fails to parse)
         if layout:
             pin = os.path.join(data, "pin-mods")
             os.makedirs(os.path.join(pin, "layoutpin"))
@@ -41,7 +41,7 @@ class LayoutServer(run.Server):
                 f.write('{ "type": "content", "modid": "layoutpin", "name": "Layout pin", "version": "1.0.0" }')
             with open(os.path.join(pin, "layoutpin", "worldconfig.json"), "w") as f:
                 f.write('{ "worldConfigAttributes": [ { "code": "backroomsLayoutVersion", "dataType": "intinput", "default": "%d" } ] }' % layout)
-            mod_paths += ["--addModPath", pin.replace("\\", "/")]
+            mod_paths.append(pin.replace("\\", "/"))
             extra = ", WorldConfiguration: { backroomsLayoutVersion: %d }" % layout
         cfg = "{ Port: %d, WorldConfig: { Seed: '12345', WorldType: 'backrooms', PlayStyle: 'backrooms'%s } }" % (port, extra)
         self.p = subprocess.Popen([exe, "--dataPath", data] + mod_paths + ["--withconfig", cfg],

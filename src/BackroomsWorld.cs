@@ -114,7 +114,9 @@ public static class BackroomsWorld
             config.SetInt(LayoutVersionKey, version);
             sapi.Logger.Notification("[backrooms] layout version {0} ({1} world)", version, version == 1 ? "existing" : "new");
         }
-        return config.GetInt(LayoutVersionKey, 1);
+        // GetAsInt, not GetInt: the same number whatever kind of attribute holds it (the server writes an int, so no world changes;
+        // a number set from a start-up config, as tools/aitest/smalltest.py --layout does, may arrive as a long)
+        return config.GetAsInt(LayoutVersionKey, 1);
     }
 
     /// <summary>

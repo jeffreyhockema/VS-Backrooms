@@ -231,7 +231,7 @@ public class TelemetrySystem : ModSystem
         lastFlush = DateTime.UtcNow;
         IWorldAccessor w = sapi.World;
         Record("session", null, "state", "start", "world", WorldName(), "seed", sapi.WorldManager.Seed,
-            "mod", Mod.Info.Version, "layout", w.Config.GetInt("backroomsLayoutVersion", 1),
+            "mod", Mod.Info.Version, "layout", w.Config.GetAsInt("backroomsLayoutVersion", 1),
             "backroomsMenace", w.Config.GetString("backroomsMenace", "normal"),
             "backroomsScarcity", w.Config.GetString(Salvage.ScarcitySystem.ConfigKey, "normal"),
             "backroomsThirst", Backrooms.Needs.Needs.ThirstOn(w) ? "on" : "off",
