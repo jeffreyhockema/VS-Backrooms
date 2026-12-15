@@ -389,7 +389,9 @@ public class EndSystem : ModSystem
         Block block = sapi.World.GetBlock(oldBlockId);
         string path = block?.Code?.Domain == "backrooms" ? block.Code.Path : null;
         if (path == null) return;
-        bool shelfBooks = path.StartsWith("end-shelf-books") || path.StartsWith("end-tallshelf-books") || path.StartsWith("end-wallshelf-books");
+        bool shelfBooks = path.StartsWith("end-shelf-books") || path.StartsWith("end-tallshelf-books") || path.StartsWith("end-wallshelf-books")
+            // (a searched one, emptied, still hides its book: the search takes what is on the shelves, not what is tucked behind them)
+            || path.StartsWith("end-shelfbare-books") || path.StartsWith("end-tallshelfbare-books") || path.StartsWith("end-wallshelfbare-books");
         bool desk = path.StartsWith("end-desk"), catalogue = path.StartsWith("end-catalogue");
         if (!shelfBooks && !desk && !catalogue) return;
         // (Rolled by position, so the same place always gives the same. That cannot be farmed: none of these blocks drops

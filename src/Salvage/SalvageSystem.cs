@@ -83,6 +83,8 @@ public class SalvageSystem : ModSystem
     private static readonly string[] SalvageableBases =
     {
         "basement-barbare-", "basement-junkbare-", "basement-winerackbare-", "fun-giftopen-", "fun-caketinsbare-", "fun-magazinetablebare",
+        // (tools/gen_emptied_c.py: emptied level props whose full props break as furniture but which keep no material drops)
+        "l14-cabinetbare-", "l14-cratebare-", "l14-deskbare-", "l14-waitchairbare-", "l188-minibarbare-", "l974-plushheapbare-", "l3999-ticketpilebare",
     };
 
     /// <summary>Whether a block of ours is salvage: taken whole, wherever it is, with what it holds.</summary>
