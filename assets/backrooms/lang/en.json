@@ -4040,6 +4040,7 @@
 	"hotkey-mark": "Backrooms: mark this moment",
 	"mark-needs-privilege": "Marking a moment (F8) needs the controlserver privilege.",
 	"telemetry-notice": "This server keeps a local play log (positions, deaths, trades) for balancing. Nothing is sent anywhere.",
+	"world-not-backrooms": "This world was not made with the Backrooms world type, so Backrooms: Survival Story is mostly asleep here: no levels, notes or creatures. To play it, make a new world and choose the Backrooms playstyle (picking only its climate in another playstyle is not enough).",
 	"note-dialog-title": "A note",
 	"note-dialog-journal": "Journal (J)",
 	"note-dialog-close": "Close",
