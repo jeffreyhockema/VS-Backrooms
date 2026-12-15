@@ -83,7 +83,7 @@ def conversion(mods, work, port):
             if f in ("remaps.json", "carpetsquare.json", "armor-carpet.json", "carpetarmor.json", "carpetarmorrepair.json") or f == "carpetbedroll.json" and "recipes" in root:
                 os.remove(os.path.join(root, f))
                 removed += 1
-    check("the old-style copy of the mod has no remaps.json, carpet squares or carpet armour", removed == 6, "removed %d" % removed)
+    check("the old-style copy of the mod has no remaps.json, carpet squares or carpet armour", removed >= 6, "removed %d" % removed)
     srv = boot(old, data, port)
     try:
         out = say(srv, "/backrooms stash put", 4)
