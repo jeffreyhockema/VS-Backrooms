@@ -39,6 +39,17 @@ steps:
   - shot: cheats-creatures
   - bot: cheats 3
   - shot: cheats-world
+  # The World tab's event buttons for the blackout, Party Fever and The End's distortion send these
+  - cmd: /backrooms fever 0.5
+  - expect_chat: Party Fever 0.50
+  - cmd: /backrooms fever 0
+  - expect_chat: Party Fever cleared
+  - cmd: /backrooms distort
+  - expect_chat: not in The End
+  - cmd: /backrooms blackout
+  - expect_chat: The lights go
+  - bot: wait 6000
+  - bot: ready 48
   - bot: cheats 4
   - shot: cheats-view
   - bot: cheats 5
