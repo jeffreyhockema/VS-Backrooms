@@ -28,7 +28,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'placed set|check [x z y]' pours water of different classes into barrels and set-down buckets and bowls and takes it out into bowls ('set' sets them down by a dummy, prints where and leaves two full for 'check', which after a restart reads their classes back); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'placed set|check [x z y]' pours water of different classes into barrels and set-down buckets and bowls and takes it out into bowls ('set' sets them down by a dummy, prints where and leaves two full for 'check', which after a restart reads their classes back); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it; 'search set|check [x z y]' searches props as a straw dummy would (the fridge, a prop with no emptied block, a full inventory, breaking before and after) and leaves a searched dresser for 'check' to read back after a restart")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -54,7 +54,8 @@ public partial class CheatSystem
             "fishcheck" => SmallFishCheck(args.Caller.Player as IServerPlayer),
             "widegallery" => SmallWideGallery(args.Caller.Player as IServerPlayer),
             "widelook" => SmallWideLook(args.Caller.Player as IServerPlayer, int.TryParse(a, out int row) ? row : 0),
-            _ => TextCommandResult.Error("ore, sip, pour, placed, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery or widelook"),
+            "search" => SmallSearch(a, b, c, args[4] as string),
+            _ => TextCommandResult.Error("ore, sip, pour, placed, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery, widelook or search"),
         };
     }
 
@@ -576,6 +577,170 @@ public partial class CheatSystem
         int moved = bowl.TryPutLiquid(bowlStack, content, 1f);
         if (moved > 0 && takeIt) placed.TryTakeContent(pos, moved);
         return WaterClassOf(bowlStack);
+    }
+
+    /// <summary>The first living entity: the straw dummy that searches in the tests.</summary>
+    private Entity SearchActor() => sapi.World.LoadedEntities.Values.FirstOrDefault(e => e is EntityAgent && e.Alive);
+
+    private TextCommandResult SmallSearch(string phase, int x, int z, string yText)
+    {
+        var search = sapi.ModLoader.GetModSystem<Backrooms.Salvage.SearchSystem>();
+        if (search == null) return TextCommandResult.Error("no search system");
+        var report = new System.Text.StringBuilder("smalltest search:");
+        int fails = 0;
+        void Check(string name, bool ok, string extra = "")
+        {
+            report.Append($" [{(ok ? "ok" : "FAIL")} {name}{extra}]");
+            if (!ok) fails++;
+        }
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        if (phase == "check")
+        {
+            if (!int.TryParse(yText, out int y)) return TextCommandResult.Error("check needs x z y");
+            var pos = new BlockPos(x, y, z);
+            if (ba.GetChunkAtBlockPos(pos) == null)
+            {
+                sapi.WorldManager.LoadChunkColumn(x >> 5, z >> 5, true);
+                return TextCommandResult.Success("smalltest search: the chunk is loading; try again in a moment");
+            }
+            Block there = ba.GetBlock(pos);
+            Check("the dresser is still there", there.Code?.Path.StartsWith("dresser") == true, " (" + there.Code + ")");
+            Check("it is still searched after a restart", search.IsSearched(pos, there));
+            report.Append(fails == 0 ? " ALL OK" : " FAILED");
+            return TextCommandResult.Success(report.ToString());
+        }
+        Entity actor = SearchActor();
+        if (actor == null) return TextCommandResult.Error("needs some living entity (place a dummy)");
+        BlockPos at = actor.Pos.AsBlockPos.AddCopy(3, 0, 0);
+        Vec3d Centre(BlockPos p) => p.ToVec3d().Add(0.5, 0.5, 0.5);
+        Block Get(string code) => sapi.World.GetBlock(new AssetLocation("backrooms", code));
+        Block fridge = Get("fridge-north"), ajar = Get("fridgeajar-north"), dresser = Get("dresser-north");
+        if (fridge == null || ajar == null || dresser == null) return TextCommandResult.Error("needs fridge-north, fridgeajar-north and dresser-north");
+        string[] materialCodes = { "backrooms:metalbracket", "backrooms:scrapwire" };
+
+        // 1. A fridge: searched, it gives food and becomes the fridge ajar; searched again, nothing left; broken, only its materials
+        var given = new List<ItemStack>();
+        Backrooms.Salvage.SearchSystem.Outcome first = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 60 && first != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            given.Clear();
+            ba.SetBlock(fridge.Id, at);
+            first = search.Search(at, actor, null, st => { st.StackSize = 0; return true; }, given);
+        }
+        Check("a searched fridge gives food", first == Backrooms.Salvage.SearchSystem.Outcome.Found, " (" + string.Join(", ", given.Select(g => g.StackSize + " " + g.Collectible.Code.ToShortString())) + ")");
+        Check("the fridge became the fridge ajar", ba.GetBlock(at).Id == ajar.Id, " (" + ba.GetBlock(at).Code + ")");
+        Check("it gave none of its materials", given.All(g => !materialCodes.Contains(g.Collectible.Code.ToString())));
+        Check("searched again: nothing left", search.Search(at, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        int stray = 0, rolls = 300;
+        long materials = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in ajar.GetDrops(sapi.World, at, null, 1f) ?? Array.Empty<ItemStack>())
+            {
+                if (materialCodes.Contains(st.Collectible.Code.ToString())) materials += st.StackSize; else stray++;
+            }
+        Check("broken after, it gives only materials", stray == 0 && materials > 0, $" ({materials} materials, {stray} other stacks in {rolls} breaks)");
+
+        // 2. A prop with no emptied block: stays, remembered; it gives only materials broken
+        BlockPos dpos = at.AddCopy(1, 0, 0);
+        int before = search.RememberedCount;
+        var dgiven = new List<ItemStack>();
+        ba.SetBlock(dresser.Id, dpos);
+        var d1 = search.Search(dpos, actor, null, st => { st.StackSize = 0; return true; }, dgiven);
+        Check("a dresser is searched", d1 is Backrooms.Salvage.SearchSystem.Outcome.Found or Backrooms.Salvage.SearchSystem.Outcome.FoundNothing, " (" + d1 + ")");
+        Check("it stays a dresser and its place is remembered", ba.GetBlock(dpos).Id == dresser.Id && search.RememberedCount == before + 1);
+        Check("searched again: nothing left", search.Search(dpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        int dstray = 0; long dmat = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in dresser.GetDrops(sapi.World, dpos, null, 1f) ?? Array.Empty<ItemStack>())
+                if (st.Collectible.Code.ToString() == "game:cloth-plain") dmat += st.StackSize; else dstray++;
+        Check("a searched dresser breaks into its cloth only", dstray == 0 && dmat > 0, $" ({dmat} cloth, {dstray} other stacks in {rolls} breaks)");
+        // (A fresh one, same block, further along: an unsearched dresser still gives its loot as before)
+        BlockPos fresh = at.AddCopy(2, 0, 0);
+        ba.SetBlock(dresser.Id, fresh);
+        int loot = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in dresser.GetDrops(sapi.World, fresh, null, 1f) ?? Array.Empty<ItemStack>())
+                if (st.Collectible.Code.ToString() != "game:cloth-plain") loot++;
+        Check("an unsearched dresser breaks into everything as before", loot > 0, $" ({loot} loot stacks in {rolls} breaks)");
+
+        // 3. A full inventory: what does not fit falls at the prop
+        BlockPos fpos = at.AddCopy(3, 0, 0);
+        int seen = 0;
+        var fgiven = new List<ItemStack>();
+        for (int i = 0; i < 60 && seen == 0; i++)
+        {
+            fgiven.Clear();
+            ba.SetBlock(fridge.Id, fpos);
+            int items0 = sapi.World.GetEntitiesAround(Centre(fpos), 2, 2, e => e is EntityItem).Length;
+            search.Search(fpos, actor, null, _ => false, fgiven);
+            int items1 = sapi.World.GetEntitiesAround(Centre(fpos), 2, 2, e => e is EntityItem).Length;
+            seen = fgiven.Count > 0 ? items1 - items0 : 0;
+            if (fgiven.Count > 0 && seen <= 0) break;
+        }
+        Check("with no room, the loot drops at the prop", seen > 0 && fgiven.Count > 0, $" ({fgiven.Count} stacks found, {seen} item entities set down)");
+        Check("the prop stays, emptied, all the same", ba.GetBlock(fpos).Id == ajar.Id);
+
+        // 4. An unsearched fridge breaks as before: its food and its materials
+        long food = 0, mats = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in fridge.GetDrops(sapi.World, Centre(fpos).AsBlockPos, null, 1f) ?? Array.Empty<ItemStack>())
+                if (materialCodes.Contains(st.Collectible.Code.ToString())) mats += st.StackSize; else food += st.StackSize;
+        Check("an unsearched fridge breaks into food and materials", food > 0 && mats > 0, $" ({food} food, {mats} materials in {rolls} breaks)");
+
+        // 5. A kitchen cabinet the world made stripped: its leftovers (what breaking it gives) can be searched once, then nothing; unsearched, breaking it gives them
+        Block cabinet = Get("kitchencabinet-north"), bare = Get("kitchencabinetbare-north");
+        if (cabinet == null || bare == null) return TextCommandResult.Error("needs kitchencabinet-north and kitchencabinetbare-north");
+        BlockPos bpos = at.AddCopy(4, 0, 0);
+        ba.SetBlock(bare.Id, bpos);
+        long bareLoot = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, bpos, null, 1f) ?? Array.Empty<ItemStack>()) bareLoot += st.StackSize;
+        Check("an unsearched stripped cabinet still breaks into its leftovers", bareLoot > 0, $" ({bareLoot} items in {rolls} breaks)");
+        var bgiven = new List<ItemStack>();
+        var bout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 80 && bout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            bgiven.Clear();
+            ba.SetBlock(bare.Id, bpos);
+            bout = search.Search(bpos, actor, null, st => { st.StackSize = 0; return true; }, bgiven);
+        }
+        Check("a stripped cabinet is searched once for its leftovers", bout == Backrooms.Salvage.SearchSystem.Outcome.Found && ba.GetBlock(bpos).Id == bare.Id, " (" + string.Join(", ", bgiven.Select(g => g.StackSize + " " + g.Collectible.Code.ToShortString())) + ")");
+        Check("and then there is nothing left", search.Search(bpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        long bareAfter = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, bpos, null, 1f) ?? Array.Empty<ItemStack>()) bareAfter++;
+        Check("a searched stripped cabinet breaks into nothing more", bareAfter == 0, $" ({bareAfter} stacks in {rolls} breaks)");
+        // A full cabinet a player searches: its loot (knife, candle, seeds too) once, it becomes the bare cabinet, searched, and breaks into no more
+        BlockPos cpos = at.AddCopy(4, 0, 1);
+        var cgiven = new List<ItemStack>();
+        var cout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 80 && cout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            cgiven.Clear();
+            ba.SetBlock(cabinet.Id, cpos);
+            cout = search.Search(cpos, actor, null, st => { st.StackSize = 0; return true; }, cgiven);
+        }
+        Check("a full cabinet searched gives its loot", cout == Backrooms.Salvage.SearchSystem.Outcome.Found, " (" + string.Join(", ", cgiven.Select(g => g.StackSize + " " + g.Collectible.Code.ToShortString())) + ")");
+        Check("it became the bare cabinet", ba.GetBlock(cpos).Id == bare.Id);
+        Check("searched again: nothing left", search.Search(cpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        long cafter = 0;
+        for (int i = 0; i < rolls; i++)
+            foreach (ItemStack st in bare.GetDrops(sapi.World, cpos, null, 1f) ?? Array.Empty<ItemStack>()) cafter++;
+        Check("broken after, the knife, candle and seeds do not come twice", cafter == 0, $" ({cafter} stacks in {rolls} breaks)");
+
+        // 6. The one that stays for a restart
+        if (phase == "set")
+        {
+            BlockPos keep = at.AddCopy(5, 0, 0);
+            ba.SetBlock(dresser.Id, keep);
+            search.Search(keep, actor, null, st => { st.StackSize = 0; return true; });
+            Check("a dresser is left searched", search.IsSearched(keep, ba.GetBlock(keep)));
+            search.ReloadForTest();
+            Check("and is read back from the save data", search.IsSearched(keep, ba.GetBlock(keep)));
+            report.Append($" set at {keep.X} {keep.Z} {keep.Y};");
+        }
+        report.Append(fails == 0 ? " ALL OK" : " FAILED");
+        return TextCommandResult.Success(report.ToString());
     }
 
     private TextCommandResult SmallPlaced(string phase, int x, int z, string yText)

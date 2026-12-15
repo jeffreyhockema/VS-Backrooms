@@ -174,10 +174,20 @@ public class Rewards : ModSystem
     private void OnBrokeBlock(IServerPlayer byPlayer, int oldblockId, BlockSelection blockSel)
     {
         if (byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Survival || !caches.Contains(oldblockId) || director?.Layout == null || blockSel?.Position == null) return;
+        // A prop that has been searched already paid its extras then (SearchSystem)
+        if (sapi.ModLoader.GetModSystem<Salvage.SearchSystem>()?.BrokeSearched(blockSel.Position, oldblockId) == true) return;
         BlockPos pos = blockSel.Position;
         int level = director.Layout.LevelAt(WorldLayout.MacroOf(pos.X), WorldLayout.MacroOf(pos.Z));
         Vec3d at = pos.ToVec3d().Add(0.5, 0.5, 0.5);
         RollCache(byPlayer, level, pos, sapi.World.GetBlock(oldblockId), (stack, _) => sapi.World.SpawnItemEntity(stack, at));
+    }
+
+    /// <summary>Searching a prop (SearchSystem): what a cache of that kind pays at <paramref name="pos"/> besides its drops, as <see cref="RollCache"/> rolls it. Nothing for a block that is not a cache.</summary>
+    internal void SearchBonus(IServerPlayer byPlayer, BlockPos pos, Block block, Action<ItemStack, bool> give)
+    {
+        if (director?.Layout == null || !caches.Contains(block.BlockId)) return;
+        int level = director.Layout.LevelAt(WorldLayout.MacroOf(pos.X), WorldLayout.MacroOf(pos.Z));
+        RollCache(byPlayer, level, pos, block, give);
     }
 
     /// <summary>
