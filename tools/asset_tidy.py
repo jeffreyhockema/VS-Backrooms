@@ -7,7 +7,9 @@ python tools/gen_x.py calls this afterwards (`python tools/asset_tidy.py gen_x.p
 
   - points every reference to a copy at the file that was kept (asset_tidy.json "alias"),
   - deletes the copies and the unused textures,
-  - gives the furniture its dismantle behaviour (salvage.apply_files).
+  - gives the furniture its dismantle behaviour (salvage.apply_files),
+  - puts back the committed bytes of a texture drawn again with the same pixels (keep_same_pngs: the committed PNGs went
+    through another encoder, so the same picture saved by Pillow is a few hundred bytes larger).
 
 It changes nothing when the files are already as wanted, so a re-run of a generator leaves the tree clean.
 
@@ -29,12 +31,53 @@ JSON_FOLDERS = ("blocktypes", "shapes", "itemtypes", "entities", "config")
 # texture -> the generator after which it may go (a later generator of the family reads it)
 DELAY = {
     "block/15/deco-band": "gen_15_r3.py",
+    # Level 31: the plates round 4 draws its tubes from
+    "block/31/plate-bigtv20": "gen_31_round4.py",
+    "block/31/plate-name40": "gen_31_round4.py",
+    "block/31/r4-tube-name40": "gen_31_round4.py",
 }
 
 
 def load():
     with open(os.path.join(HERE, "asset_tidy.json"), encoding="utf-8") as f:
         return json.load(f)
+
+
+def resolve(path):
+    """The texture file to read when a generator reads `path` (an absolute .png under textures/): the file itself, or, once
+    it has been dropped as a copy, the file that was kept in its place."""
+    if os.path.exists(path):
+        return path
+    rel = os.path.relpath(path, TEXTURES).replace("\\", "/")
+    if rel.endswith(".png") and rel[:-4] in load()["alias"]:
+        return os.path.join(TEXTURES, *load()["alias"][rel[:-4]].split("/")) + ".png"
+    return path
+
+
+def keep_same_pngs():
+    """A texture a generator drew again with the same pixels but other bytes (the committed files went through a
+    different PNG encoder) goes back to the committed bytes."""
+    import io
+    import subprocess
+    from PIL import Image
+    repo = os.path.normpath(os.path.join(HERE, ".."))
+    try:
+        out = subprocess.run(["git", "diff", "--name-only", "-z", "--", "assets/backrooms/textures"], cwd=repo, capture_output=True).stdout
+    except OSError:
+        return
+    for rel in filter(None, out.decode("utf-8").split("\0")):
+        if not rel.endswith(".png"):
+            continue
+        old = subprocess.run(["git", "show", "HEAD:" + rel], cwd=repo, capture_output=True)
+        if old.returncode != 0:
+            continue
+        try:
+            a = Image.open(io.BytesIO(old.stdout)).convert("RGBA")
+            b = Image.open(os.path.join(repo, rel)).convert("RGBA")
+        except OSError:
+            continue
+        if a.size == b.size and a.tobytes() == b.tobytes():
+            subprocess.run(["git", "checkout", "--", rel], cwd=repo, capture_output=True)
 
 
 def tidy(script=None):
@@ -65,6 +108,7 @@ def tidy(script=None):
     sys.path.insert(0, HERE)
     import salvage
     salvage.apply_files()
+    keep_same_pngs()
 
 
 if __name__ == "__main__":

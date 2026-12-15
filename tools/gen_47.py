@@ -22,6 +22,7 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
+import asset_tidy  # noqa: E402
 import matlib as M  # noqa: E402
 import gen_23 as G  # noqa: E402  (the sibling forest's bark, leaf and ground painters, used read-only)
 import gen_47_tex4 as T4  # noqa: E402  (round 4: the surfaces as lit relief)
@@ -967,7 +968,7 @@ def main():
     save(coals(4769), "block/47/coals")
     save(wax(4770), "block/47/wax")
     save(flame(4771), "block/47/flame")
-    glass = Image.open(os.path.join(TEX, "block", "23", "lantern-glass.png")).convert("RGBA")
+    glass = Image.open(asset_tidy.resolve(os.path.join(TEX, "block", "23", "lantern-glass.png"))).convert("RGBA")
     save(glass, "block/47/lantern-glass")
     # The sky
     env = os.path.join(TEX, "environment")

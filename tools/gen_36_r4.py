@@ -32,6 +32,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asset_tidy  # noqa: E402
 import matlib as M  # noqa: E402
 import gen_36_props as P  # noqa: E402
 import gen_36_props_tex as TX  # noqa: E402
@@ -291,9 +292,9 @@ def textures():
     a[:, 0, :3] -= 20
     TX.save(_img(a), "r4-canopyplain")
     # the roof lights between the frame's tubes: gen_36_detail.py's overcast skylight, its mullions as the deck's
-    TX.save(Image.open(os.path.join(os.path.dirname(TX.TEX), "l36-finish-skylight.png")).convert("RGBA"), "r4-skydeck")
+    TX.save(Image.open(asset_tidy.resolve(os.path.join(os.path.dirname(TX.TEX), "l36-finish-skylight.png"))).convert("RGBA"), "r4-skydeck")
     # the hall's travertine (gen_36_detail.py's l36-finish-stone), for the fire cabinet's wall cube
-    TX.save(Image.open(os.path.join(os.path.dirname(TX.TEX), "l36-finish-stone.png")).convert("RGBA"), "r4-stone")
+    TX.save(Image.open(asset_tidy.resolve(os.path.join(os.path.dirname(TX.TEX), "l36-finish-stone.png"))).convert("RGBA"), "r4-stone")
 
 
 # ======================================================================== Shapes
