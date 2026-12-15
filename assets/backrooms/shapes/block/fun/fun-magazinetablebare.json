@@ -1,0 +1,461 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"chrome": "backrooms:block/fun/chrome",
+		"laminatefun": "backrooms:block/fun/laminatefun",
+		"magazines": "backrooms:block/fun/magazines"
+	},
+	"elements": [
+		{
+			"name": "Top",
+			"from": [
+				2,
+				5,
+				2
+			],
+			"to": [
+				14,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					]
+				},
+				"east": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					]
+				},
+				"south": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					]
+				},
+				"west": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					]
+				},
+				"up": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						12
+					]
+				},
+				"down": {
+					"texture": "#laminatefun",
+					"uv": [
+						0,
+						0,
+						12,
+						12
+					]
+				}
+			}
+		},
+		{
+			"name": "Leg1",
+			"from": [
+				2.5,
+				0,
+				2.5
+			],
+			"to": [
+				3.5,
+				5,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"east": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"south": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"west": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Leg2",
+			"from": [
+				12.5,
+				0,
+				2.5
+			],
+			"to": [
+				13.5,
+				5,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"east": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"south": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"west": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Leg3",
+			"from": [
+				2.5,
+				0,
+				12.5
+			],
+			"to": [
+				3.5,
+				5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"east": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"south": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"west": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Leg4",
+			"from": [
+				12.5,
+				0,
+				12.5
+			],
+			"to": [
+				13.5,
+				5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"east": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"south": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"west": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						5
+					]
+				},
+				"up": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#chrome",
+					"uv": [
+						0,
+						0,
+						1.0,
+						1.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Mag1",
+			"from": [
+				5.0,
+				6.0,
+				4.5
+			],
+			"to": [
+				9.0,
+				6.3,
+				10.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.3
+					]
+				},
+				"east": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						5.5,
+						0.3
+					]
+				},
+				"south": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						4.0,
+						0.3
+					]
+				},
+				"west": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						5.5,
+						0.3
+					]
+				},
+				"up": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						4.0,
+						5.5
+					]
+				},
+				"down": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						4.0,
+						5.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				7.0,
+				6.0,
+				7.25
+			],
+			"rotationY": 38
+		},
+		{
+			"name": "Page",
+			"from": [
+				9.5,
+				0.0,
+				9.5
+			],
+			"to": [
+				12.5,
+				0.06,
+				13.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#magazines",
+					"uv": [
+						0,
+						0,
+						3.0,
+						4.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				11.0,
+				0.0,
+				11.5
+			],
+			"rotationY": -28
+		}
+	]
+}

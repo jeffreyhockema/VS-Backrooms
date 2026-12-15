@@ -1,0 +1,800 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"giftwrap-red": "backrooms:block/fun/giftwrap-red",
+		"ribbon-gold": "backrooms:block/fun/ribbon-gold",
+		"card": "backrooms:block/supplybox-torn-inside"
+	},
+	"elements": [
+		{
+			"name": "Floor",
+			"from": [
+				4.0,
+				0.0,
+				4.0
+			],
+			"to": [
+				12.0,
+				0.4,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"east": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"south": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"west": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"up": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						8.0,
+						8.0
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						8.0
+					]
+				}
+			}
+		},
+		{
+			"name": "WallN",
+			"from": [
+				4.0,
+				0.4,
+				4.0
+			],
+			"to": [
+				12.0,
+				10.4,
+				4.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						10.0
+					]
+				},
+				"east": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"south": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						8.0,
+						10.0
+					]
+				},
+				"west": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"up": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				}
+			}
+		},
+		{
+			"name": "WallS",
+			"from": [
+				4.0,
+				0.4,
+				11.6
+			],
+			"to": [
+				12.0,
+				10.4,
+				12.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						8.0,
+						10.0
+					]
+				},
+				"east": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"south": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						10.0
+					]
+				},
+				"west": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"up": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.0,
+						0.4
+					]
+				}
+			}
+		},
+		{
+			"name": "WallW",
+			"from": [
+				4.0,
+				0.4,
+				4.4
+			],
+			"to": [
+				4.4,
+				10.4,
+				11.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"east": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						7.2,
+						10.0
+					]
+				},
+				"south": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"west": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						7.2,
+						10.0
+					]
+				},
+				"up": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						7.2
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						7.2
+					]
+				}
+			}
+		},
+		{
+			"name": "WallE",
+			"from": [
+				11.6,
+				0.4,
+				4.4
+			],
+			"to": [
+				12.0,
+				10.4,
+				11.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"east": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						7.2,
+						10.0
+					]
+				},
+				"south": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						10.0
+					]
+				},
+				"west": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						7.2,
+						10.0
+					]
+				},
+				"up": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						7.2
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						0.4,
+						7.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Lid",
+			"from": [
+				1.8,
+				0,
+				3.7
+			],
+			"to": [
+				3.8,
+				8.6,
+				12.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						2,
+						8.6
+					]
+				},
+				"east": {
+					"texture": "#card",
+					"uv": [
+						0,
+						0,
+						8.600000000000001,
+						2
+					]
+				},
+				"south": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						2,
+						8.6
+					]
+				},
+				"west": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						8.600000000000001,
+						2
+					]
+				},
+				"up": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						2,
+						8.6
+					]
+				},
+				"down": {
+					"texture": "#giftwrap-red",
+					"uv": [
+						0,
+						0,
+						2,
+						8.6
+					]
+				}
+			},
+			"rotationOrigin": [
+				3.8,
+				0.0,
+				8.0
+			],
+			"rotationZ": -14
+		},
+		{
+			"name": "RibbonA",
+			"from": [
+				12.2,
+				0.0,
+				2.0
+			],
+			"to": [
+				13.6,
+				0.12,
+				14.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						0.12
+					]
+				},
+				"east": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.12
+					]
+				},
+				"south": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						0.12
+					]
+				},
+				"west": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						12.0,
+						0.12
+					]
+				},
+				"up": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						12.0
+					]
+				},
+				"down": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						12.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.9,
+				0.0,
+				8.0
+			],
+			"rotationY": -8
+		},
+		{
+			"name": "RibbonB",
+			"from": [
+				4.0,
+				0.0,
+				12.4
+			],
+			"to": [
+				13.0,
+				0.12,
+				13.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						9.0,
+						0.12
+					]
+				},
+				"east": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						0.12
+					]
+				},
+				"south": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						9.0,
+						0.12
+					]
+				},
+				"west": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.4,
+						0.12
+					]
+				},
+				"up": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						9.0,
+						1.4
+					]
+				},
+				"down": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						9.0,
+						1.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.5,
+				0.0,
+				13.1
+			],
+			"rotationY": 6
+		},
+		{
+			"name": "LoopA",
+			"from": [
+				9.8,
+				0.0,
+				1.9
+			],
+			"to": [
+				12.8,
+				2.0,
+				2.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						2.999999999999999,
+						2.0
+					]
+				},
+				"east": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2.0
+					]
+				},
+				"south": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						2.999999999999999,
+						2.0
+					]
+				},
+				"west": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2.0
+					]
+				},
+				"up": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						2.999999999999999,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						2.999999999999999,
+						1.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.6,
+				-0.2,
+				2.4
+			],
+			"rotationY": 30
+		},
+		{
+			"name": "LoopB",
+			"from": [
+				12.4,
+				0.0,
+				1.9
+			],
+			"to": [
+				15.4,
+				2.0,
+				2.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						3.000000000000001,
+						2.0
+					]
+				},
+				"east": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2.0
+					]
+				},
+				"south": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						3.000000000000001,
+						2.0
+					]
+				},
+				"west": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.0,
+						2.0
+					]
+				},
+				"up": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						3.000000000000001,
+						1.0
+					]
+				},
+				"down": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						3.000000000000001,
+						1.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				12.6,
+				-0.2,
+				2.4
+			],
+			"rotationY": 30
+		},
+		{
+			"name": "Knot",
+			"from": [
+				12.0,
+				0.0,
+				1.8
+			],
+			"to": [
+				13.2,
+				1.2,
+				3.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.200000000000001
+					]
+				},
+				"east": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.200000000000001
+					]
+				},
+				"south": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.200000000000001
+					]
+				},
+				"west": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.200000000000001
+					]
+				},
+				"up": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.1999999999999993
+					]
+				},
+				"down": {
+					"texture": "#ribbon-gold",
+					"uv": [
+						0,
+						0,
+						1.1999999999999993,
+						1.1999999999999993
+					]
+				}
+			}
+		}
+	]
+}

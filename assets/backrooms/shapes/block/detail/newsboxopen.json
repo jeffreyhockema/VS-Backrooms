@@ -1,0 +1,504 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"metaldark": "backrooms:block/props/metal-dark",
+		"postblue": "backrooms:block/detail/postblue",
+		"emptyfront": "backrooms:block/detail/newsfront-empty",
+		"glass": "backrooms:block/detail/brokenvglass"
+	},
+	"elements": [
+		{
+			"name": "Body",
+			"from": [
+				3,
+				6,
+				4
+			],
+			"to": [
+				13,
+				20,
+				12
+			],
+			"faces": {
+				"east": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8,
+						14
+					]
+				},
+				"west": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8,
+						14
+					]
+				},
+				"south": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						10,
+						14
+					]
+				},
+				"up": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					]
+				},
+				"down": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Legs",
+			"from": [
+				4,
+				0,
+				5
+			],
+			"to": [
+				12,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				},
+				"east": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					]
+				},
+				"south": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				},
+				"west": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					]
+				},
+				"up": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				},
+				"down": {
+					"texture": "#metaldark",
+					"uv": [
+						0,
+						0,
+						8,
+						6
+					]
+				}
+			}
+		},
+		{
+			"name": "Front",
+			"from": [
+				3,
+				6,
+				4
+			],
+			"to": [
+				13,
+				20,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#emptyfront",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "DoorB",
+			"from": [
+				3.9,
+				11.7,
+				3.5
+			],
+			"to": [
+				12.1,
+				12.5,
+				3.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.8
+					]
+				},
+				"east": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						0.8
+					]
+				},
+				"south": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.8
+					]
+				},
+				"west": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						0.8
+					]
+				},
+				"up": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				11.7,
+				3.9
+			],
+			"rotationX": -42
+		},
+		{
+			"name": "DoorT",
+			"from": [
+				3.9,
+				17.9,
+				3.5
+			],
+			"to": [
+				12.1,
+				18.7,
+				3.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.8
+					]
+				},
+				"east": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						0.8
+					]
+				},
+				"south": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.8
+					]
+				},
+				"west": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						0.8
+					]
+				},
+				"up": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						8.2,
+						0.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				11.7,
+				3.9
+			],
+			"rotationX": -42
+		},
+		{
+			"name": "DoorW",
+			"from": [
+				3.9,
+				12.5,
+				3.5
+			],
+			"to": [
+				4.7,
+				17.9,
+				3.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						5.4
+					]
+				},
+				"east": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						5.4
+					]
+				},
+				"south": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						5.4
+					]
+				},
+				"west": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						5.4
+					]
+				},
+				"up": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				11.7,
+				3.9
+			],
+			"rotationX": -42
+		},
+		{
+			"name": "DoorE",
+			"from": [
+				11.3,
+				12.5,
+				3.5
+			],
+			"to": [
+				12.1,
+				17.9,
+				3.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						5.4
+					]
+				},
+				"east": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						5.4
+					]
+				},
+				"south": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						5.4
+					]
+				},
+				"west": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.4,
+						5.4
+					]
+				},
+				"up": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.4
+					]
+				},
+				"down": {
+					"texture": "#postblue",
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				11.7,
+				3.9
+			],
+			"rotationX": -42
+		},
+		{
+			"name": "DoorGlass",
+			"from": [
+				4.7,
+				12.5,
+				3.65
+			],
+			"to": [
+				11.3,
+				17.9,
+				3.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#glass",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#glass",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.0,
+				11.7,
+				3.9
+			],
+			"rotationX": -42
+		}
+	]
+}
