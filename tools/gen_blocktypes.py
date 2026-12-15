@@ -474,7 +474,7 @@ def level5():
         "resistance": 2, "drops": [], "lightAbsorption": 99, "sounds": WOOD,
     }
     write("level5", "hoteldoor", door, "Locked guest-room doors with brass number plaques. A few open after all, onto somewhere else")
-    cube("level5", "cagedoor", "block/level5/cagedoor-{type}", material="Metal", sounds=METAL, states=["lower", "upper"],
+    cube("level5", "cagedoor", "block/level5/cagedoor", material="Metal", sounds=METAL, states=["lower", "upper"],
          comment="Copper-cage elevator gate. Use it to ride", drops=[], behaviors=threshold("elevator"))
     dome = {
         "code": "domelight", "variantgroups": [{"code": "state", "states": ["on", "off", "flicker"]}],
