@@ -89,6 +89,9 @@ public class FunSystem : ModSystem
         AiTaskRegistry.Register<AiTaskPartygoer>("backrooms-partygoer");
     }
 
+    /// <summary>After BackroomsModSystem (1.0), which creates the /backrooms command the dev subcommands hang on.</summary>
+    public override double ExecuteOrder() => 1.2;
+
     public override void StartServerSide(ICoreServerAPI api)
     {
         sapi = api;
@@ -109,6 +112,19 @@ public class FunSystem : ModSystem
             api.Event.OnEntitySpawn += GiveBody;
             api.Event.OnEntityLoaded += GiveBody;
         });
+
+        api.ChatCommands.Get("backrooms")?
+            .BeginSubCommand("fever")
+                .WithDescription("Dev: sets your Party Fever, 0 to 1 (default 0.5; 0 clears it). It caps your stability and raises your hunger, and falls on its own outside Level Fun; at 1 you join the party (you die)")
+                .RequiresPlayer()
+                .WithArgs(api.ChatCommands.Parsers.OptionalDouble("amount", 0.5))
+                .HandleWith(args =>
+                {
+                    double amount = Math.Clamp((double)args[0], 0, 1);
+                    args.Caller.Entity.WatchedAttributes.SetDouble(FeverKey, amount);
+                    return TextCommandResult.Success(amount <= 0 ? "Party Fever cleared" : $"Party Fever {amount:0.00}");
+                })
+            .EndSubCommand();
     }
 
     /// <summary>A player who leaves takes the per-entity state with them (it is keyed by entity id and would otherwise stay for the session).</summary>

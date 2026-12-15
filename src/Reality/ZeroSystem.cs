@@ -40,6 +40,9 @@ public class ZeroSystem : ModSystem
         public bool Hunted, Dark;
     }
 
+    /// <summary>After BackroomsModSystem (1.0), which creates the /backrooms command the dev subcommands hang on.</summary>
+    public override double ExecuteOrder() => 1.2;
+
     private ICoreServerAPI sapi;
     private WorldLayout layout;
     private WorldGeometry geometry;
@@ -59,6 +62,12 @@ public class ZeroSystem : ModSystem
             lastMs = lastDummyMs = api.World.ElapsedMilliseconds;
             api.Event.RegisterGameTickListener(OnTick, e => api.Logger.Error("[backrooms] zero stability: {0}", e), 1000, 300);
         });
+
+        api.ChatCommands.Get("backrooms")?
+            .BeginSubCommand("blackout")
+                .WithDescription("Dev: the zero-stability blackout now, without the minute at zero: the lights go for three seconds, then you wake a level back (as in Level 0, where you wake in Level 0 again). From the console it takes the latest straw dummy")
+                .HandleWith(OnBlackoutCommand)
+            .EndSubCommand();
     }
 
     public override void Dispose()
@@ -118,6 +127,22 @@ public class ZeroSystem : ModSystem
             state.Hunted = sapi.ModLoader.GetModSystem<MenaceSystem>()?.SendWorstHunter(entity) == true;
 
         if (state.Seconds >= ZeroSeconds) Blackout(entity, state);
+    }
+
+    private TextCommandResult OnBlackoutCommand(TextCommandCallingArgs args)
+    {
+        if (layout == null) return TextCommandResult.Error("Not a Backrooms world");
+        Entity entity = args.Caller.Entity;
+        if (entity == null)
+            foreach (Entity e in sapi.World.LoadedEntities.Values)
+                if (e.Alive && Senses.IsTestTarget(e) && (entity == null || e.EntityId > entity.EntityId)) entity = e;
+        if (entity == null) return TextCommandResult.Error("Needs a player, or a straw dummy put down first");
+        if (!entity.Alive) return TextCommandResult.Error("You are dead");
+        if (!states.TryGetValue(entity.EntityId, out State state)) states[entity.EntityId] = state = new State();
+        if (state.Dark) return TextCommandResult.Error("The lights are already out");
+        state.Seconds = ZeroSeconds;
+        Blackout(entity, state);
+        return TextCommandResult.Success($"The lights go; you wake in Level {WorldLayout.DisplayNumber(WakeLevel(LevelOf(entity)))} in {BlackoutSeconds:0} s");
     }
 
     private void Blackout(Entity entity, State state)

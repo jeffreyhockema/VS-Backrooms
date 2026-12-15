@@ -98,6 +98,9 @@ public class EndSystem : ModSystem
         }
     }
 
+    /// <summary>After BackroomsModSystem (1.0), which creates the /backrooms command the dev subcommands hang on.</summary>
+    public override double ExecuteOrder() => 1.2;
+
     public override void StartServerSide(ICoreServerAPI api)
     {
         sapi = api;
@@ -118,6 +121,12 @@ public class EndSystem : ModSystem
             api.Event.PlayerDisconnect += OnPlayerDisconnect;
         });
         api.Event.GameWorldSave += OnSave;
+        api.ChatCommands.Get("backrooms")?
+            .BeginSubCommand("distort")
+                .WithDescription("Dev: The End's distortion now: the floor shakes and for twelve seconds you are shown somewhere else (walk into a wall meanwhile to go through). Only in The End")
+                .RequiresPlayer()
+                .HandleWith(OnDistortCommand)
+            .EndSubCommand();
         api.ChatCommands.Create("endloop")
             .WithDescription("The End: turn the looping long aisles (and the Turnaround) on or off. Untested in a client.")
             .RequiresPrivilege(Privilege.controlserver)
@@ -129,6 +138,23 @@ public class EndSystem : ModSystem
                 else if (word == "off") LoopEnabled = false;
                 return TextCommandResult.Success($"The End's loop is {(LoopEnabled ? "on" : "off")}.");
             });
+    }
+
+    private TextCommandResult OnDistortCommand(TextCommandCallingArgs args)
+    {
+        if (layout == null) return TextCommandResult.Error("Not a Backrooms world");
+        if (args.Caller.Player is not IServerPlayer player || player.Entity == null) return TextCommandResult.Error("Needs a player");
+        int x = (int)Math.Floor(player.Entity.Pos.X), z = (int)Math.Floor(player.Entity.Pos.Z);
+        if (layout.LevelAt(WorldLayout.MacroOf(x), WorldLayout.MacroOf(z)) != WorldLayout.TheEnd)
+            return TextCommandResult.Error("You are not in The End (/backrooms goto end)");
+        var attrs = player.Entity.WatchedAttributes;
+        var (di, dj) = layout.EndDeptOf(x, z);
+        double now = sapi.World.Calendar.TotalHours;
+        attrs.SetInt(SceneKey, layout.EndDistortionScene(di, dj));
+        attrs.SetDouble(DistortUntilKey, now + HoursFor(12));
+        player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:enddistortion"), EnumChatType.Notification);
+        sapi.World.PlaySoundAt(new AssetLocation("backrooms:sounds/ambient/end/distortion"), player.Entity, null, randomizePitch: false, range: 16);
+        return TextCommandResult.Success($"A distortion (scene {attrs.GetInt(SceneKey)}) for 12 s; walk into a wall to go through");
     }
 
     private void OnSave()
