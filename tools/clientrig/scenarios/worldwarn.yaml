@@ -1,0 +1,13 @@
+description: A standard world with only the Backrooms climate picked (GitHub #5) tells the joining player the mod is asleep there.
+world:
+  worldType: standard
+  playStyle: surviveandbuild
+  worldClimate: backrooms
+steps:
+  - bot: closeguis
+  - bot: hud on
+  - bot: wait 3000
+  - expect_joinchat: not made with the Backrooms world type
+  - shot: worldwarn-chat
+  - expect_log: is 'standard', not 'backrooms' (climate backrooms
+  - expect_no_log: Unhandled exception

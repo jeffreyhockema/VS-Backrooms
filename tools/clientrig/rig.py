@@ -12,6 +12,7 @@ See docs/DEVELOPING.md, section "Client rig". The steps of a scenario (a YAML or
     face: megplacard                    /backrooms rig face <text> and turn the camera to what it finds
     expect_chat: <text>  [timeout=N]    a chat line (tags stripped, case ignored) containing text arrives; N seconds, default 15
     expect_log: <text>   [timeout=N]    a line of the server log or the client log contains text
+    expect_joinchat: <text>             a chat line since joining (even one sent before the first step) contains text
     expect_no_startup_issues:           the client log has no "Captured N issues during startup"
     expect_no_log: <text>               no line of the server or client log contains text
     expect_shot: <name>                 SHOTBOT_DIR/<name>.png exists and is bigger than 20 KB
@@ -150,9 +151,15 @@ def kill_tree(pid):
 # ---------------------------------------------------------------- server
 
 class Server:
-    def __init__(self, mods, data, port, seed):
+    def __init__(self, mods, data, port, seed, world=None):
         self.lines, self.lock, self.ready = [], threading.Lock(), threading.Event()
-        cfg = "{ Port: %d, WorldConfig: { Seed: '%s', WorldType: 'backrooms', PlayStyle: 'backrooms' } }" % (port, seed)
+        # A scenario's `world:` (worldType, playStyle, worldClimate) makes another kind of world, e.g. the
+        # Backrooms climate in a standard world (GitHub #5); world settings go under WorldConfiguration.
+        w = dict(world or {})
+        wt, ps = w.pop("worldType", "backrooms"), w.pop("playStyle", "backrooms")
+        extra = ", ".join("%s: '%s'" % kv for kv in w.items())
+        cfg = "{ Port: %d, WorldConfig: { Seed: '%s', WorldType: '%s', PlayStyle: '%s'%s } }" % (
+            port, seed, wt, ps, (", WorldConfiguration: { %s }" % extra) if extra else "")
         self.out = open(os.path.join(data, "console.txt"), "w", encoding="utf-8")
         self.p = subprocess.Popen([SERVER, "--dataPath", data, "--addModPath", mods, "--withconfig", cfg], cwd=GAME,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -313,7 +320,7 @@ class Run:
         prepare_client_data(self.cdata)
         smods = prepare_mods(a.mods, self.root)
         log("starting the server")
-        self.srv = Server(smods, self.sdata, a.port, a.seed)
+        self.srv = Server(smods, self.sdata, a.port, a.seed, getattr(a, "world", None))
         if not self.srv.ready.wait(600):
             raise RuntimeError("the server did not come up in 10 minutes; see " + os.path.join(self.sdata, "console.txt"))
         log("server ready")
@@ -475,6 +482,12 @@ class Run:
                 return False, "not found: " + self.chat_since().strip()[:200]
             self.bot(f"look {m.group(6)} {m.group(7)}")
             return True, f"{m.group(1)} at {m.group(2)} {m.group(3)} {m.group(4)}, {m.group(5)} blocks, look {m.group(6)} {m.group(7)}"
+        if kind == "expect_joinchat":
+            # A chat line sent on joining, before the steps began (the chat since the last step leaves it out)
+            for line in self.chat_text().splitlines():
+                if text.lower() in line.lower():
+                    return True, line.strip()[:200]
+            return False, "not in the chat since joining"
         if kind == "expect_chat":
             needle = text.lower()
             end = time.time() + (timeout or 15)
@@ -599,7 +612,7 @@ def load_scenario(path):
 
 
 KNOWN_KEY = "known"  # a step may carry known: <finding>; if it fails it is reported as a known mod finding and does not fail the run
-KINDS = {"bot", "cmd", "server", "showcase", "face", "expect_chat", "expect_log", "expect_no_log", "expect_no_startup_issues", "expect_shot",
+KINDS = {"bot", "cmd", "server", "showcase", "face", "expect_chat", "expect_joinchat", "expect_log", "expect_no_log", "expect_no_startup_issues", "expect_shot",
          "expect_telemetry", "shot", "sleep", "note", "nearest_gate"}
 NEEDS_TEXT = KINDS - {"expect_no_startup_issues", "note"}
 
@@ -716,6 +729,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="validate the scenario and print its steps; launches nothing")
     a = ap.parse_args()
     meta, steps = load_scenario(a.scenario)
+    a.world = meta.get("world")
     problems = validate(steps)
     if a.dry_run:
         for n, st in enumerate(steps, 1):
