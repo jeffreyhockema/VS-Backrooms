@@ -1,0 +1,23 @@
+description: "Layout 20 in a new world (seed 424242): a Level 0 shaft on a chunk border, lined with carpet to the bottom on both sides. (Level 11's cleared doors are checked by mapgen doorblock: the spot it gave, 644382,499963, is Level 10 by /backrooms where in the game.)"
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  # Level 0: the shaft at x 512192, z 511497-511510, on a chunk border: looked along from its north end
+  - cmd: /backrooms goto 0
+  - bot: wait 3000
+  - bot: ready 48
+  - bot: tp 512192.5 217 511495.5
+  - bot: wait 4000
+  - bot: look 180 -65
+  - bot: wait 1500
+  - shot: l0-shaft-along
+  - expect_shot: l0-shaft-along
+  - bot: tp 512194.5 217 511503.5
+  - bot: wait 1500
+  - bot: look 270 -70
+  - bot: wait 1500
+  - shot: l0-shaft-westwall
+  - expect_no_log: Unhandled exception

@@ -1,0 +1,22 @@
+description: "Layout 20 in a new world (run with --seed 1): the Level 9 doorway at 514005,505504 has no towed car standing across the cell edge in front of it (layout 19 had one at z 505503)."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 9
+  - bot: wait 3000
+  - bot: ready 48
+  - bot: tp 514005.5 217 505498.5
+  - bot: wait 4000
+  - bot: look 180 -10
+  - bot: wait 1500
+  - shot: l9-doorway-north
+  - expect_shot: l9-doorway-north
+  - bot: tp 514005.5 217 505509.5
+  - bot: wait 1500
+  - bot: look 0 -10
+  - bot: wait 1500
+  - shot: l9-doorway-south
+  - expect_no_log: Unhandled exception

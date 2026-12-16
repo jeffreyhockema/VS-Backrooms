@@ -1,0 +1,25 @@
+description: "Level 4's way back on the open floor (run with --seed 12345): made-up door 5 into Level 4 comes out where no wall is near, so the office door stands in a short wall of its own (posts either side, wall over it)."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 4
+  - bot: wait 3000
+  - bot: ready 48
+  - bot: tp 514161.5 217 512873.5
+  - bot: wait 4000
+  - cmd: /backrooms wayback sim-door 4 5
+  - expect_chat: "built: OfficeDoor at 514161, 512868 facing South (9 blocks)"
+  - bot: wait 2000
+  - bot: look 0 -8
+  - bot: wait 1500
+  - shot: l4-stub-front
+  - expect_shot: l4-stub-front
+  - bot: tp 514165.5 217 512872.5
+  - bot: wait 1500
+  - bot: look 315 -8
+  - bot: wait 1500
+  - shot: l4-stub-side
+  - expect_no_log: Unhandled exception
