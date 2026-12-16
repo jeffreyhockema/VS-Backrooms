@@ -460,11 +460,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.306,
+				"y": 0.834,
+				"z": 0.488
 			},
-			"scale": 1.61
+			"scale": 0.967
 		},
 		"creature-animation-paper": {
 			"rotate": true,
@@ -479,11 +479,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.497,
+				"y": 0.733,
 				"z": 0.5
 			},
-			"scale": 1.25
+			"scale": 1.098
 		},
 		"creature-animation-wooden": {
 			"rotate": true,
@@ -498,11 +498,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.539,
+				"y": 0.92,
 				"z": 0.5
 			},
-			"scale": 1.42
+			"scale": 0.877
 		},
 		"creature-bacteria": {
 			"rotate": true,
@@ -518,10 +518,10 @@
 			},
 			"origin": {
 				"x": 0.5,
-				"y": 0.5,
+				"y": 1.329,
 				"z": 0.5
 			},
-			"scale": 0.93
+			"scale": 0.575
 		},
 		"creature-beast": {
 			"rotate": true,
@@ -536,11 +536,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.524,
+				"y": 0.996,
 				"z": 0.5
 			},
-			"scale": 1.32
+			"scale": 0.811
 		},
 		"creature-beast-unveiled": {
 			"rotate": true,
@@ -555,11 +555,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.524,
+				"y": 0.996,
 				"z": 0.5
 			},
-			"scale": 1.32
+			"scale": 0.811
 		},
 		"creature-clump": {
 			"rotate": true,
@@ -574,11 +574,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.555,
+				"y": 0.457,
+				"z": 0.466
 			},
-			"scale": 1.43
+			"scale": 1.087
 		},
 		"creature-deathmoth-female": {
 			"rotate": true,
@@ -588,16 +588,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.659,
+				"y": 0.175,
 				"z": 0.5
 			},
-			"scale": 1.57
+			"scale": 1.023
 		},
 		"creature-deathmoth-male": {
 			"rotate": true,
@@ -607,16 +607,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.584,
+				"y": 0.161,
 				"z": 0.5
 			},
-			"scale": 2.07
+			"scale": 1.325
 		},
 		"creature-deathrat": {
 			"rotate": true,
@@ -626,16 +626,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.778,
+				"y": 0.241,
 				"z": 0.5
 			},
-			"scale": 2.28
+			"scale": 1.13
 		},
 		"creature-duller": {
 			"rotate": true,
@@ -650,11 +650,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.378,
+				"y": 1.214,
+				"z": 0.474
 			},
-			"scale": 1.08
+			"scale": 0.67
 		},
 		"creature-faceling": {
 			"rotate": true,
@@ -669,11 +669,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
 			},
-			"scale": 1.14
+			"scale": 0.815
 		},
 		"creature-faceling-child": {
 			"rotate": true,
@@ -688,11 +688,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.092,
+				"y": 1.024,
+				"z": 0.432
 			},
-			"scale": 1.14
+			"scale": 0.783
 		},
 		"creature-giantspider": {
 			"rotate": true,
@@ -707,11 +707,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.035,
+				"y": 0.771,
+				"z": 0.518
 			},
-			"scale": 0.69
+			"scale": 0.435
 		},
 		"creature-hound": {
 			"rotate": true,
@@ -726,11 +726,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.321,
+				"y": 0.695,
+				"z": 0.492
 			},
-			"scale": 1.03
+			"scale": 1.032
 		},
 		"creature-hub-keymaster": {
 			"rotate": true,
@@ -745,11 +745,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.446,
+				"y": 1.254,
+				"z": 0.505
 			},
-			"scale": 0.82
+			"scale": 0.647
 		},
 		"creature-l120-misglitch": {
 			"rotate": true,
@@ -764,11 +764,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.407,
+				"y": 1.071,
+				"z": 0.491
 			},
-			"scale": 1.48
+			"scale": 0.754
 		},
 		"creature-l14-agent": {
 			"rotate": true,
@@ -778,16 +778,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.522,
+				"y": 0.081,
 				"z": 0.5
 			},
-			"scale": 2.5
+			"scale": 3.399
 		},
 		"creature-l14-hunter": {
 			"rotate": true,
@@ -802,11 +802,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.556,
+				"y": 1.124,
+				"z": 0.492
 			},
-			"scale": 1.19
+			"scale": 0.578
 		},
 		"creature-l188-arm": {
 			"rotate": true,
@@ -816,16 +816,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.411,
+				"y": 0.075,
+				"z": 0.53
 			},
-			"scale": 1.25
+			"scale": 1.136
 		},
 		"creature-l31-coach": {
 			"rotate": true,
@@ -840,11 +840,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
 			},
-			"scale": 1.14
+			"scale": 0.815
 		},
 		"creature-l31-shadow": {
 			"rotate": true,
@@ -859,11 +859,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
 			},
-			"scale": 1.14
+			"scale": 0.815
 		},
 		"creature-l31-staff": {
 			"rotate": true,
@@ -878,11 +878,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
 			},
-			"scale": 1.14
+			"scale": 0.815
 		},
 		"creature-l3999-attendant": {
 			"rotate": true,
@@ -897,11 +897,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.507,
+				"y": 0.797,
 				"z": 0.5
 			},
-			"scale": 1.59
+			"scale": 1.016
 		},
 		"creature-l47-greatadder": {
 			"rotate": true,
@@ -911,16 +911,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 4.414,
+				"y": 0.307,
+				"z": 0.739
 			},
-			"scale": 0.42
+			"scale": 0.321
 		},
 		"creature-l47-ophion": {
 			"rotate": true,
@@ -935,11 +935,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.528,
+				"y": 1.062,
 				"z": 0.5
 			},
-			"scale": 1.38
+			"scale": 0.756
 		},
 		"creature-l47-shuck": {
 			"rotate": true,
@@ -954,11 +954,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.39,
+				"y": 0.569,
+				"z": 0.506
 			},
-			"scale": 1.67
+			"scale": 1.306
 		},
 		"creature-l47-snake": {
 			"rotate": true,
@@ -968,16 +968,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.653,
+				"y": 0.066,
+				"z": 0.621
 			},
-			"scale": 2.29
+			"scale": 1.928
 		},
 		"creature-l73-coran": {
 			"rotate": true,
@@ -992,11 +992,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.538,
+				"y": 1.227,
 				"z": 0.5
 			},
-			"scale": 1.02
+			"scale": 0.656
 		},
 		"creature-l974-kitty": {
 			"rotate": true,
@@ -1011,11 +1011,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.395,
+				"y": 1.597,
 				"z": 0.5
 			},
-			"scale": 0.79
+			"scale": 0.508
 		},
 		"creature-lureballoon": {
 			"rotate": true,
@@ -1031,10 +1031,10 @@
 			},
 			"origin": {
 				"x": 0.5,
-				"y": 0.5,
+				"y": 1.062,
 				"z": 0.5
 			},
-			"scale": 1.02
+			"scale": 1.154
 		},
 		"creature-mangled": {
 			"rotate": true,
@@ -1049,11 +1049,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.513,
+				"y": 3.901,
+				"z": 0.499
 			},
-			"scale": 0.28
+			"scale": 0.201
 		},
 		"creature-neighborhoodwatch": {
 			"rotate": true,
@@ -1068,11 +1068,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.545,
+				"y": 1.489,
 				"z": 0.5
 			},
-			"scale": 0.6
+			"scale": 0.521
 		},
 		"creature-partygoer": {
 			"rotate": true,
@@ -1087,11 +1087,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.508,
+				"y": 1.121,
 				"z": 0.5
 			},
-			"scale": 1.31
+			"scale": 0.721
 		},
 		"creature-partygoer-intern": {
 			"rotate": true,
@@ -1106,11 +1106,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.409,
+				"y": 1.151,
+				"z": 0.237
 			},
-			"scale": 0.87
+			"scale": 0.692
 		},
 		"creature-partyhost": {
 			"rotate": true,
@@ -1120,16 +1120,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.552,
+				"y": 0.372,
+				"z": 0.463
 			},
-			"scale": 0.58
+			"scale": 0.459
 		},
 		"creature-roboman": {
 			"rotate": true,
@@ -1144,11 +1144,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.552,
+				"y": 0.891,
 				"z": 0.5
 			},
-			"scale": 1.91
+			"scale": 0.904
 		},
 		"creature-skinstealer": {
 			"rotate": true,
@@ -1163,11 +1163,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.335,
+				"y": 1.21,
+				"z": 0.497
 			},
-			"scale": 1.2
+			"scale": 0.669
 		},
 		"creature-smiler": {
 			"rotate": true,
@@ -1182,11 +1182,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.42,
+				"y": 0.979,
 				"z": 0.5
 			},
-			"scale": 1.29
+			"scale": 0.84
 		},
 		"creature-thething": {
 			"rotate": true,
@@ -1196,16 +1196,16 @@
 				"z": 0
 			},
 			"rotation": {
-				"x": 4,
+				"x": 35,
 				"y": -59,
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
+				"x": 0.543,
+				"y": 0.627,
 				"z": 0.5
 			},
-			"scale": 0.52
+			"scale": 0.232
 		},
 		"creature-wanderer-male": {
 			"rotate": true,
@@ -1220,11 +1220,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.362,
+				"y": 0.819,
+				"z": 0.424
 			},
-			"scale": 1.43
+			"scale": 0.982
 		},
 		"creature-watcher": {
 			"rotate": true,
@@ -1239,11 +1239,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 2.006,
+				"y": 0.591,
+				"z": 0.465
 			},
-			"scale": 0.87
+			"scale": 0.34
 		},
 		"creature-wretch": {
 			"rotate": true,
@@ -1258,11 +1258,11 @@
 				"z": -180
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0.5,
-				"z": 0.5
+				"x": 0.263,
+				"y": 0.903,
+				"z": 0.519
 			},
-			"scale": 1.43
+			"scale": 0.886
 		}
 	},
 	"tpHandTransformByType": {
@@ -1277,7 +1277,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.81
+			"origin": {
+				"x": 0.306,
+				"y": 0.834,
+				"z": 0.488
+			},
+			"scale": 0.451
 		},
 		"creature-animation-paper": {
 			"translation": {
@@ -1290,7 +1295,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.62
+			"origin": {
+				"x": 0.497,
+				"y": 0.733,
+				"z": 0.5
+			},
+			"scale": 0.509
 		},
 		"creature-animation-wooden": {
 			"translation": {
@@ -1303,7 +1313,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.71
+			"origin": {
+				"x": 0.539,
+				"y": 0.92,
+				"z": 0.5
+			},
+			"scale": 0.407
 		},
 		"creature-bacteria": {
 			"translation": {
@@ -1316,7 +1331,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.47
+			"origin": {
+				"x": 0.5,
+				"y": 1.329,
+				"z": 0.5
+			},
+			"scale": 0.272
 		},
 		"creature-beast": {
 			"translation": {
@@ -1329,7 +1349,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.66
+			"origin": {
+				"x": 0.524,
+				"y": 0.996,
+				"z": 0.5
+			},
+			"scale": 0.377
 		},
 		"creature-beast-unveiled": {
 			"translation": {
@@ -1342,7 +1367,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.66
+			"origin": {
+				"x": 0.524,
+				"y": 0.996,
+				"z": 0.5
+			},
+			"scale": 0.377
 		},
 		"creature-clump": {
 			"translation": {
@@ -1355,7 +1385,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.71
+			"origin": {
+				"x": 0.555,
+				"y": 0.457,
+				"z": 0.466
+			},
+			"scale": 0.336
 		},
 		"creature-deathmoth-female": {
 			"translation": {
@@ -1368,7 +1403,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.79
+			"origin": {
+				"x": 0.659,
+				"y": 0.175,
+				"z": 0.5
+			},
+			"scale": 0.431
 		},
 		"creature-deathmoth-male": {
 			"translation": {
@@ -1381,7 +1421,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 1.03
+			"origin": {
+				"x": 0.584,
+				"y": 0.161,
+				"z": 0.5
+			},
+			"scale": 0.561
 		},
 		"creature-deathrat": {
 			"translation": {
@@ -1394,7 +1439,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 1.14
+			"origin": {
+				"x": 0.778,
+				"y": 0.241,
+				"z": 0.5
+			},
+			"scale": 0.362
 		},
 		"creature-duller": {
 			"translation": {
@@ -1407,7 +1457,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.54
+			"origin": {
+				"x": 0.378,
+				"y": 1.214,
+				"z": 0.474
+			},
+			"scale": 0.307
 		},
 		"creature-faceling": {
 			"translation": {
@@ -1420,7 +1475,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.57
+			"origin": {
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
+			},
+			"scale": 0.379
 		},
 		"creature-faceling-child": {
 			"translation": {
@@ -1433,7 +1493,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.57
+			"origin": {
+				"x": -0.092,
+				"y": 1.024,
+				"z": 0.432
+			},
+			"scale": 0.364
 		},
 		"creature-giantspider": {
 			"translation": {
@@ -1446,7 +1511,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.34
+			"origin": {
+				"x": 0.035,
+				"y": 0.771,
+				"z": 0.518
+			},
+			"scale": 0.204
 		},
 		"creature-hound": {
 			"translation": {
@@ -1459,7 +1529,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.52
+			"origin": {
+				"x": 0.321,
+				"y": 0.695,
+				"z": 0.492
+			},
+			"scale": 0.397
 		},
 		"creature-hub-keymaster": {
 			"translation": {
@@ -1472,7 +1547,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.41
+			"origin": {
+				"x": 0.446,
+				"y": 1.254,
+				"z": 0.505
+			},
+			"scale": 0.299
 		},
 		"creature-l120-misglitch": {
 			"translation": {
@@ -1485,7 +1565,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.74
+			"origin": {
+				"x": 0.407,
+				"y": 1.071,
+				"z": 0.491
+			},
+			"scale": 0.35
 		},
 		"creature-l14-agent": {
 			"translation": {
@@ -1498,7 +1583,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 1.25
+			"origin": {
+				"x": 0.522,
+				"y": 0.081,
+				"z": 0.5
+			},
+			"scale": 0.72
 		},
 		"creature-l14-hunter": {
 			"translation": {
@@ -1511,7 +1601,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.59
+			"origin": {
+				"x": 0.556,
+				"y": 1.124,
+				"z": 0.492
+			},
+			"scale": 0.253
 		},
 		"creature-l188-arm": {
 			"translation": {
@@ -1524,7 +1619,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.62
+			"origin": {
+				"x": -0.411,
+				"y": 0.075,
+				"z": 0.53
+			},
+			"scale": 0.298
 		},
 		"creature-l31-coach": {
 			"translation": {
@@ -1537,7 +1637,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.57
+			"origin": {
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
+			},
+			"scale": 0.379
 		},
 		"creature-l31-shadow": {
 			"translation": {
@@ -1550,7 +1655,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.57
+			"origin": {
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
+			},
+			"scale": 0.379
 		},
 		"creature-l31-staff": {
 			"translation": {
@@ -1563,7 +1673,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.57
+			"origin": {
+				"x": -0.092,
+				"y": 0.985,
+				"z": 0.432
+			},
+			"scale": 0.379
 		},
 		"creature-l3999-attendant": {
 			"translation": {
@@ -1576,7 +1691,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.8
+			"origin": {
+				"x": 0.507,
+				"y": 0.797,
+				"z": 0.5
+			},
+			"scale": 0.471
 		},
 		"creature-l47-greatadder": {
 			"translation": {
@@ -1589,7 +1709,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.21
+			"origin": {
+				"x": 4.414,
+				"y": 0.307,
+				"z": 0.739
+			},
+			"scale": 0.082
 		},
 		"creature-l47-ophion": {
 			"translation": {
@@ -1602,7 +1727,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.69
+			"origin": {
+				"x": 0.528,
+				"y": 1.062,
+				"z": 0.5
+			},
+			"scale": 0.353
 		},
 		"creature-l47-shuck": {
 			"translation": {
@@ -1615,7 +1745,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.83
+			"origin": {
+				"x": 0.39,
+				"y": 0.569,
+				"z": 0.506
+			},
+			"scale": 0.404
 		},
 		"creature-l47-snake": {
 			"translation": {
@@ -1628,7 +1763,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 1.15
+			"origin": {
+				"x": 0.653,
+				"y": 0.066,
+				"z": 0.621
+			},
+			"scale": 0.512
 		},
 		"creature-l73-coran": {
 			"translation": {
@@ -1641,7 +1781,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.51
+			"origin": {
+				"x": 0.538,
+				"y": 1.227,
+				"z": 0.5
+			},
+			"scale": 0.305
 		},
 		"creature-l974-kitty": {
 			"translation": {
@@ -1654,7 +1799,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.4
+			"origin": {
+				"x": 0.395,
+				"y": 1.597,
+				"z": 0.5
+			},
+			"scale": 0.235
 		},
 		"creature-lureballoon": {
 			"translation": {
@@ -1667,7 +1817,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.51
+			"origin": {
+				"x": 0.5,
+				"y": 1.062,
+				"z": 0.5
+			},
+			"scale": 0.53
 		},
 		"creature-mangled": {
 			"translation": {
@@ -1680,7 +1835,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.14
+			"origin": {
+				"x": 0.513,
+				"y": 3.901,
+				"z": 0.499
+			},
+			"scale": 0.096
 		},
 		"creature-neighborhoodwatch": {
 			"translation": {
@@ -1693,7 +1853,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.3
+			"origin": {
+				"x": 0.545,
+				"y": 1.489,
+				"z": 0.5
+			},
+			"scale": 0.248
 		},
 		"creature-partygoer": {
 			"translation": {
@@ -1706,7 +1871,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.66
+			"origin": {
+				"x": 0.508,
+				"y": 1.121,
+				"z": 0.5
+			},
+			"scale": 0.335
 		},
 		"creature-partygoer-intern": {
 			"translation": {
@@ -1719,7 +1889,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.43
+			"origin": {
+				"x": 0.409,
+				"y": 1.151,
+				"z": 0.237
+			},
+			"scale": 0.326
 		},
 		"creature-partyhost": {
 			"translation": {
@@ -1732,7 +1907,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.29
+			"origin": {
+				"x": 0.552,
+				"y": 0.372,
+				"z": 0.463
+			},
+			"scale": 0.233
 		},
 		"creature-roboman": {
 			"translation": {
@@ -1745,7 +1925,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.95
+			"origin": {
+				"x": 0.552,
+				"y": 0.891,
+				"z": 0.5
+			},
+			"scale": 0.421
 		},
 		"creature-skinstealer": {
 			"translation": {
@@ -1758,7 +1943,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.6
+			"origin": {
+				"x": 0.335,
+				"y": 1.21,
+				"z": 0.497
+			},
+			"scale": 0.31
 		},
 		"creature-smiler": {
 			"translation": {
@@ -1771,7 +1961,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.65
+			"origin": {
+				"x": 0.42,
+				"y": 0.979,
+				"z": 0.5
+			},
+			"scale": 0.388
 		},
 		"creature-thething": {
 			"translation": {
@@ -1784,7 +1979,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.26
+			"origin": {
+				"x": 0.543,
+				"y": 0.627,
+				"z": 0.5
+			},
+			"scale": 0.064
 		},
 		"creature-wanderer-male": {
 			"translation": {
@@ -1797,7 +1997,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.71
+			"origin": {
+				"x": 0.362,
+				"y": 0.819,
+				"z": 0.424
+			},
+			"scale": 0.455
 		},
 		"creature-watcher": {
 			"translation": {
@@ -1810,7 +2015,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.43
+			"origin": {
+				"x": 2.006,
+				"y": 0.591,
+				"z": 0.465
+			},
+			"scale": 0.14
 		},
 		"creature-wretch": {
 			"translation": {
@@ -1823,7 +2033,12 @@
 				"y": 90,
 				"z": -100
 			},
-			"scale": 0.71
+			"origin": {
+				"x": 0.263,
+				"y": 0.903,
+				"z": 0.519
+			},
+			"scale": 0.415
 		}
 	},
 	"groundTransformByType": {
@@ -1839,11 +2054,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.306,
+				"y": 0.001,
+				"z": 0.488
 			},
-			"scale": 1.93
+			"scale": 0.751
 		},
 		"creature-animation-paper": {
 			"translation": {
@@ -1857,11 +2072,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.497,
+				"y": -0.003,
 				"z": 0.5
 			},
-			"scale": 1.5
+			"scale": 0.849
 		},
 		"creature-animation-wooden": {
 			"translation": {
@@ -1875,11 +2090,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.539,
+				"y": -0.0,
 				"z": 0.5
 			},
-			"scale": 1.7
+			"scale": 0.679
 		},
 		"creature-bacteria": {
 			"translation": {
@@ -1894,10 +2109,10 @@
 			},
 			"origin": {
 				"x": 0.5,
-				"y": 0,
+				"y": -0.046,
 				"z": 0.5
 			},
-			"scale": 1.12
+			"scale": 0.454
 		},
 		"creature-beast": {
 			"translation": {
@@ -1911,11 +2126,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.524,
+				"y": 0.0,
 				"z": 0.5
 			},
-			"scale": 1.58
+			"scale": 0.628
 		},
 		"creature-beast-unveiled": {
 			"translation": {
@@ -1929,11 +2144,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.524,
+				"y": 0.0,
 				"z": 0.5
 			},
-			"scale": 1.58
+			"scale": 0.628
 		},
 		"creature-clump": {
 			"translation": {
@@ -1947,11 +2162,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.555,
+				"y": -0.01,
+				"z": 0.466
 			},
-			"scale": 1.72
+			"scale": 0.56
 		},
 		"creature-deathmoth-female": {
 			"translation": {
@@ -1965,11 +2180,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.659,
+				"y": -0.022,
 				"z": 0.5
 			},
-			"scale": 1.88
+			"scale": 0.719
 		},
 		"creature-deathmoth-male": {
 			"translation": {
@@ -1983,11 +2198,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.584,
+				"y": -0.022,
 				"z": 0.5
 			},
-			"scale": 2.48
+			"scale": 0.935
 		},
 		"creature-deathrat": {
 			"translation": {
@@ -2001,11 +2216,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.778,
+				"y": -0.097,
 				"z": 0.5
 			},
-			"scale": 2.74
+			"scale": 0.604
 		},
 		"creature-duller": {
 			"translation": {
@@ -2019,11 +2234,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.378,
+				"y": -0.007,
+				"z": 0.474
 			},
-			"scale": 1.3
+			"scale": 0.512
 		},
 		"creature-faceling": {
 			"translation": {
@@ -2037,11 +2252,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.092,
+				"y": -0.005,
+				"z": 0.432
 			},
-			"scale": 1.37
+			"scale": 0.632
 		},
 		"creature-faceling-child": {
 			"translation": {
@@ -2055,11 +2270,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.092,
+				"y": -0.005,
+				"z": 0.432
 			},
-			"scale": 1.37
+			"scale": 0.607
 		},
 		"creature-giantspider": {
 			"translation": {
@@ -2073,11 +2288,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.035,
+				"y": 0.012,
+				"z": 0.518
 			},
-			"scale": 0.83
+			"scale": 0.34
 		},
 		"creature-hound": {
 			"translation": {
@@ -2091,11 +2306,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.321,
+				"y": -0.059,
+				"z": 0.492
 			},
-			"scale": 1.24
+			"scale": 0.661
 		},
 		"creature-hub-keymaster": {
 			"translation": {
@@ -2109,11 +2324,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.446,
+				"y": 0.0,
+				"z": 0.505
 			},
-			"scale": 0.98
+			"scale": 0.498
 		},
 		"creature-l120-misglitch": {
 			"translation": {
@@ -2127,11 +2342,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.407,
+				"y": -0.0,
+				"z": 0.491
 			},
-			"scale": 1.78
+			"scale": 0.583
 		},
 		"creature-l14-agent": {
 			"translation": {
@@ -2145,11 +2360,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.522,
+				"y": -0.009,
 				"z": 0.5
 			},
-			"scale": 3.0
+			"scale": 1.2
 		},
 		"creature-l14-hunter": {
 			"translation": {
@@ -2163,11 +2378,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.556,
+				"y": -0.028,
+				"z": 0.492
 			},
-			"scale": 1.43
+			"scale": 0.422
 		},
 		"creature-l188-arm": {
 			"translation": {
@@ -2181,11 +2396,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.411,
+				"y": -0.013,
+				"z": 0.53
 			},
-			"scale": 1.5
+			"scale": 0.496
 		},
 		"creature-l31-coach": {
 			"translation": {
@@ -2199,11 +2414,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.092,
+				"y": -0.005,
+				"z": 0.432
 			},
-			"scale": 1.37
+			"scale": 0.632
 		},
 		"creature-l31-shadow": {
 			"translation": {
@@ -2217,11 +2432,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.092,
+				"y": -0.005,
+				"z": 0.432
 			},
-			"scale": 1.37
+			"scale": 0.632
 		},
 		"creature-l31-staff": {
 			"translation": {
@@ -2235,11 +2450,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": -0.092,
+				"y": -0.005,
+				"z": 0.432
 			},
-			"scale": 1.37
+			"scale": 0.632
 		},
 		"creature-l3999-attendant": {
 			"translation": {
@@ -2253,11 +2468,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.507,
+				"y": -0.0,
 				"z": 0.5
 			},
-			"scale": 1.91
+			"scale": 0.785
 		},
 		"creature-l47-greatadder": {
 			"translation": {
@@ -2271,11 +2486,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 4.414,
+				"y": -0.056,
+				"z": 0.739
 			},
-			"scale": 0.5
+			"scale": 0.137
 		},
 		"creature-l47-ophion": {
 			"translation": {
@@ -2289,11 +2504,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.528,
+				"y": 0.0,
 				"z": 0.5
 			},
-			"scale": 1.66
+			"scale": 0.588
 		},
 		"creature-l47-shuck": {
 			"translation": {
@@ -2307,11 +2522,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.39,
+				"y": -0.006,
+				"z": 0.506
 			},
-			"scale": 2.0
+			"scale": 0.674
 		},
 		"creature-l47-snake": {
 			"translation": {
@@ -2325,11 +2540,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.653,
+				"y": 0.0,
+				"z": 0.621
 			},
-			"scale": 2.75
+			"scale": 0.853
 		},
 		"creature-l73-coran": {
 			"translation": {
@@ -2343,11 +2558,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.538,
+				"y": 0.0,
 				"z": 0.5
 			},
-			"scale": 1.22
+			"scale": 0.509
 		},
 		"creature-l974-kitty": {
 			"translation": {
@@ -2361,11 +2576,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.395,
+				"y": 0.0,
 				"z": 0.5
 			},
-			"scale": 0.95
+			"scale": 0.391
 		},
 		"creature-lureballoon": {
 			"translation": {
@@ -2380,10 +2595,10 @@
 			},
 			"origin": {
 				"x": 0.5,
-				"y": 0,
+				"y": 0.354,
 				"z": 0.5
 			},
-			"scale": 1.22
+			"scale": 0.884
 		},
 		"creature-mangled": {
 			"translation": {
@@ -2397,11 +2612,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.513,
+				"y": -0.017,
+				"z": 0.499
 			},
-			"scale": 0.34
+			"scale": 0.16
 		},
 		"creature-neighborhoodwatch": {
 			"translation": {
@@ -2415,11 +2630,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.545,
+				"y": -0.021,
 				"z": 0.5
 			},
-			"scale": 0.72
+			"scale": 0.414
 		},
 		"creature-partygoer": {
 			"translation": {
@@ -2433,11 +2648,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.508,
+				"y": -0.0,
 				"z": 0.5
 			},
-			"scale": 1.57
+			"scale": 0.558
 		},
 		"creature-partygoer-intern": {
 			"translation": {
@@ -2451,11 +2666,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.409,
+				"y": -0.0,
+				"z": 0.237
 			},
-			"scale": 1.04
+			"scale": 0.543
 		},
 		"creature-partyhost": {
 			"translation": {
@@ -2469,11 +2684,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.552,
+				"y": -0.256,
+				"z": 0.463
 			},
-			"scale": 0.7
+			"scale": 0.389
 		},
 		"creature-roboman": {
 			"translation": {
@@ -2487,11 +2702,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.552,
+				"y": -0.0,
 				"z": 0.5
 			},
-			"scale": 2.29
+			"scale": 0.702
 		},
 		"creature-skinstealer": {
 			"translation": {
@@ -2505,11 +2720,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.335,
+				"y": 0.002,
+				"z": 0.497
 			},
-			"scale": 1.44
+			"scale": 0.517
 		},
 		"creature-smiler": {
 			"translation": {
@@ -2523,11 +2738,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.42,
+				"y": 0.011,
 				"z": 0.5
 			},
-			"scale": 1.55
+			"scale": 0.646
 		},
 		"creature-thething": {
 			"translation": {
@@ -2541,11 +2756,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
+				"x": 0.543,
+				"y": -0.825,
 				"z": 0.5
 			},
-			"scale": 0.62
+			"scale": 0.107
 		},
 		"creature-wanderer-male": {
 			"translation": {
@@ -2559,11 +2774,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.362,
+				"y": -0.005,
+				"z": 0.424
 			},
-			"scale": 1.72
+			"scale": 0.759
 		},
 		"creature-watcher": {
 			"translation": {
@@ -2577,11 +2792,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 2.006,
+				"y": -1.168,
+				"z": 0.465
 			},
-			"scale": 1.04
+			"scale": 0.234
 		},
 		"creature-wretch": {
 			"translation": {
@@ -2595,11 +2810,11 @@
 				"z": 0
 			},
 			"origin": {
-				"x": 0.5,
-				"y": 0,
-				"z": 0.5
+				"x": 0.263,
+				"y": 0.0,
+				"z": 0.519
 			},
-			"scale": 1.72
+			"scale": 0.692
 		}
 	},
 	"attributes": {
