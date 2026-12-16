@@ -1,0 +1,34 @@
+description: "The Thing's spawn item in Level 7: onto dry floor, refused; into a water block set down beside the player, it comes and stays."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud on
+  - cmd: /time set lunch
+  - cmd: /backrooms goto 7
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms director off
+  - cmd: /backrooms rig itemshow backrooms:creature-thething
+  - bot: wait 600
+  # onto the floor: refused
+  - bot: look 270 -50
+  - bot: wait 600
+  - bot: use 200
+  - bot: wait 800
+  - shot: thing-refused
+  - cmd: /backrooms menace
+  # into water
+  - cmd: /backrooms rig place game:water-still-7@2,0
+  - expect_chat: rig-place game:water-still-7
+  - bot: look 90 -28
+  - bot: wait 600
+  - bot: use 200
+  - bot: wait 3000
+  - cmd: /backrooms menace
+  - expect_chat: "thething: Ambient"
+  - shot: thing-placed
+  - sleep: 20000
+  - cmd: /backrooms menace
+  - expect_chat: "thething: Ambient"
+  - shot: thing-after-20s
+  - expect_no_log: Unhandled exception

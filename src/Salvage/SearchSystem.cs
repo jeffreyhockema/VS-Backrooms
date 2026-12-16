@@ -565,10 +565,12 @@ public class BlockBehaviorSearchable : BlockBehavior
         return search.RollMaterials(world, block, byPlayer, dropQuantityMultiplier);
     }
 
-    public override int GetPlacedBlockInteractionHelpCount(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling) => 1;
+    // (An emptied block with nothing of its own to find shows no "Search": a try of it only says there is nothing left)
+    public override int GetPlacedBlockInteractionHelpCount(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling) => isFull ? 1 : 0;
 
     public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling)
     {
+        if (!isFull) return Array.Empty<WorldInteraction>();
         help ??= new[] { new WorldInteraction { ActionLangCode = "backrooms:heldhelp-search", MouseButton = EnumMouseButton.Right } };
         return help;
     }

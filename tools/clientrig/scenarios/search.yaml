@@ -35,8 +35,11 @@ steps:
   - bot: wait 1500
   - cmd: /backrooms rig face fridge-
   - expect_chat: rig-face fridge-
-  # A dresser (no door: its emptied look is drawn bare)
-  - bot: look 90 0
+  # A dresser (no door: its emptied look is drawn bare), somewhere fresh: the floor round the first spot is uneven
+  - cmd: /backrooms goto 0
+  - bot: wait 3000
+  - bot: ready 48
+  - bot: look 0 0
   - bot: wait 600
   - cmd: /backrooms rig setdown dresser-north
   - expect_chat: rig-setdown placed
