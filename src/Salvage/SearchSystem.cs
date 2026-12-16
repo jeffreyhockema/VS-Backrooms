@@ -395,6 +395,12 @@ public class SearchSystem : ModSystem
                 .WithDescription("Dev test: lists every prop that can be searched (config/searchables.json), what it gives to a search and what it is made of, and its emptied block; the full list goes to a file in the temp folder")
                 .RequiresPrivilege(Privilege.controlserver)
                 .HandleWith(_ => ListSearchables())
+            .EndSubCommand()
+            .BeginSubCommand("searchgallery")
+                .WithDescription("Dev test (screenshots): the table's prop number <index> (from 0) set down full and emptied side by side, 4 blocks ahead the way you face, turned toward you; the ground there cleared first")
+                .RequiresPrivilege(Privilege.controlserver)
+                .WithArgs(api.ChatCommands.Parsers.Int("index"))
+                .HandleWith(args => Gallery(args.Caller.Player as IServerPlayer, (int)args[0]))
             .EndSubCommand());
     }
 
@@ -443,6 +449,59 @@ public class SearchSystem : ModSystem
         dirty = true;
         Save();
         Load();
+    }
+
+    // ----- The gallery (dev, screenshots) -----
+
+    /// <summary>The vertical part chains a tall prop is built of (its "part" variant, bottom first).</summary>
+    private static readonly string[][] Stacks = { new[] { "lower", "upper" }, new[] { "base", "mid1", "mid2", "crown" } };
+
+    private TextCommandResult Gallery(IServerPlayer player, int index)
+    {
+        if (player == null) return TextCommandResult.Error("gallery: a player only");
+        if (index < 0 || index >= table.props.Count) return TextCommandResult.Error($"gallery: index 0 to {table.props.Count - 1}");
+        SearchEntry entry = table.props[index];
+        BlockFacing facing = BlockFacing.HorizontalFromYaw(player.Entity.Pos.Yaw), toward = facing.Opposite, right = facing.GetCW();
+        var blocks = sapi.World.BlockAccessor;
+        BlockPos at = player.Entity.Pos.AsBlockPos;
+        BlockPos Off(int fwd, int side, int up) => at.AddCopy(facing.Normali.X * fwd + right.Normali.X * side, up, facing.Normali.Z * fwd + right.Normali.Z * side);
+        for (int f = 1; f <= 6; f++)
+            for (int s = -5; s <= 5; s++)
+                for (int u = 0; u <= 5; u++) blocks.SetBlock(0, Off(f, s, u));
+        // One full block of the entry that has an emptied block: turned toward the player if it turns, the bottom part of a tall prop
+        var candidates = full.Where(kv => kv.Value.Entry == entry && kv.Value.Emptied != null).Select(kv => sapi.World.Blocks[kv.Key]).OrderBy(b => b.Id).ToList();
+        if (candidates.Count == 0) return TextCommandResult.Success($"gallery {index}: {entry.block}: nothing to show");
+        int Score(Block b)
+        {
+            int score = 0;
+            foreach (var pair in b.Variant)
+            {
+                if (pair.Key is "side" or "facing" or "horizontalorientation") score += pair.Value == toward.Code ? 10 : -10;
+                if (pair.Key == "part" && Stacks.Any(st => st.Skip(1).Contains(pair.Value))) score -= 5;
+                if (pair.Key == "part" && Stacks.Any(st => st[0] == pair.Value)) score += 2;
+            }
+            return score;
+        }
+        Block chosen = candidates.OrderByDescending(Score).First();
+        // The parts over it, for a tall prop
+        var column = new List<Block> { chosen };
+        string part = chosen.Variant["part"];
+        string[] stack = part == null ? null : Stacks.FirstOrDefault(st => st[0] == part);
+        if (stack != null)
+            foreach (string over in stack.Skip(1))
+            {
+                // (CodeWithVariant would drop the code's second part: l14-cabinet-lower-south is not "l14" plus its variants)
+                Block b = sapi.World.GetBlock(new AssetLocation(chosen.Code.Domain, System.Text.RegularExpressions.Regex.Replace(chosen.Code.Path, "(?<=-)" + part + "(?=-|$)", over)));
+                if (b == null || b.Id == 0) break;
+                column.Add(b);
+            }
+        Block EmptiedOf(Block b) => full.TryGetValue(b.Id, out Prop p) && p.Emptied != null ? p.Emptied : b;
+        for (int u = 0; u < column.Count; u++)
+        {
+            blocks.SetBlock(column[u].Id, Off(4, -2, u));
+            blocks.SetBlock(EmptiedOf(column[u]).Id, Off(4, 2, u));
+        }
+        return TextCommandResult.Success($"gallery {index}: {chosen.Code.Path} -> {EmptiedOf(chosen).Code.Path} ({column.Count} high)");
     }
 
     // ----- The list (dev) -----
