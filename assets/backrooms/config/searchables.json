@@ -60,7 +60,6 @@
 		{"block": "l3999-trashbin", "emptied": "l3999-trashbinbare"},
 		{"block": "fun-gift*", "emptied": "fun-giftopen-{colour}-{size}"},
 		{"block": "basement-bar", "emptied": "basement-barbare-{half}-{part}-{side}"},
-		{"block": "basement-junk", "emptied": "basement-junkbare-{kind}-{side}"},
 		{"block": "basement-winerack", "emptied": "basement-winerackbare-{part}-{side}"},
 		{"block": "l52-desk", "emptied": "l52-deskbare-{side}"},
 		{"block": "backpack", "emptied": "backpackopen-{side}"},

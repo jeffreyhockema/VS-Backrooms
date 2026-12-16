@@ -11,7 +11,8 @@ its shapes changed to show it has been gone through, and its drops cut to the or
 searchables.json counts as material: planks, brackets, wire, cloth...), never its contents. Only the variants a search
 can swap are kept (the part or kind that carries the loot; every rotation); the variant groups stay, so the table's
 emptied code copies the full block's variants ({part}, {kind}, {side}...). A two-part prop's other part is not swapped
-by the search: each emptied part here is drawn to stand under (or over) the other part as it was.
+by the search: each emptied part here is drawn to stand under (or over) the other part as it was; except a part with
+nothing of its own to find that has an emptied block here (the wardrobe's upper half), which follows the part searched.
 
 Following tools/gen_stripped.py (its helpers are used here).
 """
@@ -337,7 +338,7 @@ def l14_crate(base):
     els = drop_names(els_of(base), "Box")
     tex = {"inside": "backrooms:block/14/p-crate-inside"}
     els = hollow("Box", 1.5, 0, 2, 14.5, 12.5, 14, "p-crate", "inside", t=0.6) + els
-    els = swing(els, ["Lid"], "LidOpen", (8, 13.5, 14.5), rx=104)
+    els = swing(els, ["Lid"], "LidOpen", (8, 12.5, 14.5), rx=104)
     els += [box("Straw0", (3, 0.6, 5), (7.5, 0.9, 8.5), "p-canvas", faces=["up", "north", "west", "east", "south"], rot=(0, 18, 0)),
             box("Straw1", (8.5, 0.6, 9), (12, 0.8, 12.5), "p-canvas", faces=["up", "north", "west", "east", "south"], rot=(0, -31, 0))]
     return shape_of(base, els, tex)
@@ -366,6 +367,9 @@ def l14_locker(base):
         for k in ("rotationX", "rotationY", "rotationZ", "rotationOrigin"):
             e.pop(k, None)
     S, K = "p-lockersteel", "p-black"
+    for e in els:
+        if e["name"] in ("Door0", "Door1"):
+            gs.back_face(e, S)
     els += [
         box("BackW", (0, 1.4, 15.2), (8, 16, 16), S, sides={"north": K}),
         box("SideW", (0, 1.4, 3), (0.6, 16, 15.2), S, sides={"east": K}),
@@ -555,7 +559,18 @@ def l188_wardrobe_lower(base):
     els = drop_names(els_of(base), "Robe0", "Robe1")
     els += [box("RobeHeap", (3, 1.6, 9.2), (10.5, 2.8, 14.6), "robe", rot=(0, 9, 0)),
             box("RobeFold", (4.2, 2.8, 10), (8.6, 3.8, 13.4), "robe", rot=(0, -14, 0)),
-            box("RobeSleeve", (9.5, 1.6, 9.4), (12.5, 2.3, 10.6), "robe", rot=(0, 31, 0))]
+            box("RobeSleeve", (9.5, 1.6, 9.4), (12.5, 2.3, 10.6), "robe", rot=(0, 31, 0)),
+            box("HangerDown", (11.2, 1.6, 8.6), (11.8, 2.2, 14.2), "chrome", rot=(0, 38, 0))]
+    return shape_of(base, els, {"chrome": "backrooms:block/188/chrome"})
+
+
+def l188_wardrobe_upper(base):
+    """The wardrobe's upper half once the lower is gone through (it has nothing of its own to find, and follows the
+    lower when that is searched, src/Salvage/SearchSystem.cs): the robes gone off the rail, one hanger knocked askew,
+    one gone (it lies on the floor below), the iron knocked on its side. The safe stays shut."""
+    els = drop_names(els_of(base), "Robe0", "Robe1", "Shoulder0", "Shoulder1", "Hanger1")
+    els = swing(els, ["Hanger0"], "HangerAskew", (4.6, 6.4, 11.8), rx=24)
+    els = swing(els, ["Iron"], "IronOver", (5, 10.4, 12.5), rz=90)
     return shape_of(base, els)
 
 
@@ -565,7 +580,7 @@ def l188_wardrobe_lower(base):
 def l3999_lostfound(base):
     """The Lost and Found bin with its lid thrown back and nothing inside."""
     els = drop_names(els_of(base), "Shirt", "Sleeve")
-    els = swing(els, ["Lid", "Flap"], "LidOpen", (8, 14, 13.4), rx=108)
+    els = swing(els, ["Lid", "Flap"], "LidOpen", (8, 13, 13.4), rx=108)
     return shape_of(base, els)
 
 
@@ -674,10 +689,20 @@ def l974_plushheap(base, keep, lie, starts):
 
 def run_bedside(base):
     """The ward's bedside cabinet with its drawer pulled out, its door open on an empty shelf, the cup knocked over."""
-    els = drop_names(els_of(base), "Cup")
-    els = pull(els, "Drawer", ["DrawerSides", "Handle"], -4.0, "inside", "bedside")
-    els += [plate("GapDrawer", (2.5, 10, 1.99), (13.5, 13.5, 2.0), "rubber", "north"),
-            plate("GapDoor", (2.5, 1.5, 1.99), (13.5, 9.5, 2.0), "rubber", "north")]
+    els = drop_names(els_of(base), "Cup", "Body")
+    B, I = "bedside", "inside"
+    # the carcass opened up below the drawer: a bare cupboard with one shelf where the door was
+    els = [box("Body", (2, 9.5, 2), (14, 14, 14), B, down=I),
+           box("Bottom", (2, 0.5, 2), (14, 1.5, 14), B, up=I),
+           box("SideW", (2, 1.5, 2), (2.5, 9.5, 14), B, sides={"east": I}),
+           box("SideE", (13.5, 1.5, 2), (14, 9.5, 14), B, sides={"west": I}),
+           box("Back", (2.5, 1.5, 13.4), (13.5, 9.5, 14), B, sides={"north": I}),
+           box("Shelf", (2.5, 5.2, 2.6), (13.5, 5.6, 13.4), I)] + els
+    els = pull(els, "Drawer", ["DrawerSides", "Handle"], -4.0, I, B)
+    els += [plate("GapDrawer", (2.5, 10, 1.99), (13.5, 13.5, 2.0), "rubber", "north")]
+    for e in els:
+        if e["name"] == "Door":
+            gs.back_face(e, B)
     els = swing(els, ["Door", "DoorSides", "Knob"], "DoorOpen", (2.5, 0, 1.7), ry=104)
     cup = by_name(base["elements"], "Cup")
     els.append(lay_flat(cup, "CupOver", 12.5, 15, 8.6, ry=30))
@@ -717,6 +742,9 @@ def run_medcabinet(base):
         plate("BoxBack", (2.5, 0.5, -0.01), (13.5, 11.5, 0), I, "north"),
         box("Shelf", (2.5, 5.8, -3.6), (13.5, 6.2, -0.01), I),
     ]
+    for e in els:
+        if e["name"] == "Front":
+            gs.back_face(e, C)
     els = swing(els, ["Front", "FrontSides", "Mirror", "MirrorFrameT", "MirrorFrameB", "MirrorFrameL", "MirrorFrameR", "Catch"],
                 "DoorOpen", (2.2, 0, -4.2), ry=108)
     return shape_of(base, els, {I: "backrooms:block/run/cabinet-inside"})
@@ -1042,9 +1070,10 @@ JOBS = [
       ("Emptied Nightstand", "Buró Vaciado"), "block-l188-nightstand-*",
       "The nightstand with its drawer pulled out and empty."),
     J("188/l188-wardrobe.json", "l188-wardrobe", "l188-wardrobebare",
-      {"block/188/l188-wardrobe-lower": S("block/188/l188-wardrobebare-lower", l188_wardrobe_lower)},
+      {"block/188/l188-wardrobe-lower": S("block/188/l188-wardrobebare-lower", l188_wardrobe_lower),
+       "block/188/l188-wardrobe-upper": S("block/188/l188-wardrobebare-upper", l188_wardrobe_upper)},
       ("Rifled Wardrobe", "Armario Registrado"), "block-l188-wardrobe-*",
-      "The wardrobe's lower half gone through, a robe left on its floor.", states={"part": ["lower"]}),
+      "The wardrobe gone through: the robes off the rail, one left on its floor."),
     J("3999/l3999-lostfound.json", "l3999-lostfound", "l3999-lostfoundbare",
       {"block/3999/l3999-lostfound": S("block/3999/l3999-lostfoundbare", l3999_lostfound)},
       ("Emptied Lost and Found", "Objetos Perdidos (Vacío)"), "block-l3999-lostfound-*",

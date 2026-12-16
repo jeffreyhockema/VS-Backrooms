@@ -66,6 +66,9 @@ public class SearchSystem : ModSystem
     /// <summary>Full blocks by id, and the blocks they turn into (with what they are made of) by id.</summary>
     private readonly Dictionary<int, Prop> full = new();
     private readonly Dictionary<int, Prop> emptiedBlocks = new();
+    /// <summary>A part of a tall prop with nothing of its own to find (the wardrobe's upper half) by id, to the emptied block
+    /// it becomes when the part under or over it is searched.</summary>
+    private readonly Dictionary<int, Block> followers = new();
     /// <summary>Server: positions searched whose block stays as it was (position to the block's code when it was searched).</summary>
     private readonly Dictionary<(int, int, int), string> remembered = new();
     private bool dirty;
@@ -121,6 +124,7 @@ public class SearchSystem : ModSystem
         defaultMaterials = (table.materials ?? Array.Empty<string>()).Select(c => Split(c)).ToArray();
         full.Clear();
         emptiedBlocks.Clear();
+        followers.Clear();
         int missing = 0;
         foreach (SearchEntry entry in table.props)
         {
@@ -132,8 +136,13 @@ public class SearchSystem : ModSystem
                 bool wild = entry.block.Contains('*');
                 if (!(wild ? WildcardUtil.Match(entry.block, block.Code.Path) : block.Code.Path == entry.block || block.Code.Path.StartsWith(entry.block + "-", StringComparison.Ordinal))) continue;
                 var prop = new Prop { Entry = entry, Materials = mats };
-                // (A part of a prop that gives nothing, or only what it is made of, has nothing to find)
-                if (!HasLoot(prop, block)) continue;
+                // (A part of a prop that gives nothing, or only what it is made of, has nothing to find; a part of a tall
+                // prop like that with an emptied block of its own follows the part that is searched)
+                if (!HasLoot(prop, block))
+                {
+                    if (entry.emptied != null && block.Variant["part"] != null && EmptiedCode(entry, block) is Block follows) followers[block.Id] = follows;
+                    continue;
+                }
                 if (entry.emptied != null)
                 {
                     string code = entry.emptied;
@@ -239,6 +248,25 @@ public class SearchSystem : ModSystem
     /// <paramref name="give"/> (which takes what it can off the stack) and sets down what is left at the prop. The prop is
     /// swapped for its emptied block or its position remembered before anything is given, so two searchers never both get it.
     /// </summary>
+    /// <summary>The emptied block the table names for this block (its variants filled in), or null.</summary>
+    private Block EmptiedCode(SearchEntry entry, Block block)
+    {
+        string code = entry.emptied;
+        foreach (var pair in block.Variant) code = code.Replace("{" + pair.Key + "}", pair.Value);
+        Block bare = api.World.GetBlock(new AssetLocation("backrooms", code));
+        return bare == null || bare.Id == 0 ? null : bare;
+    }
+
+    /// <summary>The block of the same tall prop <paramref name="block"/> would have as part <paramref name="part"/> (its own part swapped), or null.</summary>
+    private Block OtherPart(Block block, string part)
+    {
+        string own = block.Variant["part"];
+        if (own == null) return null;
+        // (CodeWithVariant would drop the code's second part: l14-cabinet-lower-south is not "l14" plus its variants)
+        Block b = api.World.GetBlock(new AssetLocation(block.Code.Domain, System.Text.RegularExpressions.Regex.Replace(block.Code.Path, "(?<=-)" + own + "(?=-|$)", part)));
+        return b == null || b.Id == 0 ? null : b;
+    }
+
     public Outcome Search(BlockPos pos, Entity actor, IServerPlayer player, System.Func<ItemStack, bool> give, List<ItemStack> given = null)
     {
         IWorldAccessor world = sapi.World;
@@ -295,6 +323,22 @@ public class SearchSystem : ModSystem
             ba.ExchangeBlock(prop.Emptied.Id, pos);
             ba.MarkBlockDirty(pos);
             now = prop.Emptied;
+            // The parts over and under it with nothing of their own to find go with it (the wardrobe's rail is bare too)
+            string part = block.Variant["part"];
+            string[] stack = part == null ? null : Stacks.FirstOrDefault(st => st.Contains(part));
+            if (stack != null)
+            {
+                int at = Array.IndexOf(stack, part);
+                for (int i = 0; i < stack.Length; i++)
+                {
+                    if (i == at) continue;
+                    BlockPos other = pos.UpCopy(i - at);
+                    Block there = ba.GetBlock(other);
+                    if (there.Id == 0 || OtherPart(block, stack[i])?.Id != there.Id || !followers.TryGetValue(there.Id, out Block bare)) continue;
+                    ba.ExchangeBlock(bare.Id, other);
+                    ba.MarkBlockDirty(other);
+                }
+            }
         }
         remembered[(pos.X, pos.Y, pos.Z)] = now.Code.ToString();
         dirty = true;
@@ -490,18 +534,26 @@ public class SearchSystem : ModSystem
         if (stack != null)
             foreach (string over in stack.Skip(1))
             {
-                // (CodeWithVariant would drop the code's second part: l14-cabinet-lower-south is not "l14" plus its variants)
-                Block b = sapi.World.GetBlock(new AssetLocation(chosen.Code.Domain, System.Text.RegularExpressions.Regex.Replace(chosen.Code.Path, "(?<=-)" + part + "(?=-|$)", over)));
-                if (b == null || b.Id == 0) break;
+                Block b = OtherPart(chosen, over);
+                if (b == null) break;
                 column.Add(b);
             }
-        Block EmptiedOf(Block b) => full.TryGetValue(b.Id, out Prop p) && p.Emptied != null ? p.Emptied : b;
+        Block EmptiedOf(Block b) => full.TryGetValue(b.Id, out Prop p) && p.Emptied != null ? p.Emptied : followers.TryGetValue(b.Id, out Block f) ? f : b;
+        // A two-wide prop (the home bar: its "half" l and r) gets its other half beside it, on the left as seen from in front
+        string half = chosen.Variant["half"];
+        Block HalfOf(Block b) => half == null ? null : sapi.World.GetBlock(new AssetLocation(b.Code.Domain, System.Text.RegularExpressions.Regex.Replace(b.Code.Path, "(?<=-)" + half + "(?=-)", half == "l" ? "r" : "l")));
         for (int u = 0; u < column.Count; u++)
         {
             blocks.SetBlock(column[u].Id, Off(4, -2, u));
             blocks.SetBlock(EmptiedOf(column[u]).Id, Off(4, 2, u));
+            if (HalfOf(column[u]) is Block other && other.Id != 0)
+            {
+                int side = half == "l" ? -1 : 1;
+                blocks.SetBlock(other.Id, Off(4, -2 + side, u));
+                blocks.SetBlock(EmptiedOf(other).Id, Off(4, 2 + side, u));
+            }
         }
-        return TextCommandResult.Success($"gallery {index}: {chosen.Code.Path} -> {EmptiedOf(chosen).Code.Path} ({column.Count} high)");
+        return TextCommandResult.Success($"gallery {index}: {chosen.Code.Path} -> {EmptiedOf(chosen).Code.Path} ({column.Count} high{(half != null ? ", two wide" : "")})");
     }
 
     // ----- The list (dev) -----

@@ -3,7 +3,8 @@
 	"textureHeight": 16,
 	"textures": {
 		"fridgewhite": "backrooms:block/detail/fridgewhite",
-		"washerfront": "backrooms:block/detail/washerfront"
+		"washerfront": "backrooms:block/detail/washerfront",
+		"washeropen": "backrooms:block/detail/washerfront-open"
 	},
 	"elements": [
 		{
@@ -71,7 +72,7 @@
 			],
 			"faces": {
 				"north": {
-					"texture": "#washerfront",
+					"texture": "#washeropen",
 					"uv": [
 						0,
 						0,

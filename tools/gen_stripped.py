@@ -157,6 +157,15 @@ def box(name, frm, to, tex, up=None, down=None, sides=None, rot=None, origin=Non
     return el
 
 
+def back_face(e, key, side="south"):
+    """The face a shut door hid against its cabinet (its back, once it swings open), in `key`: a door drawn with only
+    its front shows the ground through it when it stands open."""
+    dx, dy, dz = (e["to"][i] - e["from"][i] for i in range(3))
+    w, h = {"north": (dx, dy), "south": (dx, dy), "east": (dz, dy), "west": (dz, dy), "up": (dx, dz), "down": (dx, dz)}[side]
+    e["faces"].setdefault(side, {"texture": "#" + key, "uv": [0, 0, r(w), r(h)]})
+    return e
+
+
 def shape_file(textures, elements, base):
     d = {"textureWidth": 16, "textureHeight": 16, "textures": dict(textures), "elements": elements}
     for k in ("textureWidth", "textureHeight"):
@@ -424,6 +433,10 @@ def icebox(base):
             e = copy.deepcopy(by[k])
             e["rotationOrigin"] = org
             e["rotationY"] = ang
+            if k == "Door" + nm:
+                back_face(e, I)
+            elif k.startswith("Hinge"):  # (its back lies on the door's back: the door's shows)
+                e["faces"].pop("south", None)
             els.append(e)
     return keep_only_used(shape_file(tex, els, base))
 

@@ -23,7 +23,6 @@ and es-es.json, each directly after the original block's own name)
     fryer              -> fryerbare-{side}                (the oil drained, a basket gone, the cabinet open)
     laundry            -> laundryopen-{kind}-{side}       (the porthole door open on an empty drum)
     basement-bar       -> basement-barbare-{half}-{part}-{side}   (the shelves and the counter cleared, a bottle left lying)
-    basement-junk      -> basement-junkbare-{kind}-{side} (a clean mark in the dust; the jar knocked over; the rope's cut end)
     basement-winerack  -> basement-winerackbare-{part}-{side}     (the bottles gone, cobwebs, one bottle overlooked)
     fun-gift           -> fun-giftopen-{colour}-{size}    (unwrapped: the lid thrown aside, the ribbon cut, the box empty)
     fun-caketins       -> fun-caketinsbare-{side}         (the tins scraped clean to the crumbs, one turned over)
@@ -236,20 +235,38 @@ def newsfront_empty_texture():
     return img
 
 
-def dustmark_texture():
-    """junk-dustmark: the shape a thing kept clean in the Basement's dust, seen from above: a ring of grey dust, thick at
-    the edge and thinning inward, the middle bare (cut out). 32 x 32."""
-    S = 32
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+def washer_open_texture():
+    """washerfront-open: the washer's (and dryer's) front with its porthole door swung away: where the door's chrome ring
+    and dark glass were, a dark rubber seal round the opening and inside it the drum's bare steel, perforated, darker
+    toward the back. 32 x 32, from washerfront.png (the body and the control strip kept as they are)."""
+    img = Image.open(gs.tex_path("block/detail/washerfront")).convert("RGBA")
     px = img.load()
-    rng = random.Random(7303)
-    for y in range(S):
-        for x in range(S):
-            d = min(x, y, S - 1 - x, S - 1 - y)  # how far in from the edge
-            p = 0.95 if d < 3 else 0.55 if d < 5 else 0.12 if d < 8 else 0.0
-            if rng.random() < p:
-                v = rng.randint(96, 124)
-                px[x, y] = (v, v - 4, v - 12, 255)
+    W, H = img.size
+    ring, glass = [], []
+    for y in range(H):
+        for x in range(W):
+            rr, g, b, a = px[x, y]
+            if rr < 80 and b < 90:
+                glass.append((x, y))
+            elif 130 <= rr <= 175 and b - rr >= 6:
+                ring.append((x, y))
+    cx = sum(x for x, _ in glass) / len(glass)
+    cy = sum(y for _, y in glass) / len(glass)
+    rad = max(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 for x, y in glass) + 0.5
+    rng = random.Random(8411)
+    for (x, y) in ring:  # the door's ring is gone with it: the seal it closed on
+        v = rng.randint(46, 54)
+        px[x, y] = (v, v + 2, v + 5, 255)
+    for (x, y) in glass:
+        d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 / rad  # 0 middle, 1 edge
+        if d > 0.86:  # the seal's inner lip
+            v = rng.randint(58, 66)
+            px[x, y] = (v, v + 2, v + 5, 255)
+            continue
+        v = int(78 + 92 * d) + rng.randint(-5, 5)  # the drum's steel, the back of it in shadow
+        if (x + y) % 3 == 0 and x % 3 == 1:  # its holes
+            v -= 38
+        px[x, y] = (v, v + 3, v + 8, 255)
     return img
 
 
@@ -508,8 +525,10 @@ def laundry(base):
         e["faces"]["north"]["uv"] = [r(u1), r(v1), r(u2), r(v2)]
         e["faces"]["south"]["uv"] = [r(u2), r(v1), r(u1), r(v2)]
         els.append(turn(e, (hx, 6, 2.0), ry=-112))
-    # the drum behind the glass, dark (the porthole's glass is the front's own; this darkens what is seen through it)
-    return shape_of(base, {}, els)
+    # the front with the porthole open: the rubber seal round the opening and the bare steel drum inside it
+    els = [dict(e, faces=dict(e["faces"], north=dict(e["faces"]["north"], texture="#washeropen"))) if e["name"] == "Front" else e
+           for e in els]
+    return shape_of(base, {"washeropen": "backrooms:block/detail/washerfront-open"}, els)
 
 
 def bar(part):
@@ -536,31 +555,6 @@ def bar(part):
             t = box("Tumbler", (4.5, 8.9, 13.2), (6.3, 10.3, 14.6), "glass-green")  # on its side
             els.append(turn(t, (5.4, 8.9, 13.9), ry=20))
             tex = {}
-        return shape_of(base, tex, els)
-    return build
-
-
-def junk(kind):
-    def build(base):
-        tex = {"dust": "backrooms:block/basement/junk-dustmark"}
-        if kind == "rope":
-            # the coil gone: the cut end of it, frayed, and its mark in the dust
-            tail = named(base, "Tail")
-            els = [tail, box("Mark", (3.2, 0.01, 3.2), (12.8, 0.05, 12.8), "dust", faces=["up"])]
-            els.append(turn(box("Frayed", (9.6, 0, 9.8), (11.2, 0.6, 10.6), "rope"), (11, 0, 12), ry=22.5))
-        elif kind == "crowbar":
-            m = box("Mark", (6.6, 0.01, 0.8), (9.4, 0.05, 15.2), "dust", faces=["up"])
-            els = [turn(m, (8, 0, 8), ry=22.5)]
-        elif kind == "bottle":
-            m = box("Mark", (5.6, 0.01, 3.2), (10.4, 0.05, 14.8), "dust", faces=["up"])
-            els = [turn(m, (8, 0, 8), ry=-22.5)]
-        else:
-            # the jar knocked over, its lid off beside it and what was in it gone
-            jar = box("Jar", (5.0, 0, 5.0), (10.0, 5, 11.0), "jar", sides={"north": "mouth"})  # on its side, mouth north
-            els = [box("Mark", (5.3, 0.01, 5.3), (10.7, 0.05, 10.7), "dust", faces=["up"]),
-                   turn(jar, (7.5, 0, 8), ry=-18),
-                   turn(box("Lid", (10.2, 0, 3.0), (15.0, 0.8, 7.8), "lid"), (12.6, 0, 5.4), ry=24)]
-            tex["mouth"] = "backrooms:block/detail/snackvendinside"
         return shape_of(base, tex, els)
     return build
 
@@ -699,8 +693,6 @@ FAMILIES = [
      {"block/detail/laundry-washer": laundry, "block/detail/laundry-dryer": laundry}, None),
     ("basement/basement-bar", "basement-barbare", "The home bar with its shelves and counter cleared of bottles.",
      {"block/basement/bar-" + p: bar(p) for p in ("l-lower", "r-lower", "l-upper", "r-upper")}, None),
-    ("basement/basement-junk", "basement-junkbare", "What is left where the Basement's junk was taken.",
-     {"block/basement/junk-" + k: junk(k) for k in ("rope", "crowbar", "bottle", "jar")}, None),
     ("basement/basement-winerack", "basement-winerackbare", "The wine rack with its bottles gone.",
      {"block/basement/winerack-" + p: winerack(p) for p in ("lower", "upper")}, None),
     ("fun/fun-caketins", "fun-caketinsbare", "The cooling rack with every tin scraped clean.", {"block/fun/fun-caketins": caketins}, None),
@@ -783,18 +775,6 @@ LANG = {  # original's name key -> [(key, en, es)]  (es-419 and es-es alike)
     "block-basement-bar-*": [("block-basement-barbare-*", "Emptied Home Bar", "Barra de Casa Vaciada"),
                              ("blockdesc-basement-barbare-*", "The bottles have been cleared away. One was left lying on its side.",
                               "Se llevaron las botellas. Una quedó tumbada.")],
-    "block-basement-junk-rope-*": [("block-basement-junkbare-rope-*", "Frayed Rope End", "Cabo de Cuerda Deshilachado"),
-                                   ("blockdesc-basement-junkbare-rope-*", "All that is left of a coil of rope: a frayed, cut end.",
-                                    "Lo que queda de un rollo de cuerda: un cabo cortado y deshilachado.")],
-    "block-basement-junk-crowbar-*": [("block-basement-junkbare-crowbar-*", "Mark in the Dust", "Marca en el Polvo"),
-                                      ("blockdesc-basement-junkbare-crowbar-*", "A clean shape in the dust where a crowbar lay. Someone got here first.",
-                                       "Una silueta limpia en el polvo donde había una palanca. Alguien llegó primero.")],
-    "block-basement-junk-bottle-*": [("block-basement-junkbare-bottle-*", "Mark in the Dust", "Marca en el Polvo"),
-                                     ("blockdesc-basement-junkbare-bottle-*", "A clean shape in the dust where a bottle lay. Someone got here first.",
-                                      "Una silueta limpia en el polvo donde había una botella. Alguien llegó primero.")],
-    "block-basement-junk-jar-*": [("block-basement-junkbare-jar-*", "Knocked-Over Jar", "Frasco Volcado"),
-                                  ("blockdesc-basement-junkbare-jar-*", "Knocked over, its lid off and whatever was in it gone.",
-                                   "Volcado, sin tapa, y sin lo que tuviera dentro.")],
     "block-basement-winerack-*": [("block-basement-winerackbare-*", "Emptied Wine Rack", "Botellero de Vino Vaciado"),
                                   ("blockdesc-basement-winerackbare-*", "Bare cubbies and cobwebs. Hardly a bottle was overlooked.",
                                    "Huecos vacíos y telarañas. Casi no se les pasó ninguna botella.")],
@@ -852,7 +832,7 @@ def merge_lang(lang):
 def main():
     gs.save_png(trashbag_torn_texture(), ("block", "detail", "trashbag-torn.png"))
     gs.save_png(newsfront_empty_texture(), ("block", "detail", "newsfront-empty.png"))
-    gs.save_png(dustmark_texture(), ("block", "basement", "junk-dustmark.png"))
+    gs.save_png(washer_open_texture(), ("block", "detail", "washerfront-open.png"))
     for rel, code, what, builders, tweak in FAMILIES:
         folder, name = rel.split("/")
         orig = gs.load_json("blocktypes", folder, name + ".json")

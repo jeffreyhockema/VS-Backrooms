@@ -640,18 +640,20 @@ public partial class CheatSystem
             }
         Check("broken after, it gives only materials", stray == 0 && materials > 0, $" ({materials} materials, {stray} other stacks in {rolls} breaks)");
 
-        // 2. A prop with no emptied block: stays, remembered; it gives only materials broken
+        // 2. A dresser (0.707.7: it has an emptied block, the bare dresser): becomes it, remembered; it gives only materials broken
+        Block dresserBare = Get("dresserbare-north");
+        if (dresserBare == null) return TextCommandResult.Error("needs dresserbare-north");
         BlockPos dpos = at.AddCopy(1, 0, 0);
         int before = search.RememberedCount;
         var dgiven = new List<ItemStack>();
         ba.SetBlock(dresser.Id, dpos);
         var d1 = search.Search(dpos, actor, null, st => { st.StackSize = 0; return true; }, dgiven);
         Check("a dresser is searched", d1 is Backrooms.Salvage.SearchSystem.Outcome.Found or Backrooms.Salvage.SearchSystem.Outcome.FoundNothing, " (" + d1 + ")");
-        Check("it stays a dresser and its place is remembered", ba.GetBlock(dpos).Id == dresser.Id && search.RememberedCount == before + 1);
+        Check("it becomes the bare dresser and its place is remembered", ba.GetBlock(dpos).Id == dresserBare.Id && search.RememberedCount == before + 1, " (" + ba.GetBlock(dpos).Code + ")");
         Check("searched again: nothing left", search.Search(dpos, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
         int dstray = 0; long dmat = 0;
         for (int i = 0; i < rolls; i++)
-            foreach (ItemStack st in dresser.GetDrops(sapi.World, dpos, null, 1f) ?? Array.Empty<ItemStack>())
+            foreach (ItemStack st in dresserBare.GetDrops(sapi.World, dpos, null, 1f) ?? Array.Empty<ItemStack>())
                 if (st.Collectible.Code.ToString() == "game:cloth-plain") dmat += st.StackSize; else dstray++;
         Check("a searched dresser breaks into its cloth only", dstray == 0 && dmat > 0, $" ({dmat} cloth, {dstray} other stacks in {rolls} breaks)");
         // (A fresh one, same block, further along: an unsearched dresser still gives its loot as before)
@@ -700,7 +702,9 @@ public partial class CheatSystem
         var bout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
         for (int i = 0; i < 80 && bout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
         {
+            // (a fresh spot each try: a search that rolled nothing is remembered where it was, and that spot is done)
             bgiven.Clear();
+            bpos = at.AddCopy(4 + i % 8, 2 + i / 8, 3);
             ba.SetBlock(bare.Id, bpos);
             bout = search.Search(bpos, actor, null, st => { st.StackSize = 0; return true; }, bgiven);
         }
@@ -728,7 +732,29 @@ public partial class CheatSystem
             foreach (ItemStack st in bare.GetDrops(sapi.World, cpos, null, 1f) ?? Array.Empty<ItemStack>()) cafter++;
         Check("broken after, the knife, candle and seeds do not come twice", cafter == 0, $" ({cafter} stacks in {rolls} breaks)");
 
-        // 6. The one that stays for a restart
+        // 6. Level 188's wardrobe, searched by its lower half (the clothes are there): the upper half, with nothing of its own
+        // to find, goes bare with it; the Basement's floor junk is not searched (breaking it picks it up)
+        Block wLower = Get("l188-wardrobe-lower-north"), wUpper = Get("l188-wardrobe-upper-north");
+        Block wLowerBare = Get("l188-wardrobebare-lower-north"), wUpperBare = Get("l188-wardrobebare-upper-north");
+        if (wLower == null || wUpper == null || wLowerBare == null || wUpperBare == null) return TextCommandResult.Error("needs the l188 wardrobe and its bare parts");
+        BlockPos wpos = at.AddCopy(6, 0, 0);
+        var wout = Backrooms.Salvage.SearchSystem.Outcome.NotSearchable;
+        for (int i = 0; i < 80 && wout != Backrooms.Salvage.SearchSystem.Outcome.Found; i++)
+        {
+            ba.SetBlock(wLower.Id, wpos);
+            ba.SetBlock(wUpper.Id, wpos.UpCopy());
+            wout = search.Search(wpos, actor, null, st => { st.StackSize = 0; return true; });
+        }
+        Check("a wardrobe searched by its lower half", wout == Backrooms.Salvage.SearchSystem.Outcome.Found, " (" + wout + ")");
+        Check("its lower half is bare", ba.GetBlock(wpos).Id == wLowerBare.Id, " (" + ba.GetBlock(wpos).Code + ")");
+        Check("and its upper half went with it", ba.GetBlock(wpos.UpCopy()).Id == wUpperBare.Id, " (" + ba.GetBlock(wpos.UpCopy()).Code + ")");
+        ba.SetBlock(wUpper.Id, wpos.UpCopy());
+        Check("the upper half alone is not searched", search.Search(wpos.UpCopy(), actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.NotSearchable);
+        ba.SetBlock(0, wpos.UpCopy());
+        Block junk = Get("basement-junk-crowbar-north");
+        Check("the Basement's floor junk is not searched", junk != null && !search.Knows(junk));
+
+        // 7. The one that stays for a restart
         if (phase == "set")
         {
             BlockPos keep = at.AddCopy(5, 0, 0);

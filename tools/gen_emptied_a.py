@@ -46,7 +46,7 @@ import re
 from PIL import Image, ImageEnhance
 
 import gen_stripped as gs
-from gen_stripped import box, r, write_json, save_png, tex_path, boxes_by_side, BY_SIDE
+from gen_stripped import box, back_face, r, write_json, save_png, tex_path, boxes_by_side, BY_SIDE
 
 ASSETS = gs.ASSETS
 HOLLOW = "backrooms:block/detail/emptied-hollow"
@@ -529,6 +529,7 @@ def medcabinet(base):
         parts = [by[k] for k in by if k.startswith(nm)]
         if nm == "D01":
             parts.append(by["Lock"])
+        parts = [back_face(copy.deepcopy(p), E) if p["name"] == nm else p for p in parts]
         els += turn(parts, [hinge_x, 0, 5.5], ry=ang)
     return shape_of(tex, els, base)
 

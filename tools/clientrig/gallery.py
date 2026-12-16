@@ -1,6 +1,7 @@
 """Gallery scenarios: every searchable prop full and emptied side by side, and every creature spawn item with what it places.
 
     python tools/clientrig/gallery.py <out dir>            writes <out>/searchgallery.yaml and <out>/creaturegallery.yaml
+    python tools/clientrig/gallery.py <out dir> --only 1,16,41   the prop gallery for those table props only (a recheck)
     tools/clientrig/rig-locked.sh <out>/searchgallery.yaml <out>/run --mods <Mods>     (BACKROOMS_RIG_LIMIT=3600 for the long one)
     python tools/clientrig/gallery.py --sheets <run dir>   contact sheets of the shots, labelled, beside them
 
@@ -36,9 +37,11 @@ def slug(text):
     return "".join(c if c.isalnum() or c == "-" else "_" for c in text.lower()).strip("_")
 
 
-def search_gallery():
+def search_gallery(only=None):
     st = start()
     for i, block in enumerate(props()):
+        if only is not None and i not in only:
+            continue
         name = "%02d-%s" % (i, slug(block))
         st += [
             {"server": "/time set 12:00"},
@@ -91,10 +94,11 @@ def creature_gallery():
     return {"description": "Gallery: every creature spawn item, the hotbar holding it (its icon) and what it places when used on the ground 5 blocks ahead (the Thing into water), Level 10 by day, creative.", "steps": st}
 
 
-def write(out):
+def write(out, only=None):
     import yaml
     os.makedirs(out, exist_ok=True)
-    for name, scen in (("searchgallery", search_gallery()), ("creaturegallery", creature_gallery())):
+    jobs = [("searchgallery", search_gallery(only))] + ([("creaturegallery", creature_gallery())] if only is None else [])
+    for name, scen in jobs:
         with open(os.path.join(out, name + ".yaml"), "w", encoding="utf-8") as f:
             yaml.safe_dump(scen, f, sort_keys=False, allow_unicode=True, width=1000)
         print(os.path.join(out, name + ".yaml"))
@@ -138,6 +142,8 @@ if __name__ == "__main__":
         sheets(sys.argv[2])
     elif len(sys.argv) == 2:
         write(sys.argv[1])
+    elif len(sys.argv) == 4 and sys.argv[2] == "--only":
+        write(sys.argv[1], {int(v) for v in sys.argv[3].split(",")})
     else:
         print(__doc__)
         sys.exit(2)
