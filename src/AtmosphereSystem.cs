@@ -114,7 +114,7 @@ public partial class AtmosphereSystem : ModSystem
         new(0.0035f, 0.20f, 0.10f, 0.30f, 0f),
         // Level 188: the hotel's faint grey air (its courtyard's black night and its roof: AtmosphereSystem.L188.cs)
         new(0.005f, 0.60f, 0.58f, 0.55f, 0f),
-        // The experimental levels (placeholders: a faint neutral haze; parts with air of their own in AtmosphereSystem.<level>.cs)
+        // The later levels (parts with air of their own are in AtmosphereSystem.<level>.cs)
         // Level 73: a thin crimson-black murk under a dim night that never changes (the sky hidden, the moon and the
         // keep: AtmosphereSystem.L73.cs)
         new(0.0035f, 0.10f, 0.03f, 0.035f, -0.12f, scene: 0.36f, clouds: 0f, cloudBrightness: 0f),
@@ -123,7 +123,6 @@ public partial class AtmosphereSystem : ModSystem
         // Level 52: a thin, clear blue haze over the hills, no day or night (its sky, its buildings: AtmosphereSystem.L52.cs); (round 4)
         // no clouds: the game's cloud layer showed as white slabs where it met the sky sphere, a seam over every open view
         new(0.0022f, 0.62f, 0.76f, 0.93f, 0f, clouds: 0f, cloudBrightness: 1.0f),
-        // Batch 2 (placeholders: a faint neutral haze)
         // Level 31: a thin indigo haze, tinted by the coloured tubes (its cinema and its empty rooms darker, its snack bar
         // warmer: AtmosphereSystem.L31.cs)
         new(0.008f, 0.10f, 0.07f, 0.19f, 0f),
@@ -131,13 +130,11 @@ public partial class AtmosphereSystem : ModSystem
         new(0.0045f, 0.80f, 0.82f, 0.84f, 0f),
         // Level 120: pitch dark, a black with a little cold blue-green in it, the scene dimmed (its hot aisles, White Voids and hallways: AtmosphereSystem.L120.cs)
         new(0.018f, 0.018f, 0.032f, 0.036f, 0f, scene: 0.8f),
-        // Batch 3 (placeholders: a faint neutral haze)
         // Level 15: the halls' clean, faintly cool white air (the dark, the service passages, a crematorium, the star door: AtmosphereSystem.L15.cs)
         new(0.003f, 0.82f, 0.86f, 0.90f, 0f),
         // Level 23: a dim green murk under the lid of leaves, a mist on the forest floor (its glow rooms, tunnels, camp, ruins and
         // the Heart of Water: AtmosphereSystem.L23.cs)
         new(0.0065f, 0.17f, 0.23f, 0.14f, -0.07f, scene: 0.95f),
-        // Batch 4
         // Level 14: a pale green-grey haze, "heavy with the scent of antiseptic and decay" (its halls, dark, wards, surgery, storage,
         // torture chambers, contaminated rooms and the Hunter's dread: AtmosphereSystem.L14.cs)
         new(0.008f, 0.58f, 0.64f, 0.58f, 0f),

@@ -34,7 +34,7 @@ public partial class ThresholdSystem
     {
         if (network == null || passage == null || IsBusy(player) || !CanTravel(player)) return false;
         Link? destination = network.Take(passage, passage.TwoWay ? network.HomeBeside(passage.Source) : null);
-        if (destination == null) return false;
+        if (destination == null) return Arrive(player, null);
         if (passage.Sound != null) Play(new Vintagestory.API.MathTools.BlockPos((int)player.Entity.Pos.X, (int)player.Entity.Pos.Y, (int)player.Entity.Pos.Z), passage.Sound);
         return Go(player, passage, destination);
     }

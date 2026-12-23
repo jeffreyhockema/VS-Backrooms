@@ -351,6 +351,8 @@ public partial class HubSystem
         }
         sapi.World.PlaySoundAt(new AssetLocation("game:sounds/block/door"), player.Entity, null, true, 16, 1f);
         player.Entity.WatchedAttributes.SetBool(TowerVisitedKey, true);
+        // (The month runs from now, also for one thrown out without ever having been counted inside)
+        player.Entity.WatchedAttributes.SetDouble(TowerLeftKey, sapi.World.Calendar.TotalHours);
         Dismiss(player.PlayerUID);
     }
 

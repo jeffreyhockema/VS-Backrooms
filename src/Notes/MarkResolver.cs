@@ -57,15 +57,15 @@ public sealed class MarkResolver
     /// <paramref name="far"/> doubles the search (a folded note's careful directions); <paramref name="skip"/> names
     /// places not to point at.
     /// </summary>
-    public NoteMark Resolve(string kind, double px, double py, double pz, int level, bool far, System.Func<int, int, bool> skip = null)
-        => Resolve(kind, px, py, pz, level, far, MarkSearch.Full, out _, skip);
+    public NoteMark Resolve(string lang, string kind, double px, double py, double pz, int level, bool far, System.Func<int, int, bool> skip = null)
+        => Resolve(lang, kind, px, py, pz, level, far, MarkSearch.Full, out _, skip);
 
     /// <summary>
     /// As above, but only the given part of the search (see <see cref="MarkSearch"/>). A layout-only search never touches the
     /// world (block accessor, the threshold system) and says in <paramref name="defer"/> what is left for the main thread.
     /// The layout part and then the world part together give exactly what the full search gives.
     /// </summary>
-    public NoteMark Resolve(string kind, double px, double py, double pz, int level, bool far, MarkSearch search, out MarkDefer defer, System.Func<int, int, bool> skip = null)
+    public NoteMark Resolve(string lang, string kind, double px, double py, double pz, int level, bool far, MarkSearch search, out MarkDefer defer, System.Func<int, int, bool> skip = null)
     {
         defer = MarkDefer.None;
         // (Only these kinds have a part that reads the world)
@@ -86,16 +86,16 @@ public sealed class MarkResolver
                     if (gate is { } g)
                     {
                         at = (g.X, g.Z);
-                        title = Lang.Get("backrooms:waypoint-note-door", Lang.Get("backrooms:levelname", g.To));
+                        title = Lang.GetL(lang, "backrooms:waypoint-note-door", Lang.GetL(lang, "backrooms:levelname", g.To));
                     }
                 }
-                else at = RegionExit(x, py, z, level, out title, out searchedWays, search, ref defer, skip);
+                else at = RegionExit(lang, x, py, z, level, out title, out searchedWays, search, ref defer, skip);
                 ps = "door";
                 if (at == null)
                 {
                     // (Not again where the region's exit already was the search for a way: in Level 94 that search alone is a second)
                     if (defer == MarkDefer.Full || searchedWays) return null;
-                    NoteMark way = Resolve("way", px, py, pz, level, far, search, out MarkDefer wayDefer, skip);
+                    NoteMark way = Resolve(lang, "way", px, py, pz, level, far, search, out MarkDefer wayDefer, skip);
                     if (wayDefer != MarkDefer.None) defer = wayDefer;
                     return way != null ? Postscript(way, "door") : null;
                 }
@@ -105,76 +105,76 @@ public sealed class MarkResolver
                 if (level == WorldLayout.Level15)
                 {
                     // (Level 15's threshold blocks nearby are the doors that do not open: its own ways out instead, as for a door)
-                    var l15 = slow ? L15WayOut(x, z, L15WayOutReach * k, false, skip) : null;
+                    var l15 = slow ? L15WayOut(lang, x, z, L15WayOutReach * k, false, skip) : null;
                     at = l15?.At;
                     title = l15?.Title;
                 }
                 else
                 {
                     at = (slow ? layout.NearestThreshold(x, z, level, 320 * k, skip) : null) ?? (world ? NearestThresholdBlock(x, z, level, 96 * k, skip) : Defer(ref defer, MarkDefer.World));
-                    title = Lang.Get("backrooms:waypoint-note-way");
+                    title = Lang.GetL(lang, "backrooms:waypoint-note-way");
                 }
                 icon = "spiral";
                 ps = "way";
                 break;
             case "cache":
                 at = layout.NearestCache(x, z, level, 256 * k, skip);
-                title = Lang.Get("backrooms:waypoint-note-cache");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-cache");
                 icon = "vessel";
                 ps = "cache";
                 break;
             case "refuge":
                 at = layout.NearestRefuge(x, z, level, 1600, skip);
-                title = Lang.Get("backrooms:waypoint-note-refuge");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-refuge");
                 icon = "star1";
                 ps = "refuge";
                 break;
             case "manila":
                 at = level == 0 ? layout.NearestRefuge(x, z, 0, 2400, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-manila");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-manila");
                 icon = "star1";
                 ps = "refuge";
                 break;
             case "den":
                 at = layout.NearestDen(x, z, level, 400 * k, skip);
-                title = Lang.Get("backrooms:waypoint-note-den");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-den");
                 icon = "x";
                 ps = "cache";
                 break;
             case "manhole":
                 at = level == 3 ? layout.NearestManhole(x, z, 320 * k, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-manhole");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-manhole");
                 icon = "spiral";
                 ps = "way";
                 break;
             case "barnwall":
                 at = level == 10 ? layout.NearestBarnWall(x, z, BarnWallReach * k, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-barnwall");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-barnwall");
                 icon = "spiral";
                 ps = "way";
                 break;
             case "hubdoor":
                 at = layout.NearestHubEntrance(x, z, level, level == 1 ? 1200 * k : 320 * k, skip);
-                title = Lang.Get("backrooms:waypoint-note-hubdoor");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-hubdoor");
                 icon = "spiral";
                 ps = "way";
                 break;
             case "redroom":
                 at = level == 0 ? layout.NearestRedRoom(x, z, 1600 * k, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-redroom");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-redroom");
                 icon = "vessel";
                 ps = "cache";
                 break;
             case "endexit":
                 at = level != WorldLayout.TheEnd ? null : world ? EndExit(x, z, 600 * k, skip) : Defer(ref defer, MarkDefer.Full);
-                title = Lang.Get("backrooms:waypoint-note-endexit");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-endexit");
                 icon = "star1";
                 ps = "door";
                 break;
             case "sunken":
                 // (Level 7 from layout version 9: the buoy over a room on the seabed with air under its roof)
                 at = level == 7 ? layout.NearestSunkenRoom(x, z, 640 * k, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-sunken");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-sunken");
                 icon = "vessel";
                 ps = "cache";
                 break;
@@ -184,14 +184,14 @@ public sealed class MarkResolver
                 // so the note says where, 2026-11-15)
                 bool circle = kind == "l7circle";
                 at = level == 7 ? layout.NearestL7Feature(x, z, circle ? WorldLayout.L7Feature.Circle : WorldLayout.L7Feature.Cave, (circle ? 1600 : 800) * k, skip) : null;
-                title = Lang.Get(circle ? "backrooms:waypoint-note-l7circle" : "backrooms:waypoint-note-l7cave");
+                title = Lang.GetL(lang, circle ? "backrooms:waypoint-note-l7circle" : "backrooms:waypoint-note-l7cave");
                 icon = "spiral";
                 ps = "way";
                 break;
             case "l15escape":
             {
                 // (Level 15: the nearest ESCAPE panel that works; the M.E.G. notice about them, 2026-11-23)
-                var way = level == WorldLayout.Level15 && search != MarkSearch.World ? L15WayOut(x, z, L15WayOutReach * k, true, skip) : null;
+                var way = level == WorldLayout.Level15 && search != MarkSearch.World ? L15WayOut(lang, x, z, L15WayOutReach * k, true, skip) : null;
                 at = way?.At;
                 title = way?.Title;
                 icon = "spiral";
@@ -200,7 +200,7 @@ public sealed class MarkResolver
             }
             case "party":
                 at = level == WorldLayout.FunLevel ? layout.NearestParty(x, z, 320, skip) : null;
-                title = Lang.Get("backrooms:waypoint-note-party");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-party");
                 icon = "star1";
                 ps = "refuge";
                 break;
@@ -231,14 +231,14 @@ public sealed class MarkResolver
     private static bool Skipped(System.Func<int, int, bool> skip, int x, int z) => skip != null && skip(x, z);
 
     /// <summary>A way out of a level with no ring gates: its own exits where the level knows them, else the nearest threshold block.</summary>
-    private (int X, int Z)? RegionExit(int x, double py, int z, int level, out string title, out bool searchedWays, MarkSearch search, ref MarkDefer defer, System.Func<int, int, bool> skip)
+    private (int X, int Z)? RegionExit(string lang, int x, double py, int z, int level, out string title, out bool searchedWays, MarkSearch search, ref MarkDefer defer, System.Func<int, int, bool> skip)
     {
-        title = Lang.Get("backrooms:waypoint-note-way");
+        title = Lang.GetL(lang, "backrooms:waypoint-note-way");
         searchedWays = false;
         switch (level)
         {
             case WorldLayout.TheEnd:
-                title = Lang.Get("backrooms:waypoint-note-endexit");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-endexit");
                 return search != MarkSearch.Layout ? EndExit(x, z, 600, skip) : Defer(ref defer, MarkDefer.Full);
             case WorldLayout.RunLevel:
             {
@@ -246,7 +246,7 @@ public sealed class MarkResolver
                 int lane = layout.RunLaneAt(x, z);
                 if (lane < 0 || lane >= WorldLayout.RunLanes) break;
                 var plan = layout.RunPlan(lane);
-                title = Lang.Get("backrooms:waypoint-note-runexit");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-runexit");
                 return layout.RunWorld(lane, plan.ExitDoor.X, plan.ExitDoor.Z);
             }
             case WorldLayout.Hub:
@@ -259,7 +259,7 @@ public sealed class MarkResolver
                     long dd = (long)(d.X - x) * (d.X - x) + (long)(d.Z - z) * (d.Z - z);
                     if (dd < bestD) { bestD = dd; best = (d.X, d.Z); }
                 }
-                title = Lang.Get("backrooms:waypoint-note-hubopen");
+                title = Lang.GetL(lang, "backrooms:waypoint-note-hubopen");
                 return best;
             }
             case WorldLayout.Level3999:
@@ -269,12 +269,12 @@ public sealed class MarkResolver
                 if (search == MarkSearch.World) break;
                 if (L3999DoorNear(x, z, u => u.Kind == WorldLayout.L3999Kind.Lobby, WorldLayout.IsL3999Revolving, skip) is { } revolving)
                 {
-                    title = Lang.Get("backrooms:waypoint-note-door", Lang.Get("backrooms:levelname", 10));
+                    title = Lang.GetL(lang, "backrooms:waypoint-note-door", Lang.GetL(lang, "backrooms:levelname", 10));
                     return revolving;
                 }
                 if (L3999DoorNear(x, z, u => u.Kind != WorldLayout.L3999Kind.Shuttered, WorldLayout.IsL3999StaffDoor, skip) is { } staff)
                 {
-                    title = Lang.Get("backrooms:waypoint-note-staffdoor");
+                    title = Lang.GetL(lang, "backrooms:waypoint-note-staffdoor");
                     return staff;
                 }
                 break;
@@ -286,7 +286,7 @@ public sealed class MarkResolver
                 // doors that do not open, so no fallback to them)
                 searchedWays = true;
                 if (search == MarkSearch.World) return null;
-                var way = L15WayOut(x, z, L15WayOutReach, false, skip);
+                var way = L15WayOut(lang, x, z, L15WayOutReach, false, skip);
                 title = way?.Title;
                 return way?.At;
             }
@@ -307,7 +307,7 @@ public sealed class MarkResolver
                 }
                 if (best is not { } fire) break;
                 int to = fire.Storey switch { 1 => 1, 2 => 5, 3 => 4, _ => 2 };
-                title = Lang.Get("backrooms:waypoint-note-fireexit", Lang.Get("backrooms:levelname", to), fire.Storey);
+                title = Lang.GetL(lang, "backrooms:waypoint-note-fireexit", Lang.GetL(lang, "backrooms:levelname", to), fire.Storey);
                 return (fire.X, fire.Z);
             }
         }
@@ -326,11 +326,11 @@ public sealed class MarkResolver
     private const int L15WayOutReach = 1500;
 
     /// <summary>Level 15's nearest way out (<see cref="WorldLayout.NearestL15WayOut"/>) and its waypoint's title, or null.</summary>
-    private ((int X, int Z) At, string Title)? L15WayOut(int x, int z, int radius, bool escapeOnly, System.Func<int, int, bool> skip)
+    private ((int X, int Z) At, string Title)? L15WayOut(string lang, int x, int z, int radius, bool escapeOnly, System.Func<int, int, bool> skip)
     {
         if (layout.NearestL15WayOut(x, z, radius, escapeOnly, skip) is not { } w) return null;
         string key = w.To switch { 3 => "l15escape", 11 => "l15pane", 4 => "l15stairs", _ => "l15medical" };
-        return ((w.X, w.Z), Lang.Get("backrooms:waypoint-note-" + key));
+        return ((w.X, w.Z), Lang.GetL(lang, "backrooms:waypoint-note-" + key));
     }
 
     /// <summary>

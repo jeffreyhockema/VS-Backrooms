@@ -49,9 +49,6 @@ public sealed partial class WorldLayout
     public static bool L47IsBark(byte k) => k is >= L47BarkOak and <= L47BarkGreen;
     public static bool L47IsLeaf(byte k) => k is >= L47LeafOak and <= L47LeafNeedle;
 
-    /// <summary>Whether a block on the ground is low enough to step up onto (a root, a fallen log, a low stone) when nothing is over it.</summary>
-    public static bool L47Steppable(byte k) => k != L47Air && !L47IsLeaf(k);
-
     /// <summary>The glade's meadow, how far out from its middle no tree stands, and the trail's half-width and the room kept clear beside it.</summary>
     public const int L47GladeRadius = 46, L47GladeClear = 56;
     public const double L47TrailHalf = 1.6, L47TrailClear = 3.2;
@@ -79,10 +76,20 @@ public sealed partial class WorldLayout
 
     private bool InL47(double mx, double mz) => InRoundRegion(mx, mz, L47CentreX, L47CentreZ, L47Radius, SaltL47Shape);
 
-    private (int X, int Z)? l47Mid;
+    // (A reference is swapped in whole, so any thread reads all of it or none)
+    private volatile Tuple<int, int> l47Mid;
 
     /// <summary>The middle of the glade (the end of the trail), in blocks: near the region's centre, moved a little by the seed.</summary>
-    private (int X, int Z) L47Mid => l47Mid ??= L47MidWork();
+    private (int X, int Z) L47Mid
+    {
+        get
+        {
+            if (l47Mid is { } known) return (known.Item1, known.Item2);
+            var (x, z) = L47MidWork();
+            l47Mid = Tuple.Create(x, z);
+            return (x, z);
+        }
+    }
 
     private (int X, int Z) L47MidWork()
     {

@@ -204,7 +204,7 @@ public class AiTaskWatch : AiTaskBase
         }
         MenaceSystem.Assessment a = director.AssessmentOf(target);
         bool hot = mode is Mode.Chase or Mode.Peer;
-        if (a.Band == MenaceBand.Safe && !hot || retreatBelow > 0 && HealthFraction() < retreatBelow || entity.Pos.DistanceTo(target.Pos) > 72)
+        if (a.Band == MenaceBand.Safe && !hot || retreatBelow > 0 && HealthFraction() < retreatBelow && !Regions.MotionSystem.IsNightmare(entity) || entity.Pos.DistanceTo(target.Pos) > 72)
         {
             Kind = Encounter.Leave;
             return true;
@@ -667,7 +667,7 @@ public class AiTaskWatch : AiTaskBase
         if (!damageDone && elapsed >= damageAtMs)
         {
             damageDone = true;
-            if (watched != null && watched.Alive && Gap(watched) <= attackRange + 0.4) Hit(watched);
+            if (watched != null && watched.Alive && !IsCreative(watched) && Gap(watched) <= attackRange + 0.4) Hit(watched);
         }
         if (elapsed >= attackDurationMs)
         {

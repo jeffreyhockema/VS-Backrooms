@@ -26,7 +26,7 @@ public partial class ThresholdSystem
         foreach (var (fx, fz, _) in WorldLayout.L188FireDoors)
             if (Math.Abs(bx - fx) <= 3 && Math.Abs(bz - fz) <= 3)
             {
-                player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("backrooms:l188-fireexit-arrive"), EnumChatType.Notification);
+                player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:l188-fireexit-arrive"), EnumChatType.Notification);
                 return;
             }
     }

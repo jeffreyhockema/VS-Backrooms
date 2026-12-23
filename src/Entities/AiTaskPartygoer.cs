@@ -399,7 +399,7 @@ public class AiTaskPartygoer : AiTaskBase
         if (!damageDone && elapsed >= windup)
         {
             damageDone = true;
-            if (target is { Alive: true } && Gap(target) <= attackRange + 0.4) Hit();
+            if (target is { Alive: true } && !Strike.IsCreative(target) && Gap(target) <= attackRange + 0.4) Hit();
         }
         if (elapsed >= duration)
         {

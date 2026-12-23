@@ -215,11 +215,8 @@ public class BackroomsModSystem : ModSystem
             sapi.Logger.Notification("[backrooms] worldClimate was changed; set back to {0}", BackroomsWorld.ClimateCode);
         }
 
-        // Anchor the maze to the map centre rather than the current spawn point, so moving the spawn later
-        // (e.g. /setspawn) can never change the layout of chunks that are not generated yet
-        int spawnMacroX = WorldLayout.MacroOf(sapi.WorldManager.MapSizeX / 2);
-        int spawnMacroZ = WorldLayout.MacroOf(sapi.WorldManager.MapSizeZ / 2);
-        layout = new WorldLayout(sapi.WorldManager.Seed, spawnMacroX, spawnMacroZ, BackroomsWorld.LayoutVersion(sapi.World),
+        (int centreX, int centreZ) = BackroomsWorld.LayoutCentre(sapi.World);
+        layout = new WorldLayout(sapi.WorldManager.Seed, centreX, centreZ, BackroomsWorld.LayoutVersion(sapi.World),
             BackroomsWorld.WorldgenFoodScale(sapi.World), BackroomsWorld.RingScale(sapi.World));
         if (layout.Version >= 7)
             sapi.Logger.Notification("[backrooms] Worldgen thins crops by {0} (fixed for this world); scarcity {1} scales food by {2}",
@@ -238,11 +235,33 @@ public class BackroomsModSystem : ModSystem
         // Y coordinates on the HUD are shown relative to sea level, so this makes the Level 0 floor read as y=0
         sapi.WorldManager.SetSeaLevel(generator.Geometry.FloorY);
 
-        if (save.DefaultSpawn == null)
+        // (A small world made before the layout's middle was kept could have its spawn past the edge of the map: see BackroomsWorld.LayoutCentre)
+        bool offMap = !save.IsNew && save.DefaultSpawn is { } at && (at.x >= sapi.WorldManager.MapSizeX || at.z >= sapi.WorldManager.MapSizeZ);
+        if (save.DefaultSpawn == null || offMap)
         {
             (int x, int z) = layout.FindSpawn();
             save.DefaultSpawn = new PlayerSpawnPos { x = x, y = generator.Geometry.FloorY + 1, z = z };
         }
+        // (The map has its own size only from here on: see BackroomsWorld.LayoutCentre)
+        sapi.Event.ServerRunPhase(EnumServerRunPhase.RunGame, WarnIfMapTooSmall);
+    }
+
+    /// <summary>
+    /// A small world has no room for the levels that lie far out: they keep their distance whatever the World width and
+    /// length (moving them would change worlds already made), so in one of less than about 76,000 blocks some may lie past the edge
+    /// of the map, and the ways to them lead nowhere. Says so in the log, and in chat to whoever runs the world.
+    /// </summary>
+    private void WarnIfMapTooSmall()
+    {
+        int width = sapi.WorldManager.MapSizeX, length = sapi.WorldManager.MapSizeZ;
+        if (layout.FitsMap(width, length)) return;
+        sapi.Logger.Warning("[backrooms] This world is {0} by {1} blocks: too small for every level. Some of the far ones lie past its edge and cannot be reached. A world of 102400 by 102400 blocks or more has room for all of them.",
+            width, length);
+        sapi.Event.PlayerNowPlaying += player =>
+        {
+            if (player.HasPrivilege(Privilege.controlserver))
+                player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:world-too-small", width, length), EnumChatType.Notification);
+        };
     }
 
     /// <summary>

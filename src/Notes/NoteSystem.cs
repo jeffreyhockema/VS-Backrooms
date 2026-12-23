@@ -303,7 +303,7 @@ public partial class NoteSystem : ModSystem
         var request = new MarkRequest
         {
             Uid = player.PlayerUID, Kind = kind, X = pos.X, Y = geometry.FloorFor(level) + 1, Z = pos.Z, Level = level, Key = key,
-            EntryMark = res?.Entry.Mark, Hours = sapi.World.Calendar.TotalHours, Taken = TakenOf(log),
+            EntryMark = res?.Entry.Mark, Hours = sapi.World.Calendar.TotalHours, Taken = TakenOf(log), Lang = player.LanguageCode,
         };
         if (res != null)
         {
@@ -318,7 +318,7 @@ public partial class NoteSystem : ModSystem
             request.ReadId = read.Id;
             SendLog(player);
             serverChannel.SendPacket(new ShowNotePacket { Id = read.Id }, player);
-            sapi.SendIngameDiscovery(player, "backrooms-note", Banner(log, res));
+            sapi.SendIngameDiscovery(player, "backrooms-note", Banner(player.LanguageCode, log, res));
             sapi.World.PlaySoundAt(new AssetLocation("game:sounds/effect/writing"), player.Entity, null, true, 8);
         }
         FindMarks(request);
@@ -329,6 +329,8 @@ public partial class NoteSystem : ModSystem
     private sealed class MarkRequest
     {
         public string Uid, Kind, EntryMark;
+        /// <summary>The reader's language, for the marks' names: read on the main thread, for the worker.</summary>
+        public string Lang;
         public double X, Y, Z, Hours;
         public int Level, Key;
         /// <summary>The read in the player's log the marks belong to; 0 for a directions note (recorded once its marks are found).</summary>
@@ -371,6 +373,9 @@ public partial class NoteSystem : ModSystem
         public bool Far;
         public NoteMark Found;
         public MarkDefer Defer;
+        /// <summary>The nearest of its kind, marked before or not, for when there is nowhere new (and what of that search needs the world).</summary>
+        public NoteMark Again;
+        public MarkDefer AgainDefer;
     }
 
     /// <summary>The searches a note makes, in order: the paper's own mark, then the entry's (a folded note with none marks an unopened cache, from twice as far).</summary>
@@ -419,12 +424,19 @@ public partial class NoteSystem : ModSystem
             {
                 lock (workerLock)
                     foreach (MarkSlot slot in slots)
-                        slot.Found = resolver.Resolve(slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far, MarkSearch.Layout, out slot.Defer, skip);
+                    {
+                        slot.Found = resolver.Resolve(request.Lang, slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far, MarkSearch.Layout, out slot.Defer, skip);
+                        slot.AgainDefer = slot.Defer;
+                        // Nothing new by the layout: the search again without the places marked before is as slow, so it is
+                        // made here too, not on the main thread
+                        if (slot.Found == null && skip != null)
+                            slot.Again = resolver.Resolve(request.Lang, slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far, MarkSearch.Layout, out slot.AgainDefer);
+                    }
             }
             catch (Exception ex)
             {
                 api.Logger.Error("[backrooms] a note's marks could not be searched for: {0}", ex);
-                foreach (MarkSlot slot in slots) { slot.Found = null; slot.Defer = MarkDefer.Full; }
+                foreach (MarkSlot slot in slots) { slot.Found = slot.Again = null; slot.Defer = slot.AgainDefer = MarkDefer.Full; }
             }
             api.Event.EnqueueMainThreadTask(() => ApplyMarks(request, slots), "backrooms-notemarks");
         });
@@ -436,14 +448,15 @@ public partial class NoteSystem : ModSystem
         if (layout == null || marks == null) return; // (the world is closing)
         // (The live log, not the snapshot: another note of this reader may have marked a place since this one was read)
         System.Func<int, int, bool> skip = SkipOf(TakenOf(LogOf(request.Uid)));
+        NoteMark Rest(MarkSlot slot, MarkDefer left, System.Func<int, int, bool> without) => left == MarkDefer.None ? null
+            : marks.Resolve(request.Lang, slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far,
+                left == MarkDefer.World ? MarkSearch.World : MarkSearch.Full, out _, without);
         foreach (MarkSlot slot in slots)
-            if (slot.Found == null && slot.Defer != MarkDefer.None)
-                slot.Found = marks.Resolve(slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far,
-                    slot.Defer == MarkDefer.World ? MarkSearch.World : MarkSearch.Full, out _, skip);
+            slot.Found ??= Rest(slot, slot.Defer, skip);
         // Nowhere new to point at: the nearest place is named again rather than nothing
         if (skip != null)
             foreach (MarkSlot slot in slots)
-                if (slot.Found == null) slot.Found = marks.Resolve(slot.Kind, request.X, request.Y, request.Z, request.Level, slot.Far);
+                slot.Found ??= slot.Again ?? Rest(slot, slot.AgainDefer, null);
         List<NoteMark> found = Gather(slots);
         NoteLog log = LogOf(request.Uid);
         var player = sapi.World.PlayerByUid(request.Uid) as IServerPlayer;
@@ -498,7 +511,7 @@ public partial class NoteSystem : ModSystem
         else
         {
             serverChannel.SendPacket(new ShowNotePacket { Id = read.Id }, player);
-            sapi.SendIngameDiscovery(player, "backrooms-note", Banner(log, null));
+            sapi.SendIngameDiscovery(player, "backrooms-note", Banner(player.LanguageCode, log, null));
             sapi.World.PlaySoundAt(new AssetLocation("game:sounds/effect/writing"), player.Entity, null, true, 8);
         }
     }
@@ -527,9 +540,10 @@ public partial class NoteSystem : ModSystem
         // (All on this thread: the console can wait)
         double y = geometry.FloorFor(level) + 1;
         List<MarkSlot> slots = SlotsFor(kind, res?.Entry.Mark);
+        string lang = Lang.CurrentLocale; // (a test reader has no language of their own)
         System.Func<int, int, bool> skip = SkipOf(TakenOf(log));
         foreach (MarkSlot slot in slots)
-            slot.Found = marks.Resolve(slot.Kind, x, y, z, level, slot.Far, skip) ?? (skip != null ? marks.Resolve(slot.Kind, x, y, z, level, slot.Far) : null);
+            slot.Found = marks.Resolve(lang, slot.Kind, x, y, z, level, slot.Far, skip) ?? (skip != null ? marks.Resolve(lang, slot.Kind, x, y, z, level, slot.Far) : null);
         List<NoteMark> found = Gather(slots);
         if (res == null && found.Count == 0) return null;
 
@@ -543,12 +557,12 @@ public partial class NoteSystem : ModSystem
         return read;
     }
 
-    private string Banner(NoteLog log, NoteResolution res)
+    private string Banner(string lang, NoteLog log, NoteResolution res)
     {
-        if (res == null) return Lang.Get("backrooms:note-toast-dir");
+        if (res == null) return Lang.GetL(lang, "backrooms:note-toast-dir");
         string chapter = res.Track.Chapter;
         int total = Catalog.ChapterTotal(chapter), n = Catalog.InChapter(chapter).Where(t => t.Cls != "special").Sum(log.CountIn);
-        return Lang.Get("backrooms:note-toast", Lang.Get("backrooms:journal-track-" + chapter), Math.Max(1, n), Math.Max(total, n));
+        return Lang.GetL(lang, "backrooms:note-toast", Lang.GetL(lang, "backrooms:journal-track-" + chapter), Math.Max(1, n), Math.Max(total, n));
     }
 
     /// <summary>
@@ -613,7 +627,7 @@ public partial class NoteSystem : ModSystem
                     NoteRead read = ReadAt("probe:" + (string)args[0], (int)args[1], (int)args[2], kind, l => been.Contains(l == NoteCatalog.SnackroomsKey ? 6 : l), out NoteLog log, out NoteResolution res);
                     if (read == null) return TextCommandResult.Success("told nothing (no entry due and nothing to mark)");
                     string marksText = string.Join("; ", read.Marks.Select(m => $"{m.Title} at {m.X},{m.Z} ({m.Paces} paces {m.Dir})"));
-                    return TextCommandResult.Success($"{(string)args[0]} read a {kind} note in level {read.Level}: {read.Key ?? "directions"} ({res?.Track.Cls ?? "-"}, track {read.Track}); marks: {(marksText.Length > 0 ? marksText : "none")}; banner: {Banner(log, res)}");
+                    return TextCommandResult.Success($"{(string)args[0]} read a {kind} note in level {read.Level}: {read.Key ?? "directions"} ({res?.Track.Cls ?? "-"}, track {read.Track}); marks: {(marksText.Length > 0 ? marksText : "none")}; banner: {Banner(Lang.CurrentLocale, log, res)}");
                 })
             .EndSubCommand()
             .BeginSubCommand("log")

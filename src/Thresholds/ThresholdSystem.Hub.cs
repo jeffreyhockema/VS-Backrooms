@@ -27,7 +27,7 @@ public partial class ThresholdSystem
         void Refuse(string message, int busyMs)
         {
             Play(pos, "game:sounds/effect/latch");
-            player.SendIngameError("backrooms-hubdoor", Lang.Get(message));
+            player.SendIngameError("backrooms-hubdoor", Say.T(player, message));
             busyUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + busyMs;
         }
 
@@ -88,11 +88,11 @@ public partial class ThresholdSystem
             key.MarkDirty();
             HubSystem.RememberDoor(player, target);
             Play(pos, "backrooms:sounds/effect/hub/keyturn");
-            player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("backrooms:hub-door-turn"), EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:hub-door-turn"), EnumChatType.Notification);
         }
-        else if (known) player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("backrooms:hub-door-known"), EnumChatType.Notification);
+        else if (known) player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:hub-door-known"), EnumChatType.Notification);
         // The ribbon comes undone, or the slab grinds aside
-        player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get(target == WorldLayout.Level974 ? "backrooms:hub-pinkdoor-open" : "backrooms:hub-door-open"),
+        player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, target == WorldLayout.Level974 ? "backrooms:hub-pinkdoor-open" : "backrooms:hub-door-open"),
             EnumChatType.Notification);
         // (Level 3999's door lets you out beside one of its STAFF ONLY doors, so there is a door behind you after all)
         if (target == WorldLayout.Level3999) passage.Message = "backrooms:l3999-arrive-staff";
@@ -126,7 +126,7 @@ public partial class ThresholdSystem
             {
                 int days = System.Math.Max(1, (int)System.Math.Ceiling(closed / sapi.World.Calendar.HoursPerDay));
                 Play(pos, "game:sounds/effect/latch");
-                player.SendIngameError("backrooms-hubdoor", Lang.Get("backrooms:hub-tower-refused", days));
+                player.SendIngameError("backrooms-hubdoor", Say.T(player, "backrooms:hub-tower-refused", days));
                 busyUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 1500;
                 return;
             }

@@ -170,6 +170,7 @@ public class L36ClientSystem : ModSystem
         if (text != shown)
         {
             hud.Show(text, Color(state));
+            shown = text;
         }
         if (!hud.IsOpened()) hud.TryOpen();
         Shake(state, now);

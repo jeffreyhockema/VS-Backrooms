@@ -156,7 +156,6 @@ public class L120System : ModSystem
 
     private void OnFastTick(float dt)
     {
-        long now = sapi.World.ElapsedMilliseconds;
         foreach (IPlayer online in sapi.World.AllOnlinePlayers)
         {
             if (online is not IServerPlayer player || player.Entity is not { Alive: true } entity || player.ConnectionState != EnumClientState.Playing) continue;
@@ -265,7 +264,7 @@ public class L120System : ModSystem
         // level or a dummy known, and otherwise now and then to find a first dummy)
         bool anyHere = false;
         foreach (Entity w in who) anyHere |= InLevel(w.Pos.X, w.Pos.Z);
-        if (anyHere || dummiesSeen || ++idleTicks % 15 == 0)
+        if (TestDummies.Any && (anyHere || dummiesSeen || ++idleTicks % 15 == 0))
         {
             dummiesSeen = false;
             foreach (Entity e in sapi.World.LoadedEntities.Values)

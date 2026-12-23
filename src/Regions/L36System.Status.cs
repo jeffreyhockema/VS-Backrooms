@@ -92,7 +92,6 @@ public partial class L36System
         long secs;
         WorldLayout.L36Gate gate = layout.L36GateAt(x, z);
         string nextNumber = null;
-        long departedAgo = 0;
         if (flying.TryGetValue(uid, out FlightRun run))
         {
             long elapsed = now - run.StartMs;
@@ -118,7 +117,6 @@ public partial class L36System
                 secs = Seconds(f.Count - Boarding);
                 nextNumber = f.Number;
                 number = NumberOf(gate, f.Cycle - 1);
-                departedAgo = (long)sinceLeft;
             }
             else if (f.Boarding) { secs = Seconds(f.Count); state = secs <= L36Timeline.FinalCallSeconds ? L36State.FinalCall : L36State.Boarding; }
             else { state = L36State.Scheduled; secs = Seconds(f.Count - Boarding); }

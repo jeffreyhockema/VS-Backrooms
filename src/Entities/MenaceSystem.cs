@@ -17,7 +17,7 @@ namespace Backrooms.Entities;
 /// their level they are, how close to the edge into the next or to a threshold, their Reality Stability, whether they
 /// stand in the dark, whether a Reality Shift has put the lights out) and, now and then, does something about it: a
 /// sound down the hall, something seen far off, something that follows, something that hunts. Spawn rolls are made
-/// once per place (people within 24 blocks of each other share one, for whoever is in most danger), and a pack is
+/// once per place (people within 48 blocks of each other share one, for whoever is in most danger), and a pack is
 /// clipped to the cap of the current band. Wanderers that mean no
 /// harm (Facelings, the city's Hounds) are kept around separately.
 ///
@@ -344,6 +344,7 @@ public partial class MenaceSystem : ModSystem
         // (Static, so it would outlast this world into the next one opened in the same process)
         Senses.LightsOut = false;
         CreativeHunted = false;
+        ClearedRules = true;
         Perception.Reset();
         BlockEntityClumpRemnant.Live.Clear();
         base.Dispose();
@@ -357,9 +358,11 @@ public partial class MenaceSystem : ModSystem
         if (target == null || layout == null) return new Assessment { Band = MenaceBand.Safe };
         if (!watches.TryGetValue(target.EntityId, out Watch watch)) watches[target.EntityId] = watch = new Watch();
         // (Assessed again at once when they have moved to another level since the last director tick: a blackout's or a
-        // respawn's move would otherwise be logged, and answered, as the level they have just left for a few seconds)
-        if (!watch.Assessed || layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(target.Pos.X)), WorldLayout.MacroOf((int)Math.Floor(target.Pos.Z))) != watch.Now.Level)
-            Assess(target, watch);
+        // respawn's move would otherwise be logged, and answered, as the level they have just left for a few seconds; and
+        // when the King's trial starts or ends: what he raises thinks at once, and would take a sitter's Safe for its own)
+        int level = layout.LevelAt(WorldLayout.MacroOf((int)Math.Floor(target.Pos.X)), WorldLayout.MacroOf((int)Math.Floor(target.Pos.Z)));
+        bool trial = level == WorldLayout.Motion && Regions.MotionSystem.InTrial(target);
+        if (!watch.Assessed || level != watch.Now.Level || trial != watch.Now.Trial) Assess(target, watch);
         return watch.Now;
     }
 
@@ -435,17 +438,14 @@ public partial class MenaceSystem : ModSystem
         watch.Assessed = true;
         Rate(a, (int)Math.Floor(target.Pos.X), target.Pos.Y, (int)Math.Floor(target.Pos.Z));
         // Level 94 by night: whoever stands quite still is taken for a doll, and nothing comes for them; in the castle,
-        // the Robo-Men only stir once someone has touched something there
-        a.Trial = false;
-        if (a.Level == WorldLayout.Motion && target is EntityPlayer motionPlayer)
+        // the Robo-Men only stir once someone has touched something there (a test dummy is judged the same)
+        a.Trial = a.Level == WorldLayout.Motion && Regions.MotionSystem.InTrial(target);
+        if (a.Level == WorldLayout.Motion && !a.Trial)
         {
-            if (Regions.MotionSystem.InTrial(motionPlayer))
-            {
-                a.Trial = true;
-                a.Band = MenaceBand.Threshold;
-            }
-            else if (a.Castle) a.Band = Regions.MotionSystem.CastleAlarmed(motionPlayer) ? MenaceBand.Threshold : MenaceBand.Safe;
-            else if (a.Band != MenaceBand.Safe && Regions.MotionSystem.PlayingDoll(motionPlayer)) a.Band = MenaceBand.Safe;
+            EntityPlayer motionPlayer = target as EntityPlayer;
+            if (a.Castle && (motionPlayer != null || Senses.IsTestTarget(target)))
+                a.Band = motionPlayer != null && Regions.MotionSystem.CastleAlarmed(motionPlayer) ? MenaceBand.Threshold : MenaceBand.Safe;
+            else if (motionPlayer != null && a.Band != MenaceBand.Safe && Regions.MotionSystem.PlayingDoll(motionPlayer)) a.Band = MenaceBand.Safe;
         }
         // Level 974: for a few minutes after waking from Kitty's House, nothing comes ("somewhere just as safe")
         if (target is EntityPlayer kittyGuest && Regions.L974System.Watched(kittyGuest)) a.Band = MenaceBand.Safe;
@@ -455,6 +455,12 @@ public partial class MenaceSystem : ModSystem
         {
             a.Band = MenaceBand.Safe;
             a.NearWanderer = true;
+        }
+        // The King's trial is fought out whatever else holds: last, so that nothing above can make it Safe
+        if (a.Trial)
+        {
+            a.Band = MenaceBand.Threshold;
+            a.NearWanderer = false;
         }
         a.Flickering = watch.FlickerUntilHours > sapi.World.Calendar.TotalHours;
         a.Shift = (reality?.ShiftStrength ?? 0) > 0 && Reality.RealityShift.LightsFailIn(a.Level);
@@ -941,15 +947,17 @@ public partial class MenaceSystem : ModSystem
         if (Logging) sapi.Logger.Notification("[backrooms] flicker: the Hounds come in {0:0.0} s (first cry in {1:0.0} s)", delay / 1000.0, first / 1000.0);
         foreach (double share in new[] { 0, 0.5, 0.85 })
             sapi.World.RegisterCallback(_ => { if (StillHere(target) && sapi.World.Calendar.TotalHours < watch.FlickerUntilHours) PlayDistantSound(target, 1, force: true, minDistance: 26, maxDistance: 44, only: cues); }, (int)(first + (delay - first) * share));
-        sapi.World.RegisterCallback(_ => SendDarkHunters(target, watch, hunters, 0), delay);
+        // (The hunters are of the level the lights failed in: whoever has left it by then is not followed with them)
+        int level = watch.Now.Level;
+        sapi.World.RegisterCallback(_ => SendDarkHunters(target, watch, hunters, level, 0), delay);
     }
 
     /// <summary>Whether someone is still in the world: a delayed set piece for a player who has left is dropped.</summary>
     private bool StillHere(Entity target) => target.Alive && sapi.World.GetEntityById(target.EntityId) != null;
 
-    private void SendDarkHunters(Entity target, Watch watch, RosterEntry hunters, int failed)
+    private void SendDarkHunters(Entity target, Watch watch, RosterEntry hunters, int level, int failed)
     {
-        if (!StillHere(target) || sapi.World.Calendar.TotalHours >= watch.FlickerUntilHours) return;
+        if (!StillHere(target) || watch.Now.Level != level || sapi.World.Calendar.TotalHours >= watch.FlickerUntilHours) return;
         // (Not gated on what else is about: the pack is clipped to the cap, to one at least)
         if (TrySpawn(target, watch.Now, hunters, Encounter.Hunt, watch.FlickerUntilHours, setPiece: true, minDistance: FlickerMinDistance, failedTries: failed))
         {
@@ -959,7 +967,7 @@ public partial class MenaceSystem : ModSystem
             return;
         }
         if (Logging) sapi.Logger.Notification("[backrooms] flicker: no place for the Hounds yet (try {0}), again in {1} s", failed + 1, FlickerRetryMs / 1000);
-        sapi.World.RegisterCallback(_ => SendDarkHunters(target, watch, hunters, failed + 1), FlickerRetryMs);
+        sapi.World.RegisterCallback(_ => SendDarkHunters(target, watch, hunters, level, failed + 1), FlickerRetryMs);
     }
 
     /// <summary>How often (ms) the dark's hunters are counted (<see cref="WatchDarkHunters"/>).</summary>

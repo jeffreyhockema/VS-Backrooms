@@ -160,6 +160,8 @@ public class BlockBackroomsBed : Block
         if (!CanPlaceBlock(world, byPlayer, blockSel, ref failureCode)) return false;
         BlockFacing f = SuggestedHVOrientation(byPlayer, blockSel)[0];
         var headSel = new BlockSelection { Position = blockSel.Position.AddCopy(f), Face = BlockFacing.UP };
+        // (The clicked block's claim was checked above; the other halves may lie across a claim's edge)
+        if (!world.Claims.TryAccess(byPlayer, headSel.Position, EnumBlockAccessFlags.BuildOrBreak)) { failureCode = "claimed"; return false; }
         if (!CanPlaceBlock(world, byPlayer, headSel, ref failureCode)) return false;
         // (The foot lies from the head toward the clicked block, which is f.Opposite from the head)
         string side = Attributes["bedFoot"].AsString() == "side" ? f.Opposite.Code : f.Code;
@@ -179,6 +181,8 @@ public class BlockBackroomsBed : Block
                 var right = new Vec3i(-faces.Normali.Z, 0, faces.Normali.X);
                 headRSel = new BlockSelection { Position = headSel.Position.AddCopy(right.X, 0, right.Z), Face = BlockFacing.UP };
                 footRSel = new BlockSelection { Position = blockSel.Position.AddCopy(right.X, 0, right.Z), Face = BlockFacing.UP };
+                if (!world.Claims.TryAccess(byPlayer, headRSel.Position, EnumBlockAccessFlags.BuildOrBreak)
+                    || !world.Claims.TryAccess(byPlayer, footRSel.Position, EnumBlockAccessFlags.BuildOrBreak)) { failureCode = "claimed"; return false; }
                 if (!headR.CanPlaceBlock(world, byPlayer, headRSel, ref failureCode) || !footR.CanPlaceBlock(world, byPlayer, footRSel, ref failureCode)) return false;
             }
             else headR = footR = null;

@@ -323,7 +323,7 @@ public class BlockBehaviorBasementDoor : BlockBehavior
             ItemSlot hand = byPlayer?.InventoryManager?.ActiveHotbarSlot;
             if (hand?.Itemstack?.Collectible?.Code?.Path != "prybar")
             {
-                (byPlayer as IServerPlayer)?.SendIngameError("backrooms-basementdoor", Lang.Get("backrooms:basementdoor-jammed"));
+                if (byPlayer is IServerPlayer told) told.SendIngameError("backrooms-basementdoor", Say.T(told, "backrooms:basementdoor-jammed"));
                 world.PlaySoundAt(new AssetLocation("game:sounds/effect/latch"), pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, null, true, 8);
                 return true;
             }

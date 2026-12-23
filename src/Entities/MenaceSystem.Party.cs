@@ -38,15 +38,15 @@ public partial class MenaceSystem
     /// <summary>The factor on the food and drink a container gives a party of <paramref name="members"/> (1 for one person).</summary>
     public static double PartyFoodFactor(int members) => 1 + PartyFoodBonus * Math.Max(0, members - 1);
 
+    /// <summary>The straw dummies put down for tests that still stand, first put down first (/backrooms partydrops breaks as the first).</summary>
+    internal IReadOnlyList<Entity> LivingDummies => dummies.FindAll(d => d.Alive);
+
     /// <summary>
     /// How many people share what <paramref name="who"/> breaks open: they themselves, and the living players (not in Creative or
     /// Spectator) of the same level within <see cref="PartyRadius"/> flat and <see cref="PartyHeight"/> up or down of them, as the
     /// director's parties are counted; with <c>/backrooms dummies on</c> (<see cref="DirectsDummies"/>) the straw dummies too, so
     /// a headless test can stand two beside the breaker.
     /// </summary>
-    /// <summary>The straw dummies put down for tests that still stand, first put down first (/backrooms partydrops breaks as the first).</summary>
-    internal IReadOnlyList<Entity> LivingDummies => dummies.FindAll(d => d.Alive);
-
     public int FoodPartySize(Entity who)
     {
         if (who == null) return 1;

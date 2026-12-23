@@ -36,6 +36,12 @@ public static class BackroomsWorld
     /// </summary>
     public const string LayoutLevelSizeKey = "backroomsLayoutLevelSize";
 
+    /// <summary>
+    /// World config keys (synced to clients) holding the middle of the layout, the macro cell the spawn lies in (see
+    /// <see cref="LayoutCentre"/>).
+    /// </summary>
+    public const string LayoutCentreXKey = "backroomsLayoutCentreX", LayoutCentreZKey = "backroomsLayoutCentreZ";
+
     /// <summary>The Level size setting's choices, in percent of the usual ring widths.</summary>
     public static readonly int[] LevelSizes = { 50, 75, 100, 150, 200 };
 
@@ -50,17 +56,16 @@ public static class BackroomsWorld
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IWorldAccessor, SharedLayout> sharedLayouts = new();
 
     /// <summary>
-    /// The layout of this world. It is stateless and derived from the seed, the layout version, the worldgen food
-    /// scale and the ring scale alone (all in the world config, which clients are sent), so the server and every
+    /// The layout of this world. It is stateless and derived from the seed, its middle, the layout version, the worldgen
+    /// food scale and the ring scale alone (all but the seed in the world config, which clients are sent), so the server and every
     /// client can each build their own and always agree. Every system of one world (server or client side) is handed the
     /// same instance, so its cell and plan caches are filled once, not once per system; its caches are thread-safe and
     /// callers only read it. A new instance is built only if one of those arguments changed since it was made.
     /// </summary>
     public static WorldLayout CreateLayout(IWorldAccessor world)
     {
-        IBlockAccessor blockAccessor = world.BlockAccessor;
-        var args = (world.Seed, WorldLayout.MacroOf(blockAccessor.MapSizeX / 2), WorldLayout.MacroOf(blockAccessor.MapSizeZ / 2), LayoutVersion(world),
-            WorldgenFoodScale(world), RingScale(world));
+        (int centreX, int centreZ) = LayoutCentre(world);
+        var args = (world.Seed, centreX, centreZ, LayoutVersion(world), WorldgenFoodScale(world), RingScale(world));
         lock (sharedLayouts)
         {
             if (sharedLayouts.TryGetValue(world, out SharedLayout shared) && shared.Args.Equals(args)) return shared.Layout;
@@ -68,6 +73,67 @@ public static class BackroomsWorld
             sharedLayouts.AddOrUpdate(world, new SharedLayout(args, layout));
             return layout;
         }
+    }
+
+    /// <summary>
+    /// The macro cell in the middle of this world's layout: the middle of the map (not the spawn point, so that moving the
+    /// spawn can never change the layout of chunks that are not generated yet). Like the layout version it is fixed for
+    /// good: the server writes it into the world config the first time it is asked, and both sides read it there.
+    /// Asking the game for the map's size each time is not enough: while a new world starts, up to and including
+    /// ModsAndConfigReady, the game still answers with the server's default size (1,024,000), and takes the World width and
+    /// length chosen for the world only after that. The chunks were then laid out round one middle and everything else
+    /// (the creatures, the notes, the level's name on the screen) round another, which made the spawn Level 10.
+    /// </summary>
+    public static (int X, int Z) LayoutCentre(IWorldAccessor world)
+    {
+        IBlockAccessor blockAccessor = world.BlockAccessor;
+        (int X, int Z) map = (WorldLayout.MacroOf(blockAccessor.MapSizeX / 2), WorldLayout.MacroOf(blockAccessor.MapSizeZ / 2));
+        ITreeAttribute config = world.Config;
+        if (config == null) return map;
+        if (world.Api is ICoreServerAPI sapi && sapi.WorldManager.SaveGame.WorldType == WorldTypeCode
+            && !(config.HasAttribute(LayoutCentreXKey) && config.HasAttribute(LayoutCentreZKey)))
+        {
+            bool isNew = sapi.WorldManager.SaveGame.IsNew;
+            (int X, int Z) centre = isNew
+                ? (WorldLayout.MacroOf(ChosenSize(config, "worldWidth", blockAccessor.MapSizeX) / 2), WorldLayout.MacroOf(ChosenSize(config, "worldLength", blockAccessor.MapSizeZ) / 2))
+                : FirstSessionCentre(sapi, map) ?? map;
+            config.SetInt(LayoutCentreXKey, centre.X);
+            config.SetInt(LayoutCentreZKey, centre.Z);
+            sapi.Logger.Notification("[backrooms] layout centre {0}, {1} ({2} world{3})", centre.X, centre.Z, isNew ? "new" : "existing",
+                isNew || centre == map ? "" : ": the one its first chunks were laid out round, not the middle of the map");
+        }
+        return (config.GetInt(LayoutCentreXKey, map.X), config.GetInt(LayoutCentreZKey, map.Z));
+    }
+
+    /// <summary>The World width or length chosen for a new world, as the game itself will read it a moment later (SaveGame.SetNewWorldConfig).</summary>
+    private static int ChosenSize(ITreeAttribute config, string key, int serverDefault)
+    {
+        string value = config[key]?.GetValue()?.ToString();
+        return int.TryParse(value, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int size) && size > 0
+            ? System.Math.Min(size, 67108864) : serverDefault; // (the game's own upper limit)
+    }
+
+    /// <summary>
+    /// For a world made with a World width or length of its own before the centre was kept: the middle its first session
+    /// was laid out round (the default size's), if its spawn still lies there and nobody has since travelled by a layout
+    /// round the map's own middle; else null. In such a world the spawn and all that was built near it only fit this one.
+    /// </summary>
+    private static (int X, int Z)? FirstSessionCentre(ICoreServerAPI sapi, (int X, int Z) map)
+    {
+        const int DefaultCentre = 1024000 / 2 / WorldLayout.MacroSize;
+        (int X, int Z) first = (DefaultCentre, DefaultCentre);
+        if (map == first || sapi.WorldManager.SaveGame.DefaultSpawn is not { } spawn) return null;
+        if (spawn.x >= sapi.WorldManager.MapSizeX || spawn.z >= sapi.WorldManager.MapSizeZ) return null; // (past the edge: nothing was ever built there)
+        if (System.Math.Abs(WorldLayout.MacroOf(spawn.x) - first.X) > 1 || System.Math.Abs(WorldLayout.MacroOf(spawn.z) - first.Z) > 1) return null;
+        // (Where the way out of a level leads lies round the middle of the layout that chose it)
+        foreach ((double x, double z) in Thresholds.ThresholdNetwork.SavedDestinations(sapi.WorldManager.SaveGame.GetData(Thresholds.ThresholdSystem.SaveKey)))
+        {
+            double mx = x / WorldLayout.MacroSize, mz = z / WorldLayout.MacroSize;
+            if (Square(mx - map.X) + Square(mz - map.Z) < Square(mx - first.X) + Square(mz - first.Z)) return null;
+        }
+        return first;
+
+        static double Square(double d) => d * d;
     }
 
     /// <summary>

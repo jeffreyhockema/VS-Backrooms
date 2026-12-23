@@ -70,6 +70,8 @@ public class CorpseSystem : ModSystem
         public bool Settled;
         /// <summary>The body, once made; drops that come late are put into it.</summary>
         public EntityCorpse Body;
+        /// <summary>No body could be made, and the things were dropped loose: late drops go the same way.</summary>
+        public bool Failed;
         /// <summary>Loose items seen near the death, not yet known to be its own (decided on the next tick).</summary>
         public readonly List<EntityItem> Candidates = new();
         public bool ConfirmQueued;
@@ -306,6 +308,12 @@ public class CorpseSystem : ModSystem
             }
             return;
         }
+        // (The body is emptied and gone, or was never made: the drops lie where they fell. One still being made takes them below)
+        if (d.Body != null || d.Failed)
+        {
+            DropLoose(taken, d.Pos);
+            return;
+        }
         d.Stacks.AddRange(taken);
         if (!d.Settled) Settle(d, stopping);
     }
@@ -346,7 +354,9 @@ public class CorpseSystem : ModSystem
         foreach (ItemStack stack in stacks)
         {
             Entity loose = sapi.World.SpawnItemEntity(stack, at.AddCopy(0, 0.3, 0));
+            // (The attribute is read only when the entity is loaded again; the one just spawned has to be told itself)
             loose?.Attributes.SetInt("minsecondsToDespawn", 7 * 24 * 3600);
+            if (loose?.GetBehavior<EntityBehaviorDespawn>() is { } despawn) despawn.DespawnSeconds = 7 * 24 * 3600;
         }
     }
 
@@ -397,6 +407,7 @@ public class CorpseSystem : ModSystem
         {
             // (Whatever happens, nothing is lost: the stacks lie there as they would have)
             sapi.Logger.Error("[backrooms] corpse: could not make the body for {0}; dropping their things where they fell: {1}", d.Name, ex);
+            d.Failed = true;
             DropLoose(d.Stacks, spot);
             return;
         }

@@ -106,6 +106,7 @@ public class Rewards : ModSystem
             }
             api.Logger.Notification("[backrooms] {0} kinds of cache pay more in deeper levels", caches.Count);
             FindSchematics();
+            api.Event.BreakBlock += OnBreakingBlock;
             api.Event.DidBreakBlock += OnBrokeBlock;
         });
         api.ChatCommands.Get("backrooms")?
@@ -153,7 +154,11 @@ public class Rewards : ModSystem
     public override void Dispose()
     {
         // (The static would otherwise keep a dead world's server for Bounty to use in the next one opened in this process)
-        if (sapi != null) sapi.Event.DidBreakBlock -= OnBrokeBlock;
+        if (sapi != null)
+        {
+            sapi.Event.BreakBlock -= OnBreakingBlock;
+            sapi.Event.DidBreakBlock -= OnBrokeBlock;
+        }
         sapi = null;
         base.Dispose();
     }
@@ -171,15 +176,42 @@ public class Rewards : ModSystem
             || p.StartsWith("cheese-", StringComparison.Ordinal) || p.StartsWith("candle", StringComparison.Ordinal) || p.StartsWith("seeds-", StringComparison.Ordinal);
     }
 
+    /// <summary>Where the block now being broken comes away whole, if it does: asked before the break, as a saw on its last use is gone after it.</summary>
+    private BlockPos takenWhole;
+
+    private void OnBreakingBlock(IServerPlayer byPlayer, BlockSelection blockSel, ref float dropMultiplier, ref EnumHandling handling)
+    {
+        if (blockSel?.Position == null) return;
+        Breaking(sapi.World.BlockAccessor.GetBlock(blockSel.Position), byPlayer?.InventoryManager?.ActiveHotbarSlot, blockSel.Position);
+    }
+
+    /// <summary>A block is about to be broken with what is in <paramref name="slot"/> (also the headless tests').</summary>
+    internal void Breaking(Block block, ItemSlot slot, BlockPos pos) =>
+        takenWhole = block?.GetBehavior<Salvage.BlockBehaviorDismantle>()?.TakesWhole(slot) == true ? pos.Copy() : null;
+
     private void OnBrokeBlock(IServerPlayer byPlayer, int oldblockId, BlockSelection blockSel)
     {
-        if (byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Survival || !caches.Contains(oldblockId) || director?.Layout == null || blockSel?.Position == null) return;
+        if (blockSel?.Position == null) return;
+        Vec3d at = blockSel.Position.ToVec3d().Add(0.5, 0.5, 0.5);
+        PayBreak(byPlayer, oldblockId, blockSel.Position, (stack, _) => sapi.World.SpawnItemEntity(stack, at));
+    }
+
+    /// <summary>What breaking the cache at <paramref name="pos"/> pays besides its drops, each stack handed to <paramref name="give"/> (the headless tests count them).</summary>
+    internal void PayBreak(IServerPlayer byPlayer, int oldblockId, BlockPos pos, Action<ItemStack, bool> give)
+    {
+        bool whole = takenWhole != null && takenWhole.Equals(pos);
+        takenWhole = null;
+        if (byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Survival || !caches.Contains(oldblockId) || director?.Layout == null) return;
+        Block old = sapi.World.GetBlock(oldblockId);
+        // Taken apart whole, the piece itself is all there is: "its contents again" would be a second piece, and the extra
+        // would be had again each time it is set down and sawn
+        if (whole || old.GetBehavior<Salvage.BlockBehaviorDismantle>()?.TakesWhole(byPlayer.InventoryManager?.ActiveHotbarSlot) == true) return;
+        // A popper has nothing inside, however it is opened
+        if (old is Regions.BlockFunGift && old.FirstCodePart(1) == "gift" && Regions.BlockFunGift.IsPopper(pos)) return;
         // A prop that has been searched already paid its extras then (SearchSystem)
-        if (sapi.ModLoader.GetModSystem<Salvage.SearchSystem>()?.BrokeSearched(blockSel.Position, oldblockId) == true) return;
-        BlockPos pos = blockSel.Position;
+        if (sapi.ModLoader.GetModSystem<Salvage.SearchSystem>()?.BrokeSearched(pos, oldblockId) == true) return;
         int level = director.Layout.LevelAt(WorldLayout.MacroOf(pos.X), WorldLayout.MacroOf(pos.Z));
-        Vec3d at = pos.ToVec3d().Add(0.5, 0.5, 0.5);
-        RollCache(byPlayer, level, pos, sapi.World.GetBlock(oldblockId), (stack, _) => sapi.World.SpawnItemEntity(stack, at));
+        RollCache(byPlayer, level, pos, old, give);
     }
 
     /// <summary>Searching a prop (SearchSystem): what a cache of that kind pays at <paramref name="pos"/> besides its drops, as <see cref="RollCache"/> rolls it. Nothing for a block that is not a cache.</summary>

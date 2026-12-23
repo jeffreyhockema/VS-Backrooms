@@ -154,7 +154,7 @@ public partial class MenaceSystem
 
     private void SendWave(Entity cause, int remaining)
     {
-        if (cause == null || !cause.Alive || remaining <= 0 || layout == null || !Setting.Entities || Paused) return;
+        if (cause == null || !StillHere(cause) || remaining <= 0 || layout == null || !Setting.Entities || Paused) return;
         RosterEntry entry = Roster.DenEntry(DenKind.Hive);
         int about = sapi.World.GetEntitiesAround(cause.Pos.XYZ, 48, 24, e => e.Alive && e.Code.Path == "deathmoth-female").Length;
         if (types.ContainsKey(entry.Code) && about < WaveFemalesMax)

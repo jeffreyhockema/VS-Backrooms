@@ -39,6 +39,8 @@ public class MotionSystem : ModSystem
 
     private const string SoftKey = "backrooms:softLandingUntil";
     private const string NightmareKey = "backrooms:nightmareOf";
+    /// <summary>Begins the trial key of a test dummy (a player's is their uid).</summary>
+    private const string DummyTrial = "dummy:";
     private const string KilledByKey = "backrooms:killedBy";
     private const string CrownKey = "backrooms:crownGiven";
     private const double StillSeconds = 4, AlarmSeconds = 90;
@@ -149,8 +151,14 @@ public class MotionSystem : ModSystem
     /// <summary>Whether a player has disturbed something in the castle lately, so that its Robo-Men are after them.</summary>
     public static bool CastleAlarmed(EntityPlayer player) => alarmedUntil.TryGetValue(player?.PlayerUID ?? "", out long until) && nowMs < until;
 
-    /// <summary>Whether a player is facing the King's trial.</summary>
-    public static bool InTrial(EntityPlayer player) => trialEntity.ContainsKey(player?.PlayerUID ?? "");
+    /// <summary>Whether a player (or a test dummy) is facing the King's trial.</summary>
+    public static bool InTrial(Entity who) => trialEntity.Count > 0 && trialEntity.ContainsKey(TrialKey(who));
+
+    private static string TrialKey(Entity who) =>
+        who is EntityPlayer player ? player.PlayerUID ?? "" : Senses.IsTestTarget(who) ? DummyTrial + who.EntityId : "";
+
+    /// <summary>Whether an entity is what the King raised: it neither flees nor tires, as its trial has no other way to end.</summary>
+    public static bool IsNightmare(Entity entity) => entity.Attributes.HasAttribute(NightmareKey);
 
     private void Disturbed(IServerPlayer player, BlockPos pos)
     {
@@ -191,11 +199,19 @@ public class MotionSystem : ModSystem
         foreach (string uid in trialEntity.Keys.ToList())
         {
             IServerPlayer player = sapi.World.PlayerByUid(uid) as IServerPlayer;
+            // (Who has logged out keeps their entity, so the connection is asked too)
+            Entity challenger = uid.StartsWith(DummyTrial, StringComparison.Ordinal)
+                ? sapi.World.GetEntityById(long.Parse(uid.Substring(DummyTrial.Length)))
+                : player is { ConnectionState: EnumClientState.Playing } ? player.Entity : null;
             Entity nightmare = sapi.World.GetEntityById(trialEntity[uid]);
-            bool facing = player?.Entity is { Alive: true } p && nightmare is { Alive: true } && p.Pos.SquareDistanceTo(nightmare.Pos.XYZ) < 40 * 40;
-            if (facing) continue;
+            bool there = challenger is { Alive: true };
+            bool raised = nightmare is { Alive: true };
+            if (there && raised && challenger.Pos.SquareDistanceTo(nightmare.Pos.XYZ) < 40 * 40) continue;
             trialEntity.Remove(uid);
-            if (nightmare is { Alive: true }) nightmare.Die(EnumDespawnReason.Removed);
+            if (raised) nightmare.Die(EnumDespawnReason.Removed);
+            // (Gone, but not killed: a kill has ended the trial already, in OnEntityDeath)
+            else if (there && player != null)
+                player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:trial-lost"), EnumChatType.Notification);
         }
     }
 
@@ -299,11 +315,19 @@ public class MotionSystem : ModSystem
             player.SendIngameError("backrooms-trial", Say.T(player, "backrooms:trial-busy"));
             return;
         }
-        string code = NightmareOf(player);
+        if (Raise(NightmareOf(player), player.Entity) == null) return;
+        sapi.World.PlaySoundAt(new AssetLocation("backrooms:sounds/entity/allglory"), chair.X + 0.5, chair.Y + 1, chair.Z + 0.5, null, false, 32, 1f);
+        player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:trial-start"), EnumChatType.Notification);
+    }
+
+    /// <summary>The King raises a nightmare in clay before a challenger, and their trial begins. Null if nothing could be made.</summary>
+    private Entity Raise(string code, Entity challenger)
+    {
         var menace = sapi.ModLoader.GetModSystem<MenaceSystem>();
-        Entity nightmare = menace?.SpawnHunter(code, CastleSpot(25, 26), player.Entity) ?? menace?.SpawnHunter(Roster.Hound, CastleSpot(25, 26), player.Entity);
-        if (nightmare == null) return;
-        nightmare.Attributes.SetString(NightmareKey, player.PlayerUID);
+        Entity nightmare = menace?.SpawnHunter(code, CastleSpot(25, 26), challenger) ?? menace?.SpawnHunter(Roster.Hound, CastleSpot(25, 26), challenger);
+        if (nightmare == null) return null;
+        string key = TrialKey(challenger);
+        nightmare.Attributes.SetString(NightmareKey, key);
         nightmare.AlwaysActive = true;
         if (nightmare.GetBehavior<EntityBehaviorHealth>() is { } health)
         {
@@ -311,10 +335,15 @@ public class MotionSystem : ModSystem
             health.UpdateMaxHealth();
             health.Health = health.MaxHealth;
         }
-        trialEntity[player.PlayerUID] = nightmare.EntityId;
-        sapi.World.PlaySoundAt(new AssetLocation("backrooms:sounds/entity/allglory"), chair.X + 0.5, chair.Y + 1, chair.Z + 0.5, null, false, 32, 1f);
-        player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:trial-start"), EnumChatType.Notification);
+        trialEntity[key] = nightmare.EntityId;
+        return nightmare;
     }
+
+    /// <summary>For tests (<c>/backrooms dummy place castle</c>): a spot on the throne room's floor, before the chair's side.</summary>
+    internal Vec3d TestThroneSpot => layout == null ? null : CastleSpot(25, 29);
+
+    /// <summary>For tests (<c>/backrooms dummy trial</c>): the King's trial for a straw dummy, who cannot sit down to it.</summary>
+    internal Entity TestTrial(Entity dummy, string code) => layout == null || trialEntity.Count > 0 ? null : Raise(code, dummy);
 
     /// <summary>The kind of thing that has killed a player most often (a Hound if nothing ever has).</summary>
     private string NightmareOf(IServerPlayer player)
@@ -325,9 +354,11 @@ public class MotionSystem : ModSystem
         if (counts != null)
             foreach (var entry in counts)
                 if (entry.Value is IntAttribute n && n.value > most && Roster.AllCodes.Contains(entry.Key)) { most = n.value; worst = entry.Key; }
-        // What cannot be fought in a room (a Smiler cannot be killed, the Thing lives in the deep, a Clump lies in wait,
-        // the Mangled would not fit) comes as the next worst thing: a Skin-Stealer
-        return worst is Roster.Smiler or Roster.TheThing or Roster.Clump or Roster.Mangled ? Roster.SkinStealer : worst;
+        // What cannot be fought in a room (a Smiler, a Watcher or the Beast cannot be killed, the Thing lives in the deep,
+        // a Clump lies in wait, the Mangled would not fit, a Duller only shows an arm through a wall) comes as the next
+        // worst thing: a Skin-Stealer
+        return worst is Roster.Smiler or Roster.Watcher or Roster.Beast or Roster.TheThing or Roster.Clump or Roster.Mangled or Roster.Duller
+            ? Roster.SkinStealer : worst;
     }
 
     private void OnPlayerDeath(IServerPlayer player, DamageSource source)

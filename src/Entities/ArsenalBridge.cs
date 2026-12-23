@@ -87,9 +87,6 @@ public class ArsenalBridge : ModSystem
     private NoteSystem notes;
     private Info last;
 
-    /// <summary>Whether Modern Arsenal answered the bridge when this world started (server).</summary>
-    public static bool Present => instance?.last != null;
-
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
     public override double ExecuteOrder() => 1.3;

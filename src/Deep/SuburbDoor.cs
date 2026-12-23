@@ -45,7 +45,7 @@ public class BlockBehaviorSuburbDoor : BlockBehavior
                 thresholds.Use(traveller, pos, Thresholds.ThresholdNetwork.SuburbDoorKind);
                 return true;
             }
-            (byPlayer as IServerPlayer)?.SendIngameError("backrooms-suburbdoor", Lang.Get("backrooms:suburbdoor-locked"));
+            (byPlayer as IServerPlayer)?.SendIngameError("backrooms-suburbdoor", Say.T(byPlayer as IServerPlayer, "backrooms:suburbdoor-locked"));
             world.PlaySoundAt(new AssetLocation("game:sounds/effect/latch"), pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, null, true, 8);
             return true;
         }

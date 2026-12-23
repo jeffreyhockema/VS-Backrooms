@@ -1046,7 +1046,7 @@ public sealed partial class WorldGenerator
     }
 
     /// <summary>
-    /// The heights a level's columns are generated over (<paramref name="bottom"/> to <paramref name="top"/>), and
+    /// The heights a level's columns are generated over (<c>Bottom</c> to <c>Top</c>), and
     /// where the mantle cap over them goes (none is placed under the open sky).
     /// </summary>
     private (int Bottom, int Top, int Cap) Band(int level)
@@ -1107,6 +1107,7 @@ public sealed partial class WorldGenerator
     /// </summary>
     public void SpawnBlockEntities(IChunkColumnGenerateRequest request, IBlockAccessor blockAccessor)
     {
+        if (blockAccessor is IWorldGenBlockAccessor worldgen) ScheduleDeepSeaLights(request, worldgen);
         if (pendingEntities.TryRemove(ChunkKey(request.ChunkX, request.ChunkZ), out var entities))
         {
             foreach ((BlockPos pos, string entityClass) in entities) SpawnEntity(blockAccessor, entityClass, pos);
@@ -1127,6 +1128,29 @@ public sealed partial class WorldGenerator
                     if (entityClass == null) continue;
                     at.Set(x0 + lx, y, z0 + lz);
                     if (blockAccessor.GetBlockEntity(at) == null) SpawnEntity(blockAccessor, entityClass, at.Copy());
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Level 7's sea goes far below the band its light is worked out over, so a light down there (the lamp of a sunken room
+    /// more than 37 blocks down, the glow at a cave mouth) is neither lit nor registered by <see cref="WorldLighting"/>.
+    /// Each is handed to the engine's own light update, which the next pass runs (no block changes).
+    /// </summary>
+    private void ScheduleDeepSeaLights(IChunkColumnGenerateRequest request, IWorldGenBlockAccessor accessor)
+    {
+        if (Macro(request.ChunkX, request.ChunkZ)[0].Level != 7) return;
+        int lightBottom = lighting.BandBottomFor(request.ChunkX, request.ChunkZ);
+        int x0 = request.ChunkX * chunkSize, z0 = request.ChunkZ * chunkSize;
+        for (int y = Band(7).Bottom; y < lightBottom; y++)
+        {
+            for (int lz = 0; lz < chunkSize; lz++)
+            {
+                for (int lx = 0; lx < chunkSize; lx++)
+                {
+                    int block = GetBlock(request.Chunks, lx, y, lz);
+                    if (lighting.Shines(block)) accessor.ScheduleBlockLightUpdate(new BlockPos(x0 + lx, y, z0 + lz), 0, block);
                 }
             }
         }
@@ -2208,7 +2232,7 @@ public sealed partial class WorldGenerator
     /// </summary>
     private int PlantHeader(in Tile t, int gx, int gz)
     {
-        bool Joined(int x) => layout.TileAt(x, gz).Pipe is >= Pipes.PlantRun and <= Pipes.PlantThru;
+        bool Joined(int x) => TileAt(x, gz).Pipe is >= Pipes.PlantRun and <= Pipes.PlantThru;
         int end = !Joined(gx - 1) ? 1 : !Joined(gx + 1) ? 2 : 0;
         return plantHeaderIds[t.Pipe - Pipes.PlantRun, end, PlantSide(gz)];
     }
@@ -2217,9 +2241,9 @@ public sealed partial class WorldGenerator
     private int HotelWall(int rel) => rel == 1 ? wainscotId : rel == 2 ? panelId : friezeId;
 
     /// <summary>
-    /// Shafts are lined with the same carpet as the room, all the way down. Only the walls inside this chunk are lined:
-    /// a shaft at a chunk's border is bare concrete on its far side, because the next chunk's column builder cannot see
-    /// the pit.
+    /// Shafts are lined with the same carpet as the room, all the way down. This lines only the walls inside this chunk:
+    /// from layout version 20 the next chunk lines the far side of a shaft at the border (<see cref="LineAcrossBorder"/>);
+    /// before that it stays bare concrete.
     /// </summary>
     private void LineShaft(IServerChunk[] chunks, Tile[] tiles, int lx, int lz)
     {
@@ -2243,7 +2267,7 @@ public sealed partial class WorldGenerator
         {
             int nx = lx + dx, nz = lz + dz;
             if (nx >= 0 && nz >= 0 && nx < chunkSize && nz < chunkSize) continue;
-            Tile across = layout.TileAt(gx + dx, gz + dz);
+            Tile across = TileAt(gx + dx, gz + dz);
             if (across.Kind != TileKind.Pit || across.Level != 0) continue;
             int bottom = Geometry.FloorY - WorldGeometry.ShaftDepth;
             for (int y = bottom + 1; y < Geometry.FloorY; y++) SetBlock(chunks, lx, y, lz, floorIds[(int)FloorKind.Carpet]);

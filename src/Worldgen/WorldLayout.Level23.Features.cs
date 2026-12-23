@@ -317,12 +317,19 @@ public sealed partial class WorldLayout
         }
     }
 
-    private (int X, int Z, ArchPier Side)? l23Warning;
+    // (Where the warning stands, once asked: a reference is swapped in whole, so any thread reads all of it or none)
+    private volatile Tuple<int, int> l23Warning;
 
     /// <summary>Whether a column is within twelve blocks of the Heart of Water's warning (kept clear of ferns, so it can be seen: round 3's shots had a fern in front of it).</summary>
     public bool L23NearWarning(int gx, int gz)
     {
-        var (wx, wz, _) = l23Warning ??= L23WarningAt;
+        Tuple<int, int> known = l23Warning;
+        if (known == null)
+        {
+            var (x, z, _) = L23WarningAt;
+            l23Warning = known = Tuple.Create(x, z);
+        }
+        var (wx, wz) = known;
         return (gx - wx) * (gx - wx) + (gz - wz) * (gz - wz) < 144;
     }
 

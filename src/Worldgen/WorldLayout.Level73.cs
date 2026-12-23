@@ -111,9 +111,6 @@ public sealed partial class WorldLayout
     /// <summary>The keep's door, in blocks (its west leaf; the east leaf is one east of it), in the keep's south wall.</summary>
     public (int X, int Z) L73Door => (L73CastleX0 + L73KeepU0 + 17, L73CastleZ0 + L73KeepV0 + L73KeepD - 1);
 
-    /// <summary>The hearth in the dining hall, in blocks (its first fire tile).</summary>
-    public (int X, int Z) L73Hearth => (L73CastleX0 + L73KeepU0 + 17, L73CastleZ0 + L73KeepV0 + 1);
-
     /// <summary>
     /// A place to look for somewhere to arrive: out on the island 60 to 120 blocks from the gate (a short run, for whoever
     /// does not stop), the castle on its hill in sight (the spot test keeps it on dry land).
@@ -381,8 +378,8 @@ public sealed partial class WorldLayout
 
     // ================= The Great Hound =================
 
-    /// <summary>The Great Hound's skeleton's length (east to west, skull at the west), half its width, and its height.</summary>
-    public const int L73HoundLength = 39, L73HoundHalf = 6, L73HoundHeight = 8;
+    /// <summary>The Great Hound's skeleton's length (east to west, skull at the west) and half its width.</summary>
+    public const int L73HoundLength = 39, L73HoundHalf = 6;
 
     /// <summary>
     /// The bones of the Great Hound, which Coran killed (the lore names it; that its bones lie on the fields south-east of
@@ -1074,13 +1071,6 @@ public sealed partial class WorldLayout
     {
         int ku = gx - L73CastleX0 - L73KeepU0, kv = gz - L73CastleZ0 - L73KeepV0;
         return ku >= 0 && kv >= 0 && ku < L73KeepW && kv < L73KeepD;
-    }
-
-    /// <summary>Whether a block position is inside the castle's square (its walls included).</summary>
-    public bool InL73Castle(int gx, int gz)
-    {
-        int u = gx - L73CastleX0, v = gz - L73CastleZ0;
-        return u >= 0 && v >= 0 && u < L73CastleW && v < L73CastleD;
     }
 
     /// <summary>Whether a block position is in the dining hall's square (where the hearth keeps the ground floor warm).</summary>

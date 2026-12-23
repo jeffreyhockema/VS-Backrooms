@@ -133,7 +133,12 @@ public class FunSystem : ModSystem
     {
         if (player.Entity == null) return;
         long id = player.Entity.EntityId;
-        pending.Remove(id);
+        // Leaving is no cure: a bite not yet treated is fever now (saved with the player, unlike the wait)
+        if (pending.Remove(id, out var bite))
+        {
+            AddFever(player.Entity, bite.Amount);
+            player.Entity.WatchedAttributes.SetInt(BiteKey, 0);
+        }
         latchedUntilMs.Remove(id);
         lastVoiceMs.Remove(id);
         struckMs.Remove(id);
@@ -594,20 +599,33 @@ public class BlockFunGift : Block
 {
     public static bool IsPopper(BlockPos pos) => Hashing.Unit(Hashing.Hash(0x15F0, pos.X, pos.Z ^ pos.Y * 31, 0x15F1)) < 0.2;
 
+    /// <summary>Tests: how many poppers have gone off since the server started.</summary>
+    internal static int Bangs;
+
+    /// <summary>A popper going off: confetti everywhere, and nothing inside; and it carries.</summary>
+    internal static void Bang(IWorldAccessor world, BlockPos pos, Entity by)
+    {
+        Bangs++;
+        Vec3d at = pos.ToVec3d().Add(0.5, 0.5, 0.5);
+        world.PlaySoundAt(new AssetLocation("backrooms:sounds/ambient/fun/popper"), at.X, at.Y, at.Z, null, true, 32, 1f);
+        foreach (int colour in new[] { ColorUtil.ToRgba(255, 220, 60, 60), ColorUtil.ToRgba(255, 60, 120, 220), ColorUtil.ToRgba(255, 240, 210, 60), ColorUtil.ToRgba(255, 80, 200, 90) })
+            world.SpawnParticles(25, colour, at.AddCopy(-0.3, 0, -0.3), at.AddCopy(0.3, 0.6, 0.3), new Vec3f(-2, 1, -2), new Vec3f(2, 4, 2), 2.5f, 0.3f, 0.5f, EnumParticleModel.Quad);
+        FunSystem.Noise(world, at, by, 16);
+    }
+
     public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1)
     {
-        if (world.Side == EnumAppSide.Server && IsPopper(pos) && byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Creative)
+        bool popper = IsPopper(pos);
+        // (A popper that was searched has already gone off: the opened box breaks as any searched prop does)
+        bool spent = popper && Salvage.SearchSystem.Of(world)?.IsSearched(pos, this) == true;
+        if (world.Side == EnumAppSide.Server && popper && !spent && byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Creative)
         {
-            // Bang: confetti everywhere, and nothing inside; and it carries
             world.BlockAccessor.SetBlock(0, pos);
-            Vec3d at = pos.ToVec3d().Add(0.5, 0.5, 0.5);
-            world.PlaySoundAt(new AssetLocation("backrooms:sounds/ambient/fun/popper"), at.X, at.Y, at.Z, null, true, 32, 1f);
-            foreach (int colour in new[] { ColorUtil.ToRgba(255, 220, 60, 60), ColorUtil.ToRgba(255, 60, 120, 220), ColorUtil.ToRgba(255, 240, 210, 60), ColorUtil.ToRgba(255, 80, 200, 90) })
-                world.SpawnParticles(25, colour, at.AddCopy(-0.3, 0, -0.3), at.AddCopy(0.3, 0.6, 0.3), new Vec3f(-2, 1, -2), new Vec3f(2, 4, 2), 2.5f, 0.3f, 0.5f, EnumParticleModel.Quad);
-            FunSystem.Noise(world, at, byPlayer?.Entity, 16);
+            Bang(world, pos, byPlayer?.Entity);
             return;
         }
         base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+        if (spent) return;
         // Now and then, among a wanderer's belongings, the Hub's key to Level Fun (its only source, as The End's desks are its).
         // (Rolled by position; a gift drops only what is inside, never itself, so the roll cannot be had twice)
         if (world.Side == EnumAppSide.Server && byPlayer?.WorldData.CurrentGameMode == EnumGameMode.Survival

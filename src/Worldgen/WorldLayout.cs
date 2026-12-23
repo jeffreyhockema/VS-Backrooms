@@ -750,6 +750,24 @@ public sealed partial class WorldLayout
     /// <summary>The offset along each axis of a region lying diagonally out from spawn, a quarter further than the city.</summary>
     private int DiagonalReach => (int)Math.Round(RegionReach * 1.25 / Math.Sqrt(2));
 
+    /// <summary>How far past its radius a round region's ragged edge may reach (<see cref="InRoundRegion"/> cuts it off there).</summary>
+    private const double RegionEdge = 1.2;
+
+    /// <summary>
+    /// Whether every level's region lies wholly on a map of <paramref name="width"/> by <paramref name="length"/> blocks.
+    /// No region's centre lies further from spawn along an axis than 1.6 / sqrt(2) times <see cref="RegionReach"/> (Motion,
+    /// due north, has a distance of its own along z); round it goes the widest radius any region has, the city's or
+    /// Motion's (the others are smaller at every map size). A little generous: the widest is not the furthest out.
+    /// </summary>
+    public bool FitsMap(int width, int length)
+    {
+        int centre = (int)Math.Ceiling(RegionReach * 1.6 / Math.Sqrt(2));
+        int radius = (int)Math.Ceiling(Math.Max(CityRadius, MotionRadius) * RegionEdge);
+        int reachX = centre + radius, reachZ = Math.Max(centre, Math.Max(800, spawnMacroZ / 4)) + radius;
+        return spawnMacroX - reachX >= 0 && spawnMacroX + reachX < width / MacroSize
+            && spawnMacroZ - reachZ >= 0 && spawnMacroZ + reachZ < length / MacroSize;
+    }
+
     /// <summary>
     /// How much wider or narrower than its average a ring is in a direction from spawn (an angle in radians):
     /// e to the power of a few random waves round the circle, so it is always positive and the rings always nest.
@@ -1198,7 +1216,12 @@ public sealed partial class WorldLayout
         {
             Tile[] before = Version >= 20 ? (Tile[])b.Tiles.Clone() : null;
             ClearDoorways(b, east, south);
-            if (before != null) ClearAcrossEdges(b, mx, mz, before);
+            if (before != null)
+            {
+                ClearAcrossEdges(b, mx, mz, before);
+                // (The snapshot is this cell's raw form, only ever read: kept, so a neighbour does not build it again)
+                rawCells.Put(mx, mz, before);
+            }
             SealPockets(b, east, south);
             OpenGates(b, mx, mz, west, north, east, south);
             // (From layout version 9, the way through a gate worn the way the next level begins)
@@ -1418,10 +1441,7 @@ public sealed partial class WorldLayout
         return IsWalkThroughProp(t.Variant);
     }
 
-    /// <summary>
-    /// Any pocket of floor that can't be walked to from the cell's edges (a room whose door fell on a wall, a
-    /// corner fenced in by furniture) is marked sealed, so nobody is ever put down there.
-    /// </summary>
+    /// <summary>Whether any of the four tiles beside this one, in the same cell, can be walked on.</summary>
     private static bool HasOpenNeighbour(Builder b, int x, int z)
     {
         foreach ((int dx, int dz) in Steps)
@@ -1432,6 +1452,10 @@ public sealed partial class WorldLayout
         return false;
     }
 
+    /// <summary>
+    /// Any pocket of floor that can't be walked to from the cell's edges (a room whose door fell on a wall, a
+    /// corner fenced in by furniture) is marked sealed, so nobody is ever put down there.
+    /// </summary>
     private void SealPockets(Builder b, Edge east, Edge south)
     {
         var reached = new bool[MacroSize * MacroSize];

@@ -57,14 +57,16 @@ public static class Senses
 
     /// <summary>
     /// Whether a Reality Shift has the lights out. The blocks still glow (the Shift is drawn on the client), so the
-    /// world's light is taken as gone and only what people carry counts: which is what makes a torch matter then.
-    /// Set by the director each tick.
+    /// lamps' and fires' light is taken as gone and only the sky's and what people carry counts: which is what makes a
+    /// torch matter then. Set by the director each tick.
     /// </summary>
     public static bool LightsOut;
 
-    /// <summary>The world's own light at a position (lamps and fires, and daylight where there is sky); none while the lights are out.</summary>
-    /// (While the lights are out the sky's light still counts, so a shift does not darken Level 10's fields or Level 94's
-    /// hills to the creatures' eyes; 0.701.2. Under the ceilings of the other levels that is none.)
+    /// <summary>
+    /// The world's own light at a position (lamps and fires, and daylight where there is sky); only the sky's while the
+    /// lights are out, so a shift does not darken Level 10's fields or Level 94's hills to the creatures' eyes (under the
+    /// ceilings of the other levels that is none).
+    /// </summary>
     public static int WorldLight(IWorldAccessor world, Vec3d pos) =>
         world.BlockAccessor.GetLightLevel((int)Math.Floor(pos.X), (int)Math.Floor(pos.Y), (int)Math.Floor(pos.Z),
             LightsOut ? EnumLightLevelType.TimeOfDaySunLight : EnumLightLevelType.MaxTimeOfDayLight);

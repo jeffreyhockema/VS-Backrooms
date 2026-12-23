@@ -33,11 +33,13 @@ public static class Strike
     }
 
     /// <summary>
-    /// Whether a target is a player in creative or spectator mode, whom nothing hunts. A player whose <c>Player</c> is not
-    /// attached yet (still joining, or just gone) counts as one too: its game mode is unknown, so it is not a target for that tick.
+    /// Whether a target is a player whom nothing hunts: one in creative or spectator mode, or one who is not playing. A
+    /// player who has logged out keeps their entity (alive, where they stood, and theirs again when they come back) and
+    /// their <c>Player</c>, so only the connection tells; without this a creature still holding them would go on hitting it.
     /// </summary>
     public static bool IsCreative(Entity target) =>
-        target is EntityPlayer player && (player.Player == null || player.Player.WorldData.CurrentGameMode is EnumGameMode.Spectator || player.Player.WorldData.CurrentGameMode is EnumGameMode.Creative && !MenaceSystem.CreativeHunted);
+        target is EntityPlayer player && (player.Player == null || player.Player is IServerPlayer { ConnectionState: not EnumClientState.Playing }
+            || player.Player.WorldData.CurrentGameMode is EnumGameMode.Spectator || player.Player.WorldData.CurrentGameMode is EnumGameMode.Creative && !MenaceSystem.CreativeHunted);
 
     /// <summary>Whether an entity is a player in spectator mode (the filter of scatter and draw checks, where creative players still count).</summary>
     public static bool IsSpectator(Entity target) =>

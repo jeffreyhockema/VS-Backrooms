@@ -120,6 +120,9 @@ public sealed class WorldLighting
 
     public int Height => height;
 
+    /// <summary>Whether a block is a light of its own.</summary>
+    public bool Shines(int blockId) => (uint)blockId < (uint)brightnessById.Length && brightnessById[blockId] > 0;
+
     /// <summary>What the generator records about a block it has just placed, for the cell's lighting data.</summary>
     public void Note(CellLight cell, int lx, int y, int lz, int bandBottomUsed, int block, int fluid)
     {

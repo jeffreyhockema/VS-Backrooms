@@ -188,7 +188,7 @@ public partial class L73System : ModSystem
             LightRule(player, entity, now);
         }
         // (Headless tests: a straw dummy standing in for a player keeps Coran about too)
-        if (!anyone && now >= nextDummyLookMs)
+        if (!anyone && TestDummies.Any && now >= nextDummyLookMs)
         {
             nextDummyLookMs = now + 5000;
             anyone = sapi.World.LoadedEntities.Values.Any(e => e.Alive && Senses.IsTestTarget(e) && InLevel(e.Pos.X, e.Pos.Z));
@@ -668,7 +668,6 @@ public partial class AiTaskL73Coran : AiTaskBase
                 goal = null;
                 prey = null;
             }
-            entity.Pos.Yaw = l73.CoranHoldYaw;
             entity.Pos.Yaw = l73.CoranHoldYaw;
             return true;
         }

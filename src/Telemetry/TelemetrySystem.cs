@@ -99,6 +99,14 @@ public class TelemetrySystem : ModSystem
 
     public bool Enabled { get; private set; } = true;
 
+    /// <summary>Kept in the game's ModConfig folder, so that switching the log off holds for every world and every start.</summary>
+    private const string ConfigFile = "backroomsss-telemetry.json";
+
+    public class Settings
+    {
+        public bool Enabled { get; set; } = true;
+    }
+
     private sealed class PState
     {
         public int Level = int.MinValue;
@@ -162,7 +170,8 @@ public class TelemetrySystem : ModSystem
             if (api.WorldManager.SaveGame.WorldType != BackroomsWorld.WorldTypeCode) return;
             menace = api.ModLoader.GetModSystem<MenaceSystem>();
             Telemetry.Sys = this;
-            OpenFile();
+            Enabled = LoadEnabled();
+            if (Enabled) OpenFile();
             tickListener = api.Event.RegisterGameTickListener(OnTick, e => api.Logger.Error("[backrooms] telemetry: {0}", e), 500, 250);
             api.Event.PlayerNowPlaying += OnJoin;
             api.Event.PlayerDisconnect += OnLeave;
@@ -211,10 +220,43 @@ public class TelemetrySystem : ModSystem
     {
         if (Telemetry.Sys != this) return TextCommandResult.Error("Not a Backrooms world");
         string state = args.Parsers[0].IsMissing ? "" : ((string)args[0]).Trim().ToLowerInvariant();
-        if (state == "on") Enabled = true;
-        else if (state == "off") Enabled = false;
-        else if (state != "") return TextCommandResult.Error("Use: /backrooms telemetry [on|off]");
-        return TextCommandResult.Success($"Play telemetry is {(Enabled ? "on" : "off")}; writing {path}");
+        if (state is not ("" or "on" or "off")) return TextCommandResult.Error("Use: /backrooms telemetry [on|off]");
+        if (state != "")
+        {
+            Enabled = state == "on";
+            StoreEnabled();
+            // (Started switched off: there is no file yet)
+            if (Enabled && !started) OpenFile();
+        }
+        return TextCommandResult.Success($"Play telemetry is {(Enabled ? "on" : "off")}" + (path == null ? "" : $"; writing {path}"));
+    }
+
+    // ------------------------------------------------------------ Setting
+
+    /// <summary>On, unless the file says otherwise: a missing or unreadable one means on.</summary>
+    private bool LoadEnabled()
+    {
+        try
+        {
+            return sapi.LoadModConfig<Settings>(ConfigFile)?.Enabled ?? true;
+        }
+        catch (Exception e)
+        {
+            sapi.Logger.Warning("[backrooms] could not read ModConfig/{0}, so play telemetry is on: {1}", ConfigFile, e.Message);
+            return true;
+        }
+    }
+
+    private void StoreEnabled()
+    {
+        try
+        {
+            sapi.StoreModConfig(new Settings { Enabled = Enabled }, ConfigFile);
+        }
+        catch (Exception e)
+        {
+            sapi.Logger.Warning("[backrooms] could not write ModConfig/{0}: {1}", ConfigFile, e.Message);
+        }
     }
 
     // ------------------------------------------------------------ File

@@ -173,6 +173,8 @@ public class EntityBehaviorMenace : EntityBehavior
         get => KindOf(entity);
         set
         {
+            // (What the King raised does not go away while its challenger stands: stared down, held off or thwarted, it hunts on)
+            if (value == Encounter.Leave && Regions.MotionSystem.IsNightmare(entity) && Target is { Alive: true }) value = Encounter.Hunt;
             if (value == Kind) return;
             if (entity.World.Side == EnumAppSide.Server && PlayTelemetry.Telemetry.On) PlayTelemetry.Telemetry.Kind(entity, Target, Kind.ToString(), value.ToString());
             entity.Attributes.SetInt(KindKey, (int)value);
@@ -256,13 +258,15 @@ public class EntityBehaviorMenace : EntityBehavior
             }
         }
 
+        // (What the King raised is on no clock: the trial ends it, see MotionSystem)
+        bool nightmare = Regions.MotionSystem.IsNightmare(entity);
         if (Kind is not (Encounter.Ambient or Encounter.Leave))
         {
             double until = entity.Attributes.GetDouble(UntilKey, -1);
             if (until > 0 && entity.World.Calendar.TotalHours > until) Kind = Encounter.Leave;
             if (entity.Attributes.GetBool(ShiftKey) && (entity.Api.ModLoader.GetModSystem<Reality.RealitySystem>()?.ShiftStrength ?? 0) <= 0) Kind = Encounter.Leave;
             // An encounter has a budget, however many times it changes kind
-            if (maxEncounterSeconds > 0 && EncounterMs > maxEncounterSeconds * 1000L) Kind = Encounter.Leave;
+            if (!nightmare && maxEncounterSeconds > 0 && EncounterMs > maxEncounterSeconds * 1000L) Kind = Encounter.Leave;
         }
 
         // The play telemetry: the first time it has a line to its target
@@ -289,16 +293,16 @@ public class EntityBehaviorMenace : EntityBehavior
                 if (PhaseMs > glimpseSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Stalk:
-                if (PhaseMs > stalkSeconds * 1000) Kind = Encounter.Leave;
+                if (!nightmare && PhaseMs > stalkSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Hunt:
-                if (PhaseMs > huntSeconds * 1000) Kind = Encounter.Leave;
+                if (!nightmare && PhaseMs > huntSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Investigate:
-                if (PhaseMs > investigateSeconds * 1000) Kind = Encounter.Leave;
+                if (!nightmare && PhaseMs > investigateSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Search:
-                if (PhaseMs > searchSeconds * 1000) Kind = Encounter.Leave;
+                if (!nightmare && PhaseMs > searchSeconds * 1000) Kind = Encounter.Leave;
                 break;
             case Encounter.Leave:
                 // Gone once out of sight: at once if well away from everyone, after a while if close (a Hound that limps off round

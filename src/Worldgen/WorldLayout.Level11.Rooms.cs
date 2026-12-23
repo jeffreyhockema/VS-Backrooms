@@ -74,7 +74,6 @@ public sealed partial class WorldLayout
         public Room(int u0, int u1, int v0, int v1) { U0 = u0; U1 = u1; V0 = v0; V1 = v1; }
         public int W => U1 - U0 + 1;
         public int D => V1 - V0 + 1;
-        public bool Ok => U1 >= U0 && V1 >= V0;
         public bool Has(int u, int v) => u >= U0 && u <= U1 && v >= V0 && v <= V1;
     }
 

@@ -88,7 +88,7 @@ public partial class CheatSystem
         yaw = null;
         if (HeadingRx.Match(text) is { Success: true } m)
         {
-            yaw = Thresholds.ThresholdSystem.YawOfHeading(double.Parse(m.Groups[1].Value));
+            yaw = Thresholds.ThresholdSystem.YawOfHeading(double.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture));
             return text.Remove(m.Index, m.Length).Insert(m.Index, m.Groups[2].Success ? "you are facing it" : "you are facing that way");
         }
         if ((sx, sz) == (hit.X, hit.Z)) return text;

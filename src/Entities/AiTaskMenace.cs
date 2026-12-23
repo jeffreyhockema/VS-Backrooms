@@ -527,7 +527,7 @@ public class AiTaskMenace : AiTaskBase
 
         // Whatever it is doing, it gives up on someone who reaches a sanctuary, and the hurt ones run
         bool provoked = EntityBehaviorFaceling.Provoked(entity);
-        if (a.Band == MenaceBand.Safe && kind != Encounter.Glimpse && !provoked && !huntProvoked || retreatBelow > 0 && HealthFraction() < retreatBelow)
+        if (a.Band == MenaceBand.Safe && kind != Encounter.Glimpse && !provoked && !huntProvoked || retreatBelow > 0 && HealthFraction() < retreatBelow && !Regions.MotionSystem.IsNightmare(entity))
         {
             Kind = Encounter.Leave;
             return true;
@@ -1550,7 +1550,8 @@ public class AiTaskMenace : AiTaskBase
             return;
         }
         Log("gives up the search");
-        Kind = !leavesAfterSearch && menace.EncounterLeftMs > MinBudgetMs ? Encounter.Stalk : Encounter.Leave;
+        // (What the King raised has nowhere to go: the trial ends with its death, or its challenger's)
+        Kind = Regions.MotionSystem.IsNightmare(entity) || !leavesAfterSearch && menace.EncounterLeftMs > MinBudgetMs ? Encounter.Stalk : Encounter.Leave;
     }
 
     // ================= The edge of the light =================
@@ -1636,7 +1637,7 @@ public class AiTaskMenace : AiTaskBase
         if (!damageDone && elapsed >= damageAtMs)
         {
             damageDone = true;
-            if (target != null && target.Alive && Gap(target) <= attackRange + 0.4)
+            if (target != null && target.Alive && !IsCreative(target) && Gap(target) <= attackRange + 0.4)
             {
                 Hit(knockback);
                 if (liftBlocks > 0) Lift(target, liftBlocks);
@@ -1721,6 +1722,9 @@ public class AiTaskMenace : AiTaskBase
     private void CallOffHunt(bool leave)
     {
         calmUntilMs = entity.World.ElapsedMilliseconds + (long)(CalmSeconds * 1000);
+        // (And the grudge goes with it, or the next look would turn it straight back to the hunt)
+        huntProvoked = false;
+        turnedOnTarget = false;
         Log("gives up the hunt");
         Stop();
         Kind = leave ? Encounter.Leave : Encounter.Stalk;
@@ -2308,6 +2312,9 @@ public class AiTaskMenace : AiTaskBase
         }
         if (now - Math.Max(retaliationStartMs, lastHitMs) < retaliateSeconds * 1000) return false;
         retaliationStartMs = -1;
+        // (The grudge was with whoever struck it, not with the one it goes back to)
+        huntProvoked = false;
+        turnedOnTarget = false;
         Entity owner = entity.World.GetEntityById(first);
         Stop();
         if (kindBeforeRetaliation == Encounter.Ambient)

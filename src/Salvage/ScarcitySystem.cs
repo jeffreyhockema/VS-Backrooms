@@ -221,6 +221,8 @@ public class BlockBehaviorClassScale : BlockBehavior
 
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, ref float dropQuantityMultiplier, ref EnumHandling handling)
     {
+        // Taken apart whole: only the piece itself (BlockBehaviorDismantle), never what is in it besides
+        if (block.GetBehavior<BlockBehaviorDismantle>()?.TakesWhole(byPlayer?.InventoryManager?.ActiveHotbarSlot) == true) return null;
         // (2026-11: and grown for a party, 1.5 times for two, twice for three: ScarcitySystem.PartyScale. Fractions are rolled, so the average holds)
         float scale = ScarcitySystem.ClassScale(world, pos.X, pos.Z) * ScarcitySystem.PartyScale(world, byPlayer);
         BlockDropItemStack[] drops = block.Drops;

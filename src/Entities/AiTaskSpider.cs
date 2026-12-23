@@ -154,7 +154,7 @@ public class AiTaskSpider : AiTaskBase
             if (state != State.Flee) Flee(target);
             return true;
         }
-        if (state != State.Flee && HealthFraction() < retreatBelow)
+        if (state != State.Flee && HealthFraction() < retreatBelow && !Regions.MotionSystem.IsNightmare(entity))
         {
             menace.Kind = Encounter.Leave;
             Flee(target);

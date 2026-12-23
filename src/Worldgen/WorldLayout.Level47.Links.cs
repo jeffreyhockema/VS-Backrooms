@@ -144,9 +144,6 @@ public sealed partial class WorldLayout
         }
     }
 
-    /// <summary>Whether a tile is one of the Adderwood's tree hollows (any of them).</summary>
-    public static bool IsL47Hollow(in Tile t) => t.Level == Level47 && t.Under is Unders.L47DeadHollow or Unders.L47StillHollow or Unders.L47GreenHollow;
-
     /// <summary>A place to come out of a dead tree's hollow in the Adderwood (one of those near the glade, by key): on the forest floor in front of its mouth.</summary>
     public (int X, int Z)? L47HollowArrival(ulong key)
     {

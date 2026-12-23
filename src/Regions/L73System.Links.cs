@@ -88,7 +88,7 @@ public partial class L73System
             if (player.WorldData.CurrentGameMode is EnumGameMode.Creative or EnumGameMode.Spectator) continue;
             Lingering(player.PlayerUID, entity, player, 1);
         }
-        if (now >= nextDummyLinkMs)
+        if (TestDummies.Any && now >= nextDummyLinkMs)
         {
             nextDummyLinkMs = now + 2000;
             foreach (Entity dummy in sapi.World.LoadedEntities.Values.Where(e => e.Alive && Senses.IsTestTarget(e)).ToList())
@@ -231,7 +231,7 @@ public partial class L73System
     // ================= Coran leads you out =================
 
     /// <summary>The one he is leading, if any (a player in the level).</summary>
-    public EntityPlayer LedPlayer => leadUid != null && sapi.World.PlayerByUid(leadUid) is IServerPlayer { Entity: { Alive: true } e } && InLevel(e.Pos.X, e.Pos.Z) ? e : null;
+    public EntityPlayer LedPlayer => leadUid != null && sapi.World.PlayerByUid(leadUid) is IServerPlayer { ConnectionState: EnumClientState.Playing, Entity: { Alive: true } e } && InLevel(e.Pos.X, e.Pos.Z) ? e : null;
 
     /// <summary>Someone, sneaking, has spoken to Coran: asked him to lead them out.</summary>
     public void AskToLeave(Entity coran, IServerPlayer player)

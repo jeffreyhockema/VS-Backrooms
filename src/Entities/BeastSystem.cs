@@ -177,6 +177,8 @@ public class BeastSystem : ModSystem
                 Log("he comes to collect from {0}", player.PlayerName);
                 continue;
             }
+            // (No second deal while one is owed: the handshake would do nothing, and the refusal would be taken for one)
+            if (Owes(entity)) continue;
 
             if (a.Level != 5 || a.Band == MenaceBand.Safe) continue;
             // Rare, rolled once a second: at set-piece scale 1 (Normal is 2.35 times as often), deep in the boiler halls about once

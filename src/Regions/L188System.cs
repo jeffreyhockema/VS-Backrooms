@@ -573,7 +573,7 @@ public class L188System : ModSystem
         player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, "backrooms:l188-grabbed"), EnumChatType.Notification);
         player.Entity.Stats.Set("walkspeed", HeldStat, -0.5f, false);
         // The arm that was reaching for them (else one out of the glass now, if its model is there) takes hold
-        Entity arm = null;
+        Entity arm;
         if (reaching.TryGetValue(player.PlayerUID, out var reach) && reach.Window == wi && reach.Storey == storey && reach.Arm.Alive)
         {
             arm = reach.Arm;

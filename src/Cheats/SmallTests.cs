@@ -12,6 +12,7 @@ using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
+using Vintagestory.Server;
 
 namespace Backrooms.Cheats;
 
@@ -28,7 +29,7 @@ public partial class CheatSystem
     {
         command
             .BeginSubCommand("smalltest")
-                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'placed set|check [x z y]' pours water of different classes into barrels and set-down buckets and bowls and takes it out into bowls ('set' sets them down by a dummy, prints where and leaves two full for 'check', which after a restart reads their classes back); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it; 'search set|check [x z y]' searches props as a straw dummy would (the fridge, a prop with no emptied block, a full inventory, breaking before and after) and leaves a searched dresser for 'check' to read back after a restart")
+                .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'placed set|check [x z y]' pours water of different classes into barrels and set-down buckets and bowls and takes it out into bowls ('set' sets them down by a dummy, prints where and leaves two full for 'check', which after a restart reads their classes back); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it; 'search set|check [x z y]' searches props as a straw dummy would (the fridge, a prop with no emptied block, a full inventory, breaking before and after) and leaves a searched dresser for 'check' to read back after a restart; 'fixes' checks what sawing a full or searched prop pays, a stripped prop set down, a popper gift searched, and drinking from a stack of filled bowls")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
                 .HandleWith(OnSmallTest)
             .EndSubCommand();
@@ -55,7 +56,8 @@ public partial class CheatSystem
             "widegallery" => SmallWideGallery(args.Caller.Player as IServerPlayer),
             "widelook" => SmallWideLook(args.Caller.Player as IServerPlayer, int.TryParse(a, out int row) ? row : 0),
             "search" => SmallSearch(a, b, c, args[4] as string),
-            _ => TextCommandResult.Error("ore, sip, pour, placed, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery, widelook or search"),
+            "fixes" => SmallFixes(),
+            _ => TextCommandResult.Error("ore, sip, pour, placed, rain, turn, forms, roof, kittyspawn, fish, fishcheck, widegallery, widelook, search or fixes"),
         };
     }
 
@@ -611,7 +613,7 @@ public partial class CheatSystem
         }
         Entity actor = SearchActor();
         if (actor == null) return TextCommandResult.Error("needs some living entity (place a dummy)");
-        BlockPos at = actor.Pos.AsBlockPos.AddCopy(3, 0, 0);
+        BlockPos at = actor.Pos.AsBlockPos.AddCopy(3, 0, 2);  // (clear of the row 'placed set' leaves full for the restart)
         Vec3d Centre(BlockPos p) => p.ToVec3d().Add(0.5, 0.5, 0.5);
         Block Get(string code) => sapi.World.GetBlock(new AssetLocation("backrooms", code));
         Block fridge = Get("fridge-north"), ajar = Get("fridgeajar-north"), dresser = Get("dresser-north");
@@ -769,6 +771,151 @@ public partial class CheatSystem
         return TextCommandResult.Success(report.ToString());
     }
 
+    /// <summary>
+    /// A survival player with <paramref name="held"/> in hand, as far as drops and the cache extras ask: the game's own class with
+    /// nothing but a hotbar and a game mode, known to no server and saved nowhere. (Not a proxy: IPlayer has a member that
+    /// no other assembly can implement.)
+    /// </summary>
+    private IServerPlayer StubPlayer(ItemSlot held)
+    {
+        const string uid = "smalltest";
+        void Set(object on, string field, object value) =>
+            on.GetType().GetField(field, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(on, value);
+        var player = (ServerPlayer)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ServerPlayer));
+        var data = (ServerWorldPlayerData)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ServerWorldPlayerData));
+        Set(data, "PlayerUID", uid);
+        data.GameMode = EnumGameMode.Survival;
+        Set(data, "connected", true);  // (else the game calls it a spectator)
+        var hotbar = new DummyInventory(sapi, 12);
+        hotbar[0].Itemstack = held.Itemstack;
+        var inventories = new Vintagestory.API.Datastructures.OrderedDictionary<string, InventoryBase> { ["hotbar-" + uid] = hotbar };
+        Set(player, "worlddata", data);
+        Set(player, "inventoryMgr", new ServerPlayerInventoryManager(inventories, player, null));
+        return player;
+    }
+
+    private TextCommandResult SmallFixes()
+    {
+        var search = sapi.ModLoader.GetModSystem<Backrooms.Salvage.SearchSystem>();
+        var rewards = sapi.ModLoader.GetModSystem<Rewards>();
+        if (search == null || rewards == null || layout == null) return TextCommandResult.Error("This is not a Backrooms world");
+        Entity actor = SearchActor();
+        if (actor == null) return TextCommandResult.Error("needs some living entity (place a dummy)");
+        var report = new System.Text.StringBuilder("smalltest fixes:");
+        int fails = 0;
+        void Check(string name, bool ok, string extra = "")
+        {
+            report.Append($" [{(ok ? "ok" : "FAIL")} {name}{extra}]");
+            if (!ok) fails++;
+        }
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        Block Get(string code) => sapi.World.GetBlock(new AssetLocation("backrooms", code));
+        Block cabinet = Get("kitchencabinet-north"), bare = Get("kitchencabinetbare-north"), gift = Get("fun-gift-blue-small");
+        Item sawItem = sapi.World.GetItem(new AssetLocation("game", "saw-copper"));
+        if (cabinet == null || bare == null || gift == null || sawItem == null) return TextCommandResult.Error("needs kitchencabinet-north, kitchencabinetbare-north, fun-gift-blue-small and saw-copper");
+        var saw = new DummySlot(new ItemStack(sawItem));
+        var empty = new DummySlot();
+        IServerPlayer sawing = StubPlayer(saw), barehanded = StubPlayer(empty);
+        BlockPos at = actor.Pos.AsBlockPos.AddCopy(3, 0, -4);
+        bool Piece(ItemStack[] drops, Block piece) => drops != null && drops.Length == 1 && drops[0].StackSize == 1 && drops[0].Collectible.Code.Equals(piece.Code);
+
+        // (A position in a level whose Class scales food: drops and cache extras are asked there without loading it)
+        BlockPos deep = null;
+        for (int i = 1; i <= 2000 && deep == null; i++)
+        {
+            int x = at.X + (i % 2 == 0 ? 1 : -1) * (i / 2) * 256, z = at.Z + (i % 7 - 3) * 512;
+            if (Backrooms.Salvage.ScarcitySystem.ClassScale(sapi.World, x, z) < 1f) deep = new BlockPos(x, at.Y, z);
+        }
+        if (deep == null) return TextCommandResult.Error("found no level with a Class food scale");
+
+        // 1. Sawn whole where drops are scaled: the piece and nothing else
+        int rolls = 200, whole = 0, more = 0;
+        for (int i = 0; i < rolls; i++)
+        {
+            if (Piece(cabinet.GetDrops(sapi.World, deep, sawing), cabinet)) whole++;
+            more += (cabinet.GetDrops(sapi.World, deep, barehanded) ?? Array.Empty<ItemStack>()).Length;
+        }
+        Check("sawn in a scaled level, a full cabinet gives itself only", whole == rolls, $" ({whole} of {rolls})");
+        Check("bare-handed it still gives its drops there", more > 0, $" ({more} stacks)");
+
+        // 2. Cache extras: none for a piece sawn whole (also with a saw that broke on that use), some for one broken
+        int sawn = 0, lastUse = 0, broken = 0;
+        for (int i = 0; i < 400; i++)
+        {
+            rewards.Breaking(cabinet, saw, deep);
+            rewards.PayBreak(sawing, cabinet.Id, deep, (_, _) => sawn++);
+            rewards.Breaking(cabinet, saw, deep);
+            rewards.PayBreak(barehanded, cabinet.Id, deep, (_, _) => lastUse++);
+            rewards.Breaking(cabinet, empty, deep);
+            rewards.PayBreak(barehanded, cabinet.Id, deep, (_, _) => broken++);
+        }
+        Check("no extras for a cache sawn whole", sawn == 0, $" ({sawn})");
+        Check("nor when the saw broke doing it", lastUse == 0, $" ({lastUse})");
+        Check("a cache broken by hand still pays extras", broken > 0, $" ({broken})");
+
+        // 3. A stripped cabinet set down by a player counts as searched and saws whole; one the world set does not
+        BlockPos mine = at.AddCopy(0, 0, -1), worlds = at.AddCopy(1, 0, -1);
+        ba.SetBlock(bare.Id, mine);
+        ba.SetBlock(bare.Id, worlds);
+        search.OnPlacedBlock(sawing, 0, new BlockSelection { Position = mine }, new ItemStack(bare));
+        Check("a stripped cabinet set down has nothing to find", search.NothingToFind(mine, bare));
+        Check("and a search of it gives nothing", search.Search(mine, actor, null, _ => true) == Backrooms.Salvage.SearchSystem.Outcome.AlreadySearched);
+        Check("and it still saws away whole", Piece(bare.GetDrops(sapi.World, mine, sawing), bare));
+        Check("one the world set down can still be searched", !search.NothingToFind(worlds, bare));
+        ba.SetBlock(0, mine);
+        ba.SetBlock(0, worlds);
+
+        // 4. A popper gift searched: one bang, nothing in it, and the opened box does not bang again
+        BlockPos pop = null;
+        for (int i = 0; i < 400 && pop == null; i++)
+        {
+            BlockPos p = at.AddCopy(i % 20, 3 + i / 20, -2);
+            if (Regions.BlockFunGift.IsPopper(p)) pop = p;
+        }
+        if (pop == null) Check("a popper position was found", false);
+        else
+        {
+            ba.SetBlock(gift.Id, pop);
+            var given = new List<ItemStack>();
+            int bangs = Regions.BlockFunGift.Bangs;
+            var outcome = search.Search(pop, actor, null, _ => true, given);
+            Check("a searched popper bangs and gives nothing", Regions.BlockFunGift.Bangs == bangs + 1 && given.Count == 0 && outcome == Backrooms.Salvage.SearchSystem.Outcome.FoundNothing, $" ({Regions.BlockFunGift.Bangs - bangs} bangs, {given.Count} stacks, {outcome})");
+            Block open = ba.GetBlock(pop);
+            Check("it stands opened", open.Code.Path.StartsWith("fun-giftopen"), " (" + open.Code + ")");
+            open.OnBlockBroken(sapi.World, pop, null);
+            Check("broken after, it does not bang again", Regions.BlockFunGift.Bangs == bangs + 1, $" ({Regions.BlockFunGift.Bangs - bangs} bangs)");
+        }
+
+        // 5. A drink from a stack of filled bowls, clean and foul: the water bar moves by a portion, the others stay full
+        var bowl = sapi.World.GetBlock(new AssetLocation("game", "bowl-blue-fired")) as BlockLiquidContainerBase;
+        Item water = sapi.World.GetItem(new AssetLocation("game", "waterportion"));
+        if (bowl == null || water == null || actor is not EntityAgent agent || !Backrooms.Needs.Needs.ThirstOn(sapi.World))
+            Check("thirst, a bowl and water are there to drink with", false);
+        else
+        {
+            MethodInfo stop = typeof(BlockLiquidContainerBase).GetMethod("tryEatStop", BindingFlags.Instance | BindingFlags.NonPublic);
+            foreach (var (kind, perLitre) in new[] { (WaterKind.Clean, WaterClass.CleanHydration), (WaterKind.Foul, WaterClass.FoulHydration) })
+            {
+                var one = new ItemStack(bowl);
+                bowl.TryPutLiquid(one, new ItemStack(water, 100000), bowl.CapacityLitres);
+                if (kind != WaterKind.Clean) one.Attributes.SetInt(VanillaDrinks.ClassKey, (int)kind);
+                float full = bowl.GetCurrentLitres(one), expected = (float)(perLitre * Math.Min(full, bowl.DrinkPortionSize));
+                one.StackSize = 4;
+                var slot = new DummySlot(one);
+                Backrooms.Needs.Needs.SetHydration(actor, 750);
+                stop.Invoke(bowl, new object[] { 1f, slot, agent });
+                float change = Backrooms.Needs.Needs.Hydration(actor) - 750;
+                Check($"a {kind.ToString().ToLowerInvariant()} bowl from a stack of 4", Math.Abs(change - expected) < 0.5f && slot.Itemstack.StackSize == 3
+                    && Math.Abs(bowl.GetCurrentLitres(slot.Itemstack) - full) < 0.001f && WaterClassOf(slot.Itemstack) == (kind == WaterKind.Clean ? 0 : (int)kind),
+                    string.Create(CultureInfo.InvariantCulture, $" (water bar {change:0.#} want {expected:0.#}, {slot.Itemstack.StackSize} left)"));
+            }
+        }
+
+        string result = report + (fails == 0 ? " ALL OK" : $" {fails} FAILED");
+        sapi.Logger.Notification("[backrooms] " + result);
+        return TextCommandResult.Success(result);
+    }
+
     private TextCommandResult SmallPlaced(string phase, int x, int z, string yText)
     {
         var bowl = sapi.World.GetBlock(new AssetLocation("game", "bowl-blue-fired")) as BlockLiquidContainerBase;
@@ -846,11 +993,13 @@ public partial class CheatSystem
         {
             if (!int.TryParse(yText, out int y)) return TextCommandResult.Error("check needs x z y");
             var origin = new BlockPos(x, y, z);
-            if (sapi.World.BlockAccessor.GetBlockEntity(origin) == null)
+            if (sapi.World.BlockAccessor.GetChunkAtBlockPos(origin) == null)
             {
-                sapi.WorldManager.LoadChunkColumn(x / 32, z / 32);
+                sapi.WorldManager.LoadChunkColumn(x / 32, z / 32, true);  // (kept: with no player about it would be let go again before the next try)
                 return TextCommandResult.Error("loading the chunk, try again");
             }
+            if (sapi.World.BlockAccessor.GetBlockEntity(origin) == null)
+                return TextCommandResult.Success("smalltest placed: FAILED, no container at " + origin + " (" + sapi.World.BlockAccessor.GetBlock(origin).Code + ")");
             Check("tainted barrel is tainted after a restart", PlacedBowlClass(barrel, origin, false, out _), Tainted);
             Check("clean barrel is clean after a restart", PlacedBowlClass(barrel, origin.AddCopy(1, 0, 0), false, out _), 0);
             Check("foul bucket is foul after a restart", PlacedBowlClass(bucket, origin.AddCopy(2, 0, 0), false, out _), Foul);

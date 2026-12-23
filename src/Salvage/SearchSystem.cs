@@ -241,13 +241,6 @@ public class SearchSystem : ModSystem
 
     // ----- The search itself (server) -----
 
-    /// <summary>
-    /// Searches the prop at <paramref name="pos"/> as <paramref name="actor"/> (a player's entity, or a straw dummy in the tests): rolls the
-    /// loot it would give broken (the scarcity setting, the level's class and the party all apply, as the same drop code
-    /// rolls it; <paramref name="player"/>'s level-depth extras too), without its materials, hands each stack to
-    /// <paramref name="give"/> (which takes what it can off the stack) and sets down what is left at the prop. The prop is
-    /// swapped for its emptied block or its position remembered before anything is given, so two searchers never both get it.
-    /// </summary>
     /// <summary>The emptied block the table names for this block (its variants filled in), or null.</summary>
     private Block EmptiedCode(SearchEntry entry, Block block)
     {
@@ -267,6 +260,13 @@ public class SearchSystem : ModSystem
         return b == null || b.Id == 0 ? null : b;
     }
 
+    /// <summary>
+    /// Searches the prop at <paramref name="pos"/> as <paramref name="actor"/> (a player's entity, or a straw dummy in the tests): rolls the
+    /// loot it would give broken (the scarcity setting, the level's class and the party all apply, as the same drop code
+    /// rolls it; <paramref name="player"/>'s level-depth extras too), without its materials, hands each stack to
+    /// <paramref name="give"/> (which takes what it can off the stack) and sets down what is left at the prop. The prop is
+    /// swapped for its emptied block or its position remembered before anything is given, so two searchers never both get it.
+    /// </summary>
     public Outcome Search(BlockPos pos, Entity actor, IServerPlayer player, System.Func<ItemStack, bool> give, List<ItemStack> given = null)
     {
         IWorldAccessor world = sapi.World;
@@ -274,6 +274,15 @@ public class SearchSystem : ModSystem
         Block block = ba.GetBlock(pos);
         if (!full.TryGetValue(block.Id, out Prop prop) && !emptiedBlocks.TryGetValue(block.Id, out prop)) return Outcome.NotSearchable;
         if (NothingToFind(pos, block)) return Outcome.AlreadySearched;
+
+        // A popper (one gift in five) is no safer for being rummaged in: it opens, bangs and holds nothing. Marked first,
+        // so the opened box does not bang again when it is broken (BlockFunGift.OnBlockBroken)
+        if (block is Regions.BlockFunGift && full.ContainsKey(block.Id) && Regions.BlockFunGift.IsPopper(pos) && player?.WorldData.CurrentGameMode != EnumGameMode.Creative)
+        {
+            MarkSearched(pos, block, prop);
+            Regions.BlockFunGift.Bang(world, pos, actor);
+            return Outcome.FoundNothing;
+        }
 
         // Roll it all first, then mark: the roll reads the block as it stands
         var loot = new List<ItemStack>();
@@ -356,6 +365,28 @@ public class SearchSystem : ModSystem
         }, "backrooms-searched-forget");
     }
 
+    /// <summary>
+    /// A stripped prop a player sets down counts as searched: what it still gives when broken is what was left in the ones
+    /// the world made, and searching, sawing and setting down again would give it for ever. (The game reports the block
+    /// clicked into only, so the parts a tall prop sets over it are marked from here.)
+    /// </summary>
+    internal void OnPlacedBlock(IServerPlayer byPlayer, int oldBlockId, BlockSelection sel, ItemStack withItem)
+    {
+        if (sel?.Position == null) return;
+        IBlockAccessor ba = sapi.World.BlockAccessor;
+        Block placed = ba.GetBlock(sel.Position);
+        for (int up = 0; up < 4; up++)
+        {
+            BlockPos pos = sel.Position.UpCopy(up);
+            Block there = up == 0 ? placed : ba.GetBlock(pos);
+            // (Over the placed block, only the other parts of the same tall prop: never a prop the world left there)
+            if (up > 0 && (placed.Variant["part"] == null || there.Variant?["part"] == null || OtherPart(placed, there.Variant["part"])?.Id != there.Id)) break;
+            if (!emptiedBlocks.ContainsKey(there.Id)) continue;
+            remembered[(pos.X, pos.Y, pos.Z)] = there.Code.ToString();
+            dirty = true;
+        }
+    }
+
     /// <summary>Whether the block just broken at a position (the id it had) was a searched prop; Rewards' extra rolls are not made for one.</summary>
     internal bool BrokeSearched(BlockPos pos, int oldBlockId)
     {
@@ -433,7 +464,11 @@ public class SearchSystem : ModSystem
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += Save;
         api.Event.PlayerDisconnect += player => rummaging.Remove(player.PlayerUID);
-        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => api.Event.DidBreakBlock += OnBrokeBlock);
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
+        {
+            api.Event.DidBreakBlock += OnBrokeBlock;
+            api.Event.DidPlaceBlock += OnPlacedBlock;
+        });
         api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () => api.ChatCommands.Get("backrooms")?
             .BeginSubCommand("searchlist")
                 .WithDescription("Dev test: lists every prop that can be searched (config/searchables.json), what it gives to a search and what it is made of, and its emptied block; the full list goes to a file in the temp folder")

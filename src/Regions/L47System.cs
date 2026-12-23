@@ -343,10 +343,10 @@ public class L47System : ModSystem
         }
     }
 
-    /// <summary>Lets go of what nobody is near any more: snakes and elk out of everyone's way, walkers far behind, keepers when nobody is near the glade.</summary>
     /// <summary>False once a sweep found none of the level's creatures loaded; true again when one is put down (and after a load, until a sweep says otherwise).</summary>
     private bool mayHaveCreatures = true;
 
+    /// <summary>Lets go of what nobody is near any more: snakes and elk out of everyone's way, walkers far behind, keepers when nobody is near the glade.</summary>
     private void OnSlowTick(float dt)
     {
         if (layout == null) return;

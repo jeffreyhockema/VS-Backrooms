@@ -46,7 +46,7 @@ namespace Backrooms.Thresholds;
 /// </summary>
 public partial class ThresholdSystem : ModSystem
 {
-    private const string SaveKey = "backrooms-thresholds";
+    internal const string SaveKey = "backrooms-thresholds";
     private const string Channel = "backrooms-thresholds";
     private const int CooldownMs = 4000;
 
@@ -87,6 +87,9 @@ public partial class ThresholdSystem : ModSystem
     // Who was put down on a flight of stairs and has not stepped off it since: the stairs they stand on take nobody
     // anywhere until they have (or they would climb straight back the way they came)
     private readonly HashSet<string> offStairsFirst = new();
+    // Who is falling down a hole that turned out to lead nowhere, and until when it is not searched for again: a fall
+    // ignores the cooldown, so the whole search would otherwise run at every tick on the way down
+    private readonly Dictionary<string, long> deadDropUntilMs = new();
 
     // Where each player was at the last tick, to notice them walking through a gate into another level
     private readonly Dictionary<string, (int Level, double X, double Z)> lastSpot = new();
@@ -119,7 +122,7 @@ public partial class ThresholdSystem : ModSystem
             if (api.WorldManager.SaveGame.WorldType != BackroomsWorld.WorldTypeCode) return;
             layout = BackroomsWorld.CreateLayout(api.World);
             geometry = BackroomsWorld.CreateGeometry(api.World);
-            network = new ThresholdNetwork(layout, geometry, api.WorldManager.Seed);
+            network = new ThresholdNetwork(layout, geometry, api.WorldManager.Seed) { Reachable = OnMap };
             byte[] saved = api.WorldManager.SaveGame.GetData(SaveKey);
             bool linksRead = network.Load(saved);
             if (!linksRead)
@@ -148,6 +151,7 @@ public partial class ThresholdSystem : ModSystem
                 preloadedPit.Remove(player.PlayerUID);
                 inThinSpot.Remove(player.PlayerUID);
                 offStairsFirst.Remove(player.PlayerUID);
+                deadDropUntilMs.Remove(player.PlayerUID);
                 lastSpot.Remove(player.PlayerUID);
             };
         });
@@ -202,7 +206,7 @@ public partial class ThresholdSystem : ModSystem
                 "l3999-staff" => "backrooms:l3999-staff-locked",
                 _ => "backrooms:door-locked",
             };
-            player.SendIngameError("backrooms-" + refusal, Lang.Get(message));
+            player.SendIngameError("backrooms-" + refusal, Say.T(player, message));
             busyUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 500;
             return;
         }
@@ -213,7 +217,7 @@ public partial class ThresholdSystem : ModSystem
         if (destination == null)
         {
             Play(pos, "game:sounds/effect/latch");
-            player.SendIngameError("backrooms-nowhere", Lang.Get("backrooms:thinspot-nowhere"));
+            player.SendIngameError("backrooms-nowhere", Say.T(player, "backrooms:thinspot-nowhere"));
             busyUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 2000;
             return;
         }
@@ -251,7 +255,8 @@ public partial class ThresholdSystem : ModSystem
                 Link to = Redirect(rider, passage, arrival);
                 bool redirected = !to.Equals(arrival);
                 Remember(rider, boarded[rider.PlayerUID], arrival, passage.TwoWay, arrived: !redirected);
-                Arrive(rider, redirected ? to with { Marker = false } : to, "elevator", redirected ? null : passage.Source);
+                if (!Arrive(rider, redirected ? to with { Marker = false } : to, "elevator", redirected ? null : passage.Source))
+                    SendTransition(rider, TransitionPhase.End, "elevator");
             }
             sapi.World.PlaySoundAt(new AssetLocation("game:sounds/block/metaldoor"), arrival.X, arrival.Y, arrival.Z, null, randomizePitch: true, range: 16);
         }, ElevatorRideMs);
@@ -278,7 +283,11 @@ public partial class ThresholdSystem : ModSystem
         if (passage == null) return false;
         if (IsBusy(player) || !CanTravel(player)) return true;
         Link? destination = network.Take(passage, null);
-        if (destination == null) return true;
+        if (destination == null)
+        {
+            Arrive(player, null);
+            return true;
+        }
         Play(pos, passage.Sound);
         Go(player, passage, destination, "door");
         return true;
@@ -310,6 +319,7 @@ public partial class ThresholdSystem : ModSystem
 
             int mx = WorldLayout.MacroOf(x), mz = WorldLayout.MacroOf(z);
             int level = layout.LevelAt(mx, mz);
+            bool justJoined = !lastSpot.ContainsKey(player.PlayerUID); // (before NoticeGate writes it down)
             NoticeGate(player, level, pos, busy);
             if (level is 2 or 3 or 8) continue;
 
@@ -324,6 +334,8 @@ public partial class ThresholdSystem : ModSystem
             if (dropping) player.Entity.Attributes.SetLong(FallGraceKey, sapi.World.ElapsedMilliseconds + FallGraceMs);
             // Put down on a flight of stairs: they must step off it before any flight takes them anywhere again, so
             // they can walk down and come back up later, but do not go straight back up the way they came
+            // (Who was put down on a flight is forgotten when they leave: whoever joins on one must step off it too)
+            if (justJoined && tile.Stair > 0) offStairsFirst.Add(player.PlayerUID);
             bool stepOff = offStairsFirst.Contains(player.PlayerUID);
             if (stepOff && tile.Stair == 0)
             {
@@ -333,6 +345,7 @@ public partial class ThresholdSystem : ModSystem
             if (busy && !dropping || stepOff) continue;
 
             if (level is 0 or 11) PreloadNearbyDrop(player, x, z, rel);
+            if (dropping && deadDropUntilMs.TryGetValue(player.PlayerUID, out long until) && sapi.World.ElapsedMilliseconds < until) continue;
 
             Passage passage = network.Walked(x, z, tile, rel);
             if (passage == null) continue;
@@ -345,7 +358,9 @@ public partial class ThresholdSystem : ModSystem
                 && L31MayPass(player, passage) && L120MayPass(player, passage)
                 && L36MayPass(player, passage) && L15MayPass(player, passage) && L23MayPass(player, passage)
                 && L14MayPass(player, passage) && L47MayPass(player, passage))) continue;
-            Go(player, passage, network.Take(passage, passage.TwoWay ? network.HomeFor(passage) : null), dropping ? "fall" : "walk");
+            Link? destination = network.Take(passage, passage.TwoWay ? network.HomeFor(passage) : null);
+            if (destination == null && dropping) deadDropUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 6000;
+            Go(player, passage, destination, dropping ? "fall" : "walk");
         }
     }
 
@@ -419,7 +434,7 @@ public partial class ThresholdSystem : ModSystem
         if (real is { } to) Remember(player, player.Entity.Pos.XYZ, to, passage.TwoWay, arrived: !redirected);
         if (redirected && destination is { } other) destination = other with { Marker = false };
         if (!Arrive(player, destination, style, redirected ? null : passage.Source)) return false;
-        if (passage.Message != null) player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get(passage.Message), EnumChatType.Notification);
+        if (passage.Message != null) player.SendMessage(GlobalConstants.GeneralChatGroup, Say.T(player, passage.Message), EnumChatType.Notification);
         return true;
     }
 
@@ -492,9 +507,10 @@ public partial class ThresholdSystem : ModSystem
     /// </summary>
     private bool Arrive(IServerPlayer player, Link? destination, string style = null, (int X, int Z)? source = null, float? faceYaw = null)
     {
-        if (destination is not { } link)
+        if (destination is not { } link || !OnMap(link.X, link.Z))
         {
-            // Nowhere to go after all: don't look again for a while
+            // Nowhere to go after all: say so, and don't look again for a while
+            player.SendIngameError("backrooms-nowhere", Say.T(player, "backrooms:thinspot-nowhere"));
             busyUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 6000;
             return false;
         }
@@ -627,6 +643,17 @@ public partial class ThresholdSystem : ModSystem
         sapi.WorldManager.LoadChunkColumnPriority((int)at.X / GlobalConstants.ChunkSize, (int)at.Z / GlobalConstants.ChunkSize);
     }
 
+    /// <summary>
+    /// Whether a place is well inside the map, a chunk from its edges at the least. In a small world the far levels lie on
+    /// or past the edge, and nobody is ever put down out there.
+    /// </summary>
+    private bool OnMap(double x, double z)
+    {
+        const int Margin = GlobalConstants.ChunkSize;
+        IBlockAccessor blocks = sapi.World.BlockAccessor;
+        return x >= Margin && z >= Margin && x < blocks.MapSizeX - Margin && z < blocks.MapSizeZ - Margin;
+    }
+
     private static bool CanTravel(IServerPlayer player) =>
         player.ConnectionState == EnumClientState.Playing && player.Entity != null && player.Entity.Alive;
 
@@ -637,6 +664,7 @@ public partial class ThresholdSystem : ModSystem
         foreach (IPlayer other in sapi.World.AllOnlinePlayers)
         {
             if (other == player || other is not IServerPlayer sp || !CanTravel(sp) || IsBusy(sp)) continue;
+            if (sp.WorldData.CurrentGameMode == EnumGameMode.Spectator) continue; // (a lift takes nobody who is only watching)
             if (sp.Entity.Pos.SquareDistanceTo(player.Entity.Pos.XYZ) <= range * range) near.Add(sp);
         }
         return near;

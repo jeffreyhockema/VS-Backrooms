@@ -6,6 +6,7 @@ using System.Text;
 using ProtoBuf;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace Backrooms;
@@ -99,9 +100,13 @@ public class BuildCheckSystem : ModSystem
         theirs = new BuildInfo { Version = version, Fingerprint = fingerprint, AssetCount = theirs.AssetCount };
         sapi.Logger.Warning("[backrooms] {0} joined with a different copy of the mod: {1} build {2} ({3} assets); the server has {4} build {5} ({6} assets)",
             player.PlayerName, theirs.Version, theirs.Fingerprint, theirs.AssetCount, mine.Version, mine.Fingerprint, mine.AssetCount);
-        sapi.BroadcastMessageToAllGroups(
-            $"<font color=\"#ff9060\">{player.PlayerName}'s copy of Backrooms: Survival Story differs from the server's (theirs: {theirs.Version}, {theirs.AssetCount} files; server: {mine.Version}, {mine.AssetCount} files). "
-            + "They may not see entities or other new content until they install the server's copy.</font>", EnumChatType.Notification);
+        // (To each in their own language)
+        foreach (IPlayer online in sapi.World.AllOnlinePlayers)
+        {
+            if (online is not IServerPlayer reader) continue;
+            string warning = Say.T(reader, "backrooms:buildcheck-other", player.PlayerName, theirs.Version, theirs.AssetCount, mine.Version, mine.AssetCount);
+            reader.SendMessage(GlobalConstants.AllChatGroups, $"<font color=\"#ff9060\">{warning}</font>", EnumChatType.Notification);
+        }
     }
 
     /// <summary>A client-sent string cut to 24 letters, digits and version punctuation.</summary>
@@ -121,8 +126,7 @@ public class BuildCheckSystem : ModSystem
     {
         BuildInfo mine = Own(capi);
         if (servers.Fingerprint == mine.Fingerprint) return;
-        string message = $"Your copy of Backrooms: Survival Story differs from this server's (yours: {mine.Version}, {mine.AssetCount} files; server: {servers.Version}, {servers.AssetCount} files). "
-            + "Entities and other new content may be missing or broken for you. Ask the host for their copy of the mod and replace yours with it.";
+        string message = Lang.Get("backrooms:buildcheck-yours", mine.Version, mine.AssetCount, servers.Version, servers.AssetCount);
         capi.ShowChatMessage($"<font color=\"#ff9060\">{message}</font>");
         capi.TriggerIngameError(this, "backrooms-mismatch", message);
     }

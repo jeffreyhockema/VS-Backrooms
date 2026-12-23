@@ -56,6 +56,8 @@ public class BlockBehaviorTurnToPlacer : BlockBehavior
             {
                 BlockPos pos = blockSel.Position.UpCopy(i + 1);
                 if (pos.Y >= world.BlockAccessor.MapSizeY) { failureCode = "outsideworld"; return false; }
+                // (The game checks the claim on the block clicked into only)
+                if (!world.Claims.TryAccess(byPlayer, pos, EnumBlockAccessFlags.BuildOrBreak)) { failureCode = "claimed"; return false; }
                 if (!world.BlockAccessor.GetBlock(pos).IsReplacableBy(above[i])) { failureCode = "notreplaceable"; return false; }
                 if (!above[i].CanPlaceBlock(world, byPlayer, Above(blockSel, i + 1), ref failureCode)) return false;
             }
@@ -77,6 +79,7 @@ public class BlockBehaviorTurnToPlacer : BlockBehavior
             if (other == null) continue;
             BlockPos pos = WideProps.Offset(blockSel.Position, part, facing);
             if (pos.Y < 0 || pos.Y >= world.BlockAccessor.MapSizeY) { failureCode = "outsideworld"; return false; }
+            if (!world.Claims.TryAccess(byPlayer, pos, EnumBlockAccessFlags.BuildOrBreak)) { failureCode = "claimed"; return false; }
             if (!world.BlockAccessor.GetBlock(pos).IsReplacableBy(other)) { failureCode = "notreplaceable"; return false; }
             var sel = new BlockSelection { Position = pos, Face = blockSel.Face, HitPosition = blockSel.HitPosition };
             if (!other.CanPlaceBlock(world, byPlayer, sel, ref failureCode)) return false;
@@ -132,7 +135,8 @@ public class TurnToPlacerSystem : ModSystem
             }
             string stackGroup = null;
             string[] tiers = null;
-            foreach (string g in StackGroups)
+            // (A roof slope's lower and upper halves are two courses of a pitched roof, side by side: not one on the other)
+            foreach (string g in block.FirstCodePart() == "roofslope" ? Array.Empty<string>() : StackGroups)
             {
                 if (!block.Variant.TryGetValue(g, out string value) || value != "lower") continue;
                 string[] have = Tiers.Where(t => api.World.GetBlock(BlockCodes.WithVariant(block, g, t)) != null).ToArray();

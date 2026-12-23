@@ -197,6 +197,14 @@ public sealed partial class ThresholdNetwork
     public bool Dirty { get; private set; }
     public int Count => links.Count;
 
+    /// <summary>
+    /// Whether someone can be put down at a place (x, z): the game says no to anywhere off the map. A way that would lead
+    /// there leads nowhere. Null: anywhere will do.
+    /// </summary>
+    public Func<double, double, bool> Reachable { get; init; }
+
+    private bool CanReach(double x, double z) => Reachable == null || Reachable(x, z);
+
     public ThresholdNetwork(WorldLayout layout, WorldGeometry geometry, long seed)
     {
         this.layout = layout;
@@ -985,7 +993,8 @@ public sealed partial class ThresholdNetwork
     /// </summary>
     public Link? Take(Passage passage, Link? home)
     {
-        if (links.TryGetValue(Id(passage.Source), out Link known)) return known;
+        // (A link written down before places off the map were refused is kept as it is, and takes nobody there)
+        if (links.TryGetValue(Id(passage.Source), out Link known)) return CanReach(known.X, known.Z) ? known : null;
         if (passage.Find == null) return null;
         if (!passage.TwoWay) home = null;
 
@@ -994,7 +1003,7 @@ public sealed partial class ThresholdNetwork
         ulong key = passage.Key;
         for (int attempt = 0; attempt < 6 && arrival == null; attempt++, key = Hashing.Mix(key))
         {
-            if (passage.Find(key) is not { } found) continue;
+            if (passage.Find(key) is not { } found || !CanReach(found.X, found.Z)) continue;
             if (home == null)
             {
                 arrival = found;
@@ -1023,7 +1032,7 @@ public sealed partial class ThresholdNetwork
         // A door or an elevator that would leave a thin spot: the level's own door or elevator in a wall beside the
         // arrival instead, where one can stand, and the arrival on the floor in front of it
         WayBack? built = null;
-        if (marker && passage.WayBack != WayBackKind.None && PlanWayBack(passage.WayBack, a.X, a.Z) is { } plan)
+        if (marker && passage.WayBack != WayBackKind.None && PlanWayBack(passage.WayBack, a.X, a.Z) is { } plan && CanReach(plan.X, plan.Z))
         {
             built = plan.Way;
             a = (plan.X, plan.Z, layout.ArrivalHeight(plan.X, plan.Z));
@@ -1089,6 +1098,23 @@ public sealed partial class ThresholdNetwork
         links.Clear();
         wayBacks.Clear();
         Dirty = false;
+        return ReadLinks(data, (id, link) => links[id] = link);
+    }
+
+    /// <summary>
+    /// Where the saved links lead, for whoever has to know before there is a network (which way round an old world was
+    /// laid out: <see cref="BackroomsWorld"/>). What can be read before any damage; nothing from a newer version.
+    /// </summary>
+    internal static List<(double X, double Z)> SavedDestinations(byte[] data)
+    {
+        var destinations = new List<(double X, double Z)>();
+        ReadLinks(data, (_, link) => destinations.Add((link.X, link.Z)));
+        return destinations;
+    }
+
+    /// <summary>The one reading of the saved format: each good link in turn to <paramref name="keep"/>; the result is <see cref="Load"/>'s.</summary>
+    private static bool ReadLinks(byte[] data, Action<long, Link> keep)
+    {
         if (data == null || data.Length == 0) return true;
         try
         {
@@ -1102,7 +1128,7 @@ public sealed partial class ThresholdNetwork
             {
                 long id = reader.ReadInt64();
                 var link = new Link(reader.ReadDouble(), reader.ReadDouble(), reader.ReadDouble(), reader.ReadBoolean());
-                if (double.IsFinite(link.X) && double.IsFinite(link.Y) && double.IsFinite(link.Z)) links[id] = link;
+                if (double.IsFinite(link.X) && double.IsFinite(link.Y) && double.IsFinite(link.Z)) keep(id, link);
                 else whole = false;
             }
             return whole;

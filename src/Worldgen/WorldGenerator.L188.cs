@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Part = Backrooms.Worldgen.WorldLayout.L188Part;
 using WState = Backrooms.Worldgen.WorldLayout.L188WindowState;
@@ -40,14 +41,15 @@ public sealed partial class WorldGenerator
     private readonly int[,,] l188Bed = new int[2, 2, 4]; // half (l, r), part (head, feet), side
     private readonly int[,] l188Headboard = new int[2, 4], l188Nightstand = new int[2, 4], l188Wardrobe = new int[2, 4],
         l188Reception = new int[2, 4];
-    private readonly Dictionary<string, int[]> l188Faced = new();
-    private readonly HashSet<string> l188Missing = new();
+    // Filled on first use, by the worldgen thread and by the main thread asking ColumnBlock
+    private readonly ConcurrentDictionary<string, int[]> l188Faced = new();
+    private readonly ConcurrentDictionary<string, bool> l188Missing = new();
 
     /// <summary>A block of the level's, or <paramref name="fallback"/> if its asset is not there (logged once).</summary>
     private int L188Block(string code, int fallback = 0)
     {
         if (modBlocks.TryGetValue(code, out int id)) return id;
-        if (l188Missing.Add(code) && l188Missing.Count <= 40) api.Logger.Warning("[backrooms] Level 188: missing block backrooms:{0}", code);
+        if (l188Missing.TryAdd(code, true) && l188Missing.Count <= 40) api.Logger.Warning("[backrooms] Level 188: missing block backrooms:{0}", code);
         return fallback;
     }
 

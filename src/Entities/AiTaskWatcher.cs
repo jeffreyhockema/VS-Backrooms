@@ -126,7 +126,9 @@ public class AiTaskWatcher : AiTaskBase
     private void Think()
     {
         Entity target = menace.Target;
-        if (menace.Kind is Encounter.Leave or Encounter.Ambient || target == null || !target.Alive)
+        // (One put down from the creative inventory without sneaking is Ambient, and stays to patrol rather than drift off)
+        bool placed = menace.Kind == Encounter.Ambient && entity.Attributes.GetString("origin") == "playerplaced";
+        if (menace.Kind == Encounter.Leave || menace.Kind == Encounter.Ambient && !placed || target == null || !target.Alive)
         {
             Leave(target);
             return;

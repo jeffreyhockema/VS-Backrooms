@@ -164,7 +164,7 @@ public partial class MenaceSystem
             .BeginSubCommand("dummy")
                 .WithDescription("Straw dummies for perception tests, standing in for a player: place, move, light, sneak, run, face, stability, noise, remove")
                 .BeginSubCommand("place")
-                    .WithDescription("Puts a straw dummy down: in a level (a number or name, as for goto) at one of its arrival spots, or 'here', in front of you, or 'nest', 8 blocks from the heart of a Level 8 spider nest (worlds from layout version 9). The first try may only load the chunks: try again")
+                    .WithDescription("Puts a straw dummy down: in a level (a number or name, as for goto) at one of its arrival spots, or 'here', in front of you, 'castle', the King's throne room in Level 94, or 'nest', 8 blocks from the heart of a Level 8 spider nest (worlds from layout version 9). The first try may only load the chunks: try again")
                     .WithArgs(parsers.Word("where"), parsers.OptionalInt("key"))
                     .HandleWith(OnDummyPlace)
                 .EndSubCommand()
@@ -226,6 +226,20 @@ public partial class MenaceSystem
                         return TextCommandResult.Success($"Removed {n} dummies");
                     })
                 .EndSubCommand()
+                .BeginSubCommand("trial")
+                    .WithDescription("The King's trial for a dummy put down with 'dummy place castle': he raises what is named (a Hound if nothing is)")
+                    .WithArgs(parsers.OptionalWord("entity"))
+                    .HandleWith(args =>
+                    {
+                        Entity dummy = LatestDummy(args);
+                        if (dummy == null) return TextCommandResult.Error("No straw dummy (put one down with /backrooms dummy place castle)");
+                        string code = args.Parsers[0].IsMissing ? Roster.Hound : ((string)args[0]).Trim();
+                        if (!code.Contains(':')) code = "backrooms:" + code;
+                        Entity raised = sapi.ModLoader.GetModSystem<Regions.MotionSystem>()?.TestTrial(dummy, code);
+                        return raised == null ? TextCommandResult.Error("No trial (one is already being faced, or nothing could be raised)")
+                            : TextCommandResult.Success($"Trial: {raised.Code.Path} #{raised.EntityId} for dummy #{dummy.EntityId}");
+                    })
+                .EndSubCommand()
             .EndSubCommand();
     }
 
@@ -267,6 +281,11 @@ public partial class MenaceSystem
             x = (int)Math.Floor(caller.Pos.X + view.X / length * 3);
             z = (int)Math.Floor(caller.Pos.Z + view.Z / length * 3);
             y = (int)Math.Floor(caller.Pos.Y);
+        }
+        else if (where.Equals("castle", StringComparison.OrdinalIgnoreCase))
+        {
+            if (sapi.ModLoader.GetModSystem<Regions.MotionSystem>()?.TestThroneSpot is not { } throne) return TextCommandResult.Error("No castle");
+            (x, y, z) = ((int)Math.Floor(throne.X), (int)Math.Floor(throne.Y), (int)Math.Floor(throne.Z));
         }
         else if (where.Equals("nest", StringComparison.OrdinalIgnoreCase))
         {

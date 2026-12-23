@@ -74,7 +74,6 @@ public sealed partial class WorldLayout
     /// <summary>The share of wet cells that hold a Dry Patch.</summary>
     private const double BasementPatchShare = 0.22;
 
-    /// <summary>The share of Cellar cells with a crack in a ceiling, an Escherian stairwell, a room of the dead.</summary>
     private const ulong SaltBasementClimb = 0x2211;
     /// <summary>Layout 16: the share of cracks with a ladder from the floor to the top, and the ladder prop's Stack for it (0 is the short one).</summary>
     private const double BasementClimbShare = 1.0 / 3;
@@ -82,6 +81,7 @@ public sealed partial class WorldLayout
     /// <summary>Layout 16: the share of swollen-shut doors with the DO NOT ENTER board, and the door Stack bit (8) for one without.</summary>
     private const double BasementBoardShare = 1.0 / 3;
     public const byte BasementDoorBare = 8;
+    /// <summary>The share of Cellar cells with a crack in a ceiling, an Escherian stairwell, a room of the dead.</summary>
     private const double BasementCrackShare = 0.4, BasementEscherShare = 0.18, BasementCharnelShare = 0.18;
 
     /// <summary>Round 3: the share of Cellar cells whose first split is a hallway two wide right across them, rooms off both sides.</summary>
@@ -1475,7 +1475,6 @@ public sealed partial class WorldLayout
                         if (Middling(x, z, away) && b.At(x, z).Overhead == 0 && Put(x, z, Props.BasementCueRack, away)) break;
                 // (Round 4) a home bar against a wall (70 in 100 rec rooms, 28 from layout 16), a stool or two before it (the Wikidot clipping's bar cellar,
                 // as a family's rec room has one)
-                // (layout 16: in about 28 in 100 rec rooms, not 70)
                 if (rng.Chance(Version >= 16 ? 0.28 : 0.7))
                     foreach (var (x, z, away) in Round())
                     {

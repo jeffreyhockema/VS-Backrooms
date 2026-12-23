@@ -203,6 +203,7 @@ public class L14System : ModSystem
     /// </summary>
     private Entity[] Dummies()
     {
+        if (!TestDummies.Any) return System.Array.Empty<Entity>();
         long now = sapi.World.ElapsedMilliseconds;
         bool anyone = false;
         foreach (IPlayer online in sapi.World.AllOnlinePlayers) { anyone = true; break; }

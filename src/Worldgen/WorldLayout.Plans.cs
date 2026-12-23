@@ -171,6 +171,17 @@ internal sealed class PlanCache<T> where T : class
         this.make = make;
     }
 
+    /// <summary>Keeps a plan already worked out elsewhere; one stored first stays.</summary>
+    public void Put(int i, int j, T plan)
+    {
+        lock (order)
+        {
+            if (!plans.TryAdd((i, j), plan)) return;
+            order.Enqueue((i, j));
+            if (order.Count > capacity) plans.TryRemove(order.Dequeue(), out _);
+        }
+    }
+
     public T Get(int i, int j)
     {
         if (plans.TryGetValue((i, j), out T cached)) return cached;

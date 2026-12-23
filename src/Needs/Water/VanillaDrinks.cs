@@ -293,8 +293,8 @@ public class VanillaDrinks : ModSystem
         catch (Exception e) { WorldOf(__instance)?.Logger.Warning("[backrooms] vanilla drinks: could not record the water class of a set-down container ({0})", e.Message); }
     }
 
-    /// <summary>What a container held before the sip: the liquid's code, the litres, and the class its water was filled as.</summary>
-    public struct Before { public string Code; public float Litres; public WaterKind Kind; }
+    /// <summary>What a container held before the sip: the liquid's code, the litres, the class its water was filled as, and how many containers were in the stack.</summary>
+    public struct Before { public string Code; public float Litres; public WaterKind Kind; public int Count; }
 
     public static void EatStopPrefix(BlockLiquidContainerBase __instance, ItemSlot slot, EntityAgent byEntity, out Before __state)
     {
@@ -303,16 +303,19 @@ public class VanillaDrinks : ModSystem
         ItemStack content = __instance.GetContent(slot.Itemstack);
         if (content == null) return;
         WaterKind kind = content.Collectible.Code.Path.StartsWith("waterportion") ? (WaterKind)slot.Itemstack.Attributes.GetInt(ClassKey, 0) : WaterKind.Clean;
-        __state = new Before { Code = content.Collectible.Code.Path, Litres = __instance.GetCurrentLitres(slot.Itemstack), Kind = kind };
+        __state = new Before { Code = content.Collectible.Code.Path, Litres = __instance.GetCurrentLitres(slot.Itemstack), Kind = kind, Count = slot.Itemstack.StackSize };
     }
 
     public static void EatStopPostfix(BlockLiquidContainerBase __instance, ItemSlot slot, EntityAgent byEntity, Before __state)
     {
         if (__state.Code == null || slot?.Itemstack == null) return;
-        float taken = __state.Litres - __instance.GetCurrentLitres(slot.Itemstack);
+        // From a stack of filled containers the game drinks out of a copy of one and takes one off the stack: what is left
+        // in the slot is untouched, so the sip is measured by the portion
+        bool fromStack = slot.Itemstack.StackSize < __state.Count;
+        float taken = fromStack ? Math.Min(__state.Litres, __instance.DrinkPortionSize) : __state.Litres - __instance.GetCurrentLitres(slot.Itemstack);
         if (taken > 0) Sip(byEntity, __state.Code, taken, __state.Kind);
         // (Emptied: the next fill starts clean)
-        if (__instance.GetCurrentLitres(slot.Itemstack) <= 0) slot.Itemstack.Attributes.RemoveAttribute(ClassKey);
+        if (!fromStack && __instance.GetCurrentLitres(slot.Itemstack) <= 0) slot.Itemstack.Attributes.RemoveAttribute(ClassKey);
     }
 
     /// <summary>Server: the drinker has taken <paramref name="litres"/> of a liquid (by its item code path). Water that was filled
@@ -354,13 +357,11 @@ public class VanillaDrinks : ModSystem
 public class PlacedWaterSystem : ModSystem
 {
     public const string SaveKey = "backrooms-placedwater";
-    private ICoreServerAPI sapi;
 
     public override bool ShouldLoad(EnumAppSide forSide) => forSide == EnumAppSide.Server;
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        sapi = api;
         VanillaDrinks.PlacedFromText(null);
         api.Event.SaveGameLoaded += () =>
         {

@@ -6,6 +6,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
@@ -46,6 +47,8 @@ public class L31System : ModSystem
     /// <summary>How long in the level before the Coach says it is time to go, and how often after (in-game hours).</summary>
     private const double StayHours = 36, StayAgainHours = 12;
     private const string SkatesKey = "backrooms-l31skates";
+    // The player's watched attributes: the game hour from which they are served again, and until which a litterer is not
+    private const string NextServeKey = "backrooms:l31nextserve", RefusedUntilKey = "backrooms:l31refused";
     private const float SkatesBonus = 0.3f;
 
     private ICoreServerAPI sapi;
@@ -54,7 +57,7 @@ public class L31System : ModSystem
     private long tick, slowTick;
     private EntityProperties coachType, staffType, shadowType;
     private readonly Dictionary<(int X, int Z), Entity> staff = new();
-    private readonly Dictionary<string, double> nextServe = new(), refusedUntil = new(), arrived = new(), nextStayWord = new();
+    private readonly Dictionary<string, double> arrived = new(), nextStayWord = new();
     private readonly Dictionary<string, (Entity Shadow, long Gone)> shadows = new();
     private readonly Dictionary<long, long> litterSeen = new();
     private readonly HashSet<string> skating = new();
@@ -301,22 +304,31 @@ public class L31System : ModSystem
         Say(player, role == WorldLayout.L31Coach ? "backrooms:l31-coach-struck" : "backrooms:l31-server-struck");
     }
 
+    /// <summary>Writes a game hour on the player, so that leaving and coming back does not have the counter forget.</summary>
+    private static void Keep(IServerPlayer player, string key, double hour)
+    {
+        if (player.Entity?.WatchedAttributes is not { } kept) return;
+        kept.SetDouble(key, hour);
+        kept.MarkPathDirty(key);
+    }
+
     private static readonly string[] Dishes = { "pizza", "pepperoni", "wings", "hotdog" };
 
     private void Serve(IServerPlayer player, Entity server)
     {
         string uid = player.PlayerUID;
-        if (refusedUntil.TryGetValue(uid, out double until) && Hours < until)
+        ITreeAttribute kept = player.Entity.WatchedAttributes;
+        if (Hours < kept.GetDouble(RefusedUntilKey))
         {
             Say(player, "backrooms:l31-server-refuse");
             return;
         }
-        if (nextServe.TryGetValue(uid, out double next) && Hours < next)
+        if (Hours < kept.GetDouble(NextServeKey))
         {
             Say(player, rand.Next(3) == 0 ? "backrooms:l31-server-question" : "backrooms:l31-server-wait");
             return;
         }
-        nextServe[uid] = Hours + ServeHours;
+        Keep(player, NextServeKey, Hours + ServeHours);
         server.AnimManager?.StartAnimation("nod");
         Give(player, "backrooms:l31-food-" + Dishes[rand.Next(Dishes.Length)], server);
         Say(player, "backrooms:l31-server-serve-" + (1 + rand.Next(3)));
@@ -359,7 +371,7 @@ public class L31System : ModSystem
                 string by = ((EntityItem)e).ByPlayerUid;
                 IServerPlayer culprit = (by != null ? sapi.World.PlayerByUid(by) as IServerPlayer : null)
                     ?? players.OrderBy(p => p.Entity.Pos.SquareDistanceTo(e.Pos.XYZ)).First();
-                refusedUntil[culprit.PlayerUID] = Hours + RefuseHours;
+                Keep(culprit, RefusedUntilKey, Hours + RefuseHours);
                 foreach (IServerPlayer p in players)
                     if (p.Entity.Pos.SquareDistanceTo(e.Pos.XYZ) < 24 * 24) Say(p, "backrooms:l31-server-clean", culprit.PlayerName);
                 e.Die(EnumDespawnReason.Removed);
