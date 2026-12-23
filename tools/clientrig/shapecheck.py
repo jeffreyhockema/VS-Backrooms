@@ -70,7 +70,9 @@ def main():
     if len(bad) > 60:
         print(f"[shapecheck] ... and {len(bad) - 60} more")
     print(f"shapecheck: {read} shapes read, {len(unparsed)} did not parse, {len(bad)} problem(s)")
-    sys.exit(1 if bad else 0)
+    for u in unparsed[:20]:  # shapes are client-only: a server boot never reads them, so this is the only check
+        print("[shapecheck] %s: does not parse" % u)
+    sys.exit(1 if bad or unparsed else 0)
 
 
 if __name__ == "__main__":

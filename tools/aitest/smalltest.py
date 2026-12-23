@@ -9,6 +9,8 @@ Starts a dedicated server on a fresh world (layout version --layout, default the
   and bauxite rock, ilmenite and chromite in its cave band in a version 19 world, none there before (vanilla's lie far under it);
 - the water class carried between a bucket, jug and bowls and onto a bowl split off a stack (`/backrooms smalltest pour`);
 - the water class kept by barrels and set-down buckets, poured into and out of (`/backrooms smalltest placed set`), and read back after a restart of the server (`placed check`);
+- what sawing a full cabinet and breaking a cache pay, a stripped cabinet set down, a popper gift searched and a drink from a
+  stack of filled bowls (`/backrooms smalltest fixes`);
 - a bowl or jug of each vanilla liquid drunk through the game's own code by a straw dummy (`/backrooms smalltest sip`).
 """
 import argparse
@@ -144,6 +146,12 @@ def main():
             if not line or "ALL OK" not in line:
                 fails.append("search: " + (line or "no answer"))
             search_at = re.search(r"set at (-?\d+) (-?\d+) (-?\d+)", line or "")
+        # What sawing a full or searched prop pays, a stripped prop set down, a popper gift searched, a stack of filled bowls drunk from
+        if not a.only_faceling:
+            line = ask(srv, "/backrooms smalltest fixes", r"smalltest fixes:|No such|needs |not a Backrooms|found no", 60)
+            print((line or "no answer for fixes").split("] ", 1)[-1])
+            if not line or "ALL OK" not in line:
+                fails.append("fixes: " + (line or "no answer"))
         for liquid in () if a.only_faceling else ("waterportion", "juiceportion-apple", "milkportion", "ciderportion-apple", "ciderportion-mead", "spiritportion-mead",
                        "vinegarportion", "honeyportion", "boilingwaterportion", "saltwaterportion"):
             for container in ("bowl-blue-fired", "jug-blue-fired"):

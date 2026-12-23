@@ -16,7 +16,7 @@ See docs/DEVELOPING.md, section "Client rig". The steps of a scenario (a YAML or
     expect_no_startup_issues:           the client log has no "Captured N issues during startup"
     expect_no_log: <text>               no line of the server or client log contains text
     expect_shot: <name>                 SHOTBOT_DIR/<name>.png exists and is bigger than 20 KB
-    expect_telemetry: <ev>              a JSON Lines event with "ev": <ev> is in the server data dir (skipped if there is no telemetry)
+    expect_telemetry: <ev>              a JSON Lines event with "ev": <ev> is in the server data dir (fails if there is no telemetry)
     shot: <name>                        screenshot (a bot shot, with a pause for the frame to settle)
     sleep: <ms>                         wait
     note: <text>                        a line in the report
@@ -253,6 +253,9 @@ def prepare_client_data(data):
     with open(src, encoding="utf-8-sig") as f:
         s = json.load(f)
     s.setdefault("stringListSettings", {})["modPaths"] = ["Mods"]
+    # BACKROOMS_RIG_LANG=es-es: a player whose game speaks another language than the server (whose own is en)
+    if os.environ.get("BACKROOMS_RIG_LANG"):
+        s.setdefault("stringSettings", {})["language"] = os.environ["BACKROOMS_RIG_LANG"]
     ints = s.setdefault("intSettings", {})
     ints["viewDistance"] = 128
     # Always a plain window, whatever the player's own game uses: a fullscreen client covers the screen while it loads
@@ -644,7 +647,7 @@ class Run:
         if kind == "expect_telemetry":
             files = glob.glob(os.path.join(self.sdata, "**", "*.jsonl"), recursive=True)
             if not files:
-                return True, "SKIPPED: no telemetry (*.jsonl) in the server data dir; the branch is not in this build"
+                return False, "no telemetry (*.jsonl) in the server data dir"
             end = time.time() + (timeout or 10)
             while time.time() < end:
                 for f in files:

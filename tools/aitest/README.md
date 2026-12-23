@@ -76,6 +76,8 @@ pure-math check of docs/design/needs/README.md passes) and `needs-rates` (`ratec
 
 `path-cubicle-partition`: `/backrooms pathtest duller` across a Level 4 back partition (seed 12345) must plan a way round it (10+ steps for 4 blocks), not over it (3 steps, as the game's step test planned before `TallBlockPathing`).
 
+`path-party-door`: a Partygoer's guests in a Level Fun party room (`/backrooms partypath`, three searches each) must all find a way out through the room's door every time.
+
 ## Struck Skin-Stealers and Flickering (`--only p7-stealer`, `--only p7-flicker`)
 
 `p7-stealer-fed`, `p7-stealer-hungry` and `p7-stealer-glimpse`: a fed Skin-Stealer (`/backrooms feed fed`) stays docile near a
@@ -128,3 +130,8 @@ group, so `--only bal` is a harness group, not a gate stage.
 world's layout version, vanilla liquids filling the water bar) and `armourtest.py` (`--only` names a table; `tables` also
 checks the recipe warnings) exit 1 on a FAIL verdict, as `houndrate.py` does with `--max-packs-per-10 N` and
 `--one-pack-at-a-time`.
+
+`mapsize.py --mods <Mods> [--width 512000] [--level-size 200] [--made-by <older Mods>]` makes a world with a World width and
+length of its own and checks that worldgen and the creatures' director go by the same middle, before and after a restart;
+with `--made-by` the world is made by an older build first. Not part of the gate: run it after touching
+`BackroomsWorld.LayoutCentre` or how a world starts.

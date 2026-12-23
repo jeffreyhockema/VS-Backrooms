@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The one-command gate: every automated check the project has, headless, one report.
 
-    python tools/gate.py [--only a,b] [--skip a,b] [--zip] [--fast] [--port-base 42801] [--update-baselines]
+    python tools/gate.py [--only a,b] [--skip a,b] [--zip] [--fast] [--port-base 42801]
+                         [--update-baselines [--update-released-baselines]]
 
 Stages (in this order): generators, lang, build, boot, mapgen, scorecard, oldworld, harness, zip (zip only with --zip).
 Each is timed and ends pass, FAIL or skipped with a one-line reason. The report goes to review/gate/<yyyyMMdd-HHmm>.md
@@ -9,6 +10,9 @@ Each is timed and ends pass, FAIL or skipped with a one-line reason. The report 
 
 The gate stops only servers it started, by PID (never by image name), and never touches a live save: the old-world stage
 works on a copy of the save named in tools/gate.config.json.
+
+On a busy machine: GATE_JOBS=n sets how many mapgen runs go at once (default: half the cores, at most 8), and GATE_LOW=1
+starts every child process at Idle priority (Windows) and runs one thing at a time.
 """
 import argparse
 import concurrent.futures as cf
@@ -32,8 +36,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGES = ["generators", "lang", "build", "boot", "mapgen", "scorecard", "oldworld", "harness", "zip"]
 FAST = ["generators", "lang", "build", "boot", "harness"]
 TAG = os.environ.get("GATE_TAG", "gate")  # (each parallel gate sets its own, so they do not share a build folder)
-HASH_VERSIONS = [1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]  # past layout versions, always checked; the current one is added
-RELEASED_THROUGH = 19                   # layout versions up to here are in saves (19: 0.701.5 ores, on ModDB in 0.707.1): a changed hash FAILs. Bump at each release.
+RELEASED_THROUGH = 20                   # layout versions up to here are in saves (20: public in 0.800.0-pre.1): a changed or missing hash FAILs. Bump at each release.
 DEFAULT_CONFIG = {"oldWorldSave": "C:/Users/icebu/AppData/Roaming/VintagestoryData/GateSaves/backrooms-0610.5-seed12345.vcdbs"}
 NEVER_TOUCH = ("creepy kingdom",)       # the user's live save
 SCRATCH = os.environ.get("BACKROOMS_SCRATCH") or os.path.join(os.environ.get("TEMP", tempfile.gettempdir()), "backrooms-build")
@@ -44,6 +47,24 @@ BASELINES = os.path.join(REPO, "tools", "gate.hashes.json")
 CONFIG = os.path.join(REPO, "tools", "gate.config.json")
 
 PASS, FAIL, SKIP = "pass", "FAIL", "skipped"
+
+LOW = os.environ.get("GATE_LOW") == "1"
+# Idle priority is inherited by a child's own children (dotnet, the harness's server)
+PRIORITY = {"creationflags": subprocess.IDLE_PRIORITY_CLASS} if LOW and os.name == "nt" else {}
+
+
+def jobs(default):
+    """How many children to run at once: `default`, or one under GATE_LOW."""
+    return 1 if LOW else max(1, default)
+
+
+def mapgen_jobs():
+    if LOW:
+        return 1
+    try:
+        return max(1, int(os.environ["GATE_JOBS"]))
+    except (KeyError, ValueError):
+        return max(1, min(8, (os.cpu_count() or 2) // 2))
 
 
 class Stage:
@@ -76,9 +97,12 @@ def run(cmd, cwd=REPO, timeout=1800, env=None, **kw):
     e = dict(os.environ)
     e["VINTAGE_STORY"] = vs_dir()
     e["PYTHONIOENCODING"] = "utf-8"
+    if LOW:  # build servers left running would compile at their own, normal priority
+        e["MSBUILDDISABLENODEREUSE"] = "1"
+        e["UseSharedCompilation"] = "false"
     if env:
         e.update(env)
-    p = subprocess.Popen(cmd, cwd=cwd, env=e, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **kw)
+    p = subprocess.Popen(cmd, cwd=cwd, env=e, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **PRIORITY, **kw)
     try:
         out, _ = p.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -90,7 +114,7 @@ def run(cmd, cwd=REPO, timeout=1800, env=None, **kw):
 
 def kill_tree(pid):
     """Stops a process we started, by PID (and its children). Never by image name."""
-    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **PRIORITY)
 
 
 def git_status():
@@ -98,6 +122,11 @@ def git_status():
     diff = run(["git", "diff", "HEAD"], timeout=120)[1]
     untracked = run(["git", "ls-files", "--others", "--exclude-standard"], timeout=120)[1]
     return hashlib.sha256((diff + "|" + untracked).encode("utf-8", "replace")).hexdigest()
+
+
+def hash_versions(current):
+    """The layout versions whose hashes are checked: 1, then every one from 9 to the current."""
+    return [1] + list(range(9, current + 1))
 
 
 def current_version():
@@ -118,6 +147,21 @@ def load_json(path, default):
         return default
 
 
+def load_baselines(path):
+    """(baselines, None), or ({}, what is wrong) if the file is there but cannot be read: recording new ones over it
+    would pass anything."""
+    if not os.path.exists(path):
+        return {}, None
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        return {}, str(e)
+    if not isinstance(data, dict):
+        return {}, "not a JSON object"
+    return data, None
+
+
 # ------------------------------------------------------------------ a server we started
 
 class Srv:
@@ -131,7 +175,7 @@ class Srv:
             cfg = "{ Port: %d }" % port
         self.lines, self.lock, self.ready, self.data = [], threading.Lock(), threading.Event(), data
         self.p = subprocess.Popen([exe, "--dataPath", data, "--addModPath", MODS.replace("\\", "/"), "--withconfig", cfg],
-                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0, **PRIORITY)
         self.pid = self.p.pid
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
@@ -306,8 +350,15 @@ def stage_lang(st, ctx):
         st.note("%s: %d keys%s" % (rel, len(d), extra))
     if not files:
         bad.append("no lang files found")
+    scripts = ["tools/langcheck.py", "tools/itemcheck.py", "tools/texcheck.py", "tools/clientrig/shapecheck.py"]
+
+    def lint(script):
+        return subprocess.run([sys.executable, os.path.join(REPO, *script.split("/"))], capture_output=True, text=True, encoding="utf-8", errors="replace", **PRIORITY)
+
+    with cf.ThreadPoolExecutor(jobs(4)) as ex:
+        langcheck, itemcheck, texcheck, shapecheck = ex.map(lint, scripts)
     # every name a player can read exists (tools/langcheck.py): blocks, items, entities, settings, code strings, handbook
-    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "langcheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = langcheck
     if r.returncode != 0:
         for l in r.stdout.splitlines():
             if l.startswith("["):
@@ -315,16 +366,16 @@ def stage_lang(st, ctx):
         if not any(b.startswith("langcheck") for b in bad):
             bad.append("langcheck failed: " + (r.stderr or r.stdout).strip()[-300:])
     # items drawn flat (no shape) are only those in tools/itemcheck-flat.txt (item pass 0.700)
-    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "itemcheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = itemcheck
     if r.returncode != 0:
         bad += ["itemcheck " + l for l in r.stdout.splitlines() if l.startswith("[")] or ["itemcheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
     # every texture is named by some asset or source file, and none is a byte-for-byte copy of another (0.707.5)
-    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "texcheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = texcheck
     st.note((r.stdout.splitlines() or ["texcheck: no output"])[0])
     if r.returncode != 0:
         bad += ["texcheck " + l for l in r.stdout.splitlines() if l.startswith("[") and not l.startswith("[texcheck]")] or ["texcheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
     # no animation keyframe at or past quantityframes, no partial offset/rotation/stretch triplet: client-only crashes (tools/clientrig/shapecheck.py)
-    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "clientrig", "shapecheck.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = shapecheck
     st.note((r.stdout.splitlines() or ["shapecheck: no output"])[-1])
     if r.returncode != 0:
         bad += [l for l in r.stdout.splitlines() if l.startswith("[shapecheck]")] or ["shapecheck failed: " + (r.stderr or r.stdout).strip()[-300:]]
@@ -335,7 +386,28 @@ def stage_lang(st, ctx):
     return PASS, "%d lang files parse, no duplicate keys, six settings in the worldconfig lang, every player-facing name present (langcheck), every texture used once (texcheck), no client-crashing shape animation (shapecheck)" % len(files)
 
 
+def clear_built_assets(mods=None, scratch=None):
+    """Empties the gate's own build of the assets: MSBuild copies what is new or changed but never removes what has left
+    the source, so a deleted or renamed asset would go on being loaded. Refuses any folder that is not inside the scratch
+    folder (links followed)."""
+    target = os.path.realpath(os.path.join(mods or MODS, "backroomsss", "assets"))
+    root = os.path.realpath(scratch or SCRATCH)
+    try:
+        inside = os.path.normcase(os.path.commonpath([target, root])) == os.path.normcase(root) and os.path.normcase(target) != os.path.normcase(root)
+    except ValueError:  # another drive
+        inside = False
+    if not inside:
+        raise RuntimeError("not deleting %s: it is not inside the scratch folder %s" % (target, root))
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+
+
 def stage_build(st, ctx):
+    try:
+        clear_built_assets()
+    except (OSError, RuntimeError) as e:
+        ctx["build_ok"] = False
+        return FAIL, "cannot clear the old build's assets: %s" % e
     code, out = run([bash(), "tools/locked.sh", "mod", TAG], timeout=1800)
     errs = [l for l in out.splitlines() if re.search(r"\berror [A-Za-z]+\d+:", l)]
     for l in out.strip().splitlines()[-6:]:
@@ -435,12 +507,15 @@ def mg(args, env=None, timeout=900):
         shutil.rmtree(wd, ignore_errors=True)
 
 
+DOORS_RE = r"doorways to nowhere: (\d+), doorways blocked by props: (\d+), bad elevators: (\d+), decor facing walls: (\d+)"
+
+
 def parse_validate(out, lv):
     m = {"noArrival": 0, "doorsToNowhere": 0, "doorsBlocked": 0, "badElevators": 0, "decorFacingWalls": 0, "unreachable": 0, "walkable": 0}
     for l in out.splitlines():
         if l.strip() == "no arrival":
             m["noArrival"] += 1
-        r = re.match(r"doorways to nowhere: (\d+), doorways blocked by props: (\d+), bad elevators: (\d+), decor facing walls: (\d+)", l)
+        r = re.match(DOORS_RE, l)
         if r:
             for k, v in zip(("doorsToNowhere", "doorsBlocked", "badElevators", "decorFacingWalls"), r.groups()):
                 m[k] += int(v)
@@ -555,6 +630,8 @@ def check_regions(code, out):
 
 
 def stage_mapgen(st, ctx):
+    if ctx.get("baselines_error"):
+        return FAIL, "tools/gate.hashes.json cannot be read (mend or restore it): %s" % ctx["baselines_error"]
     code, out = run([bash(), "tools/locked.sh", "mapgen", TAG], timeout=1800)
     if code != 0 or not os.path.exists(MAPGEN):
         for l in out.strip().splitlines()[-6:]:
@@ -564,8 +641,8 @@ def stage_mapgen(st, ctx):
     cur_v = current_version()
     new_base = json.loads(json.dumps(base))
     problems, notes, recorded = [], [], []
-    versions = HASH_VERSIONS + [cur_v]
-    with cf.ThreadPoolExecutor(4) as ex:
+    versions = hash_versions(cur_v)
+    with cf.ThreadPoolExecutor(mapgen_jobs()) as ex:
         hash_f = {v: ex.submit(mg, ["1", "6", "layouthash"], {"LAYOUT_VERSION": str(v)}) for v in versions}
         # (0.700 branch) The experimental levels' ways in are marked in levels 0 to 20 at every layout version, so the plain hash
         # moves against main's; with them off (BACKROOMS_NO_EXP_ENTRANCES=1, which main ignores) the level grids must still be
@@ -607,11 +684,18 @@ def stage_mapgen(st, ctx):
             cur = {"layout": h, "far": f}
             st.note("layouthash v%d: layout %s, far places %s" % (v, h, f))
             if rec is None:
-                bh[key] = cur
-                recorded.append("layout hash v%d" % v)
+                if v <= RELEASED_THROUGH and not ctx["update"]:
+                    problems.append("layout hash v%d has no baseline (a released version; --update-baselines records it)" % v)
+                else:
+                    bh[key] = cur
+                    recorded.append("layout hash v%d" % v)
             elif rec != cur:
-                if v <= RELEASED_THROUGH:
-                    problems.append("layout hash v%d CHANGED: %s -> %s (a released version must stay byte-identical)" % (v, rec, cur))
+                if v <= RELEASED_THROUGH and ctx["update"] and ctx["update_released"]:
+                    bh[key] = cur
+                    recorded.append("layout hash v%d (RELEASED) overwritten" % v)
+                elif v <= RELEASED_THROUGH:
+                    problems.append("layout hash v%d CHANGED: %s -> %s (a released version must stay byte-identical%s)" % (
+                        v, rec, cur, "; --update-baselines will not overwrite it without --update-released-baselines" if ctx["update"] else ""))
                 elif ctx["update"]:
                     bh[key] = cur
                     recorded.append("layout hash v%d updated" % v)
@@ -630,6 +714,9 @@ def stage_mapgen(st, ctx):
             if m["walkable"] <= 0:
                 problems.append("validatelevel %d: no walkable tiles parsed (output format changed?)" % lv)
                 continue
+            if not re.search("^" + DOORS_RE, o, re.M):  # its counts start at 0, which would read as "improved"
+                problems.append("validatelevel %d: no 'doorways to nowhere' line (output format changed?)" % lv)
+                continue
             for k, v in m.items():
                 tot[k] = tot.get(k, 0) + v
             key = "L%d" % lv
@@ -646,6 +733,8 @@ def stage_mapgen(st, ctx):
         m = parse_validate(o, 0)
         if c != 0:
             problems.append("validate exit %d" % c)
+        elif not re.search("^" + DOORS_RE, o, re.M):
+            problems.append("validate: no 'doorways to nowhere' line (output format changed?)")
         else:
             key = "spawn"
             if key not in bv:
@@ -1078,7 +1167,7 @@ def stage_harness(st, ctx):
     else:
         args += ["--groups", "all", "--rerun-failed", "1"]
     env = dict(os.environ, VINTAGE_STORY=vs_dir(), PYTHONIOENCODING="utf-8")
-    p = subprocess.Popen(args, cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    p = subprocess.Popen(args, cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **PRIORITY)
     lines, timed_out = [], False
     ctx["child"] = p
     try:
@@ -1147,12 +1236,31 @@ def stage_harness(st, ctx):
 # ---- zip
 
 def stage_zip(st, ctx):
+    """The zip of this version may be one not yet uploaded: it is set aside, and put back unless the new one passes."""
+    zp = os.path.join(REPO, "bin", "backroomsss_%s.zip" % csproj_version())
+    bak = zp + ".bak"
+    if os.path.exists(zp):
+        os.replace(zp, bak)
+    status = FAIL
+    try:
+        status, reason = _release_zip(st)
+        return status, reason
+    finally:
+        if os.path.exists(bak):
+            if status == PASS:
+                os.remove(bak)
+            else:
+                if os.path.exists(zp):
+                    os.replace(zp, zp + ".failed")
+                    st.note("the zip that failed: " + zp + ".failed")
+                os.replace(bak, zp)
+                st.note("the previous zip is back at " + zp)
+
+
+def _release_zip(st):
     rel = os.path.join(REPO, "bin", "Release")
     if os.path.isdir(rel):
         shutil.rmtree(rel, ignore_errors=True)
-    old = os.path.join(REPO, "bin", "backroomsss_%s.zip" % csproj_version())
-    if os.path.exists(old):
-        os.remove(old)
     code, out = run([bash(), "tools/locked.sh", "release", TAG], timeout=1800)
     for l in out.strip().splitlines()[-4:]:
         st.note(l[:220])
@@ -1203,10 +1311,26 @@ def fmt(secs):
     return "%dm%02ds" % (secs // 60, secs % 60)
 
 
-def report(stages, total, stamp, args):
+USES_BUILD = ("boot", "scorecard", "oldworld", "harness")
+
+
+def headline(stages, chosen):
+    """PASS or FAIL, and what that does not cover: chosen stages that did not run, and a build left from an earlier run."""
     fails = [s for s in stages if s.status == FAIL]
-    head = "# Gate report %s\n\nResult: **%s** in %s. Branch %s, commit %s. Flags: %s\n\n" % (
-        stamp, "FAIL (%d)" % len(fails) if fails else "PASS", fmt(total),
+    result = "FAIL (%d)" % len(fails) if fails else "PASS"
+    out = "**%s**" % result
+    missed = ["%s (%s)" % (s.name, s.reason) for s in stages if s.name in chosen and s.status == SKIP]
+    if missed:
+        out += ", NOT RUN: " + "; ".join(missed)
+    stale = [s.name for s in stages if s.name in USES_BUILD and s.name in chosen and s.status != SKIP]
+    if stale and "build" not in chosen:
+        out += ", STALE BUILD: %s used whatever was built last (the build stage did not run)" % ", ".join(stale)
+    return out
+
+
+def report(stages, total, stamp, args, chosen):
+    head = "# Gate report %s\n\nResult: %s in %s. Branch %s, commit %s. Flags: %s\n\n" % (
+        stamp, headline(stages, chosen), fmt(total),
         run(["git", "rev-parse", "--abbrev-ref", "HEAD"], timeout=60)[1].strip(), run(["git", "rev-parse", "--short", "HEAD"], timeout=60)[1].strip(),
         " ".join(args) or "(none)")
     rows = ["| Stage | Result | Time | Reason |", "|---|---|---|---|"]
@@ -1229,6 +1353,8 @@ def main():
     ap.add_argument("--fast", action="store_true", help="generators, lang, build, boot and the harness smoke only")
     ap.add_argument("--port-base", type=int, default=42801, help="first port (boot uses base, the harness base+1, the old world base+2, the scorecard base+10)")
     ap.add_argument("--update-baselines", action="store_true", help="record the current version's hash and counts as the new baselines")
+    ap.add_argument("--update-released-baselines", action="store_true",
+                    help="with --update-baselines: also overwrite a released version's differing hash (players' worlds depend on it)")
     ap.add_argument("--harness-timeout", type=int, default=7200, help="seconds")
     a = ap.parse_args()
     pick = lambda s: [x.strip() for x in s.split(",") if x.strip()] if s else []
@@ -1249,8 +1375,10 @@ def main():
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     os.makedirs(WORK, exist_ok=True)
-    ctx = {"stamp": stamp, "work": tempfile.mkdtemp(prefix=stamp + "-", dir=WORK), "port": a.port_base, "baselines": load_json(BASELINES, {}),
-           "update": a.update_baselines, "smoke_only": a.fast, "harness_timeout": a.harness_timeout}
+    baselines, baselines_error = load_baselines(BASELINES)
+    ctx = {"stamp": stamp, "work": tempfile.mkdtemp(prefix=stamp + "-", dir=WORK), "port": a.port_base, "baselines": baselines,
+           "baselines_error": baselines_error, "update": a.update_baselines, "update_released": a.update_released_baselines,
+           "smoke_only": a.fast, "harness_timeout": a.harness_timeout}
     stages = [Stage(s) for s in STAGES if s in chosen or True]
     by = {s.name: s for s in stages}
     for s in stages:
@@ -1278,7 +1406,7 @@ def main():
         if child and child.poll() is None:
             kill_tree(child.pid)
         total = time.time() - t_all
-        text = report([by[n] for n in STAGES], total, stamp, sys.argv[1:])
+        text = report([by[n] for n in STAGES], total, stamp, sys.argv[1:], chosen)
         out = os.path.join(REPO, "review", "gate")
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, stamp + ".md"), "w", encoding="utf-8", newline="\n") as f:

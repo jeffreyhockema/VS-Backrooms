@@ -17,3 +17,6 @@ __pycache__/
 /review/
 tools/shotbot/out/
 tools/shotbot/harness/
+
+# This machine's own gate settings (paths)
+tools/gate.config.json

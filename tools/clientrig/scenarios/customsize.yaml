@@ -1,0 +1,48 @@
+description: "A world with a World width and length of its own (0.800.0-pre.2): the level name on screen, worldgen and the spawn agree on Level 0. Then Level 7's deep lights: a sunken room's lamp lights the room and the water at its hatch, and Level 36's status line comes and goes."
+world:
+  worldWidth: "512000"
+  worldLength: "512000"
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud on
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms column
+  - expect_chat: "Level 0"
+  - shot: size-spawn-hud
+  - expect_shot: size-spawn-hud
+  - cmd: /backrooms goto 7 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: wait 2000
+  - shot: size-l7-arrive
+  - cmd: /backrooms feature sunkenroom timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: wait 4000
+  - shot: size-l7-sunken-1
+  - expect_shot: size-l7-sunken-1
+  - bot: look 90 0
+  - bot: wait 1500
+  - shot: size-l7-sunken-2
+  - bot: look 180 0
+  - bot: wait 1500
+  - shot: size-l7-sunken-3
+  - cmd: /backrooms column
+  - cmd: /backrooms goto 36 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: wait 3000
+  - cmd: /backrooms l36 count 80
+  - cmd: /backrooms l36 front
+  - bot: wait 3500
+  - shot: size-l36-line
+  - cmd: /backrooms goto 0 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: wait 5000
+  - shot: size-l0-line-gone
+  - expect_no_log: Unhandled exception

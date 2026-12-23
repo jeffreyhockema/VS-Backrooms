@@ -2233,6 +2233,29 @@ BAL_CASES = [("bal-l73-table", t_bal_l73_table), ("bal-coran", t_bal_coran), ("b
              ("arsenal-bridge", t_arsenal_bridge), ("arsenal-sim", t_arsenal_sim), ("arsenal-noise", t_arsenal_noise)]
 
 
+def t_trial_stays(c):
+    # The King's trial with the castle not alarmed: the dummy sits assessed Safe there, and what he raises must still hunt
+    c.reset()
+    c.srv.cmd("/backrooms entitylog on")
+    c.place(None, "castle")
+    time.sleep(2.5)    # (a director tick, so the Safe assessment is an old one)
+    m = c.srv.mark()
+    c.srv.cmd("/backrooms dummy trial hound")
+    r = c.srv.wait(lambda l: re.search(r"Trial: (\w+) #(\d+) for dummy", l) or ("No trial" in l and l), m, 20)
+    if not hasattr(r, "group"):
+        return False, "no trial started (%s)" % r
+    ident = r.group(2)
+    time.sleep(8)
+    logs = c.srv.since(m)
+    changes = [(k.group(3), k.group(4)) for k in (KIND_RE.search(l) for l in logs) if k and k.group(2) == ident]
+    hunting = [e.group(3) for e in (ENT_LINE_RE.search(l) for l in logs) if e and e.group(2) == ident and e.group(3).startswith("Hunt, ")]
+    ok = bool(hunting) and not any(to == "Leave" for _, to in changes)
+    return ok, "%s #%s: changes %s; last progress line: %s" % (r.group(1), ident, changes or "none", hunting[-1] if hunting else "no 'Hunt, ' line")
+
+
+TRIAL_CASES = [("trial-stays", t_trial_stays)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mods", required=True)
@@ -2283,7 +2306,7 @@ def main():
         only = (only - {"iso-hound"}) | {n for n, _ in ISO_HOUND_CASES}
     if only:
         # A mistyped name would otherwise boot the server (up to 15 minutes), run nothing and exit 0
-        known = {n for n, _ in CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES} | {"p1-no-errors", "dummies-smoke"}
+        known = {n for n, _ in CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES + TRIAL_CASES} | {"p1-no-errors", "dummies-smoke"}
         if only - known:
             sys.exit("unknown case(s): " + ", ".join(sorted(only - known)))
     started = time.time()
@@ -2297,7 +2320,7 @@ def main():
         time.sleep(5)
         c = Ctx(srv)
         p1_start = srv.mark()
-        for name, fn in CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES:
+        for name, fn in CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES + TRIAL_CASES:
             if only and name not in only:
                 continue
             t0 = time.time()
@@ -2321,7 +2344,7 @@ def main():
             results.append(("dummies-smoke", ok))
             print("%s dummies-smoke: %s" % ("PASS" if ok else "FAIL", ev), flush=True)
         if a.rerun_failed and not died:
-            fns = dict(CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES)
+            fns = dict(CASES + P1_CASES + P26_CASES + P7_CASES + ISO_CASES + ISO_HOUND_CASES + FLICKER_CASES + STEALER_CASES + FELT_CASES + NEEDS_CASES + PATH_CASES + WORLD_CASES + PROG_CASES + WALK_CASES + WAYS_CASES + PROPS_CASES + BAL_CASES + TRIAL_CASES)
             fns["dummies-smoke"] = smoke
             for i, (name, ok0) in enumerate(list(results)):
                 if ok0 not in (False, None) or not fns.get(name):

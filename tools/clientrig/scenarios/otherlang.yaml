@@ -1,0 +1,16 @@
+description: "A Spanish player on an English server (run with BACKROOMS_RIG_LANG=es-es): the lines the server sends come in the player's language."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud on
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 36 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: wait 3000
+  - cmd: /backrooms l36 front
+  - cmd: /backrooms l36 count 80
+  - bot: wait 3500
+  - expect_chat: "Abordando"
+  - shot: lang-l36
+  - expect_no_log: Unhandled exception

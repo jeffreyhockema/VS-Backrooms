@@ -105,6 +105,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("[shots] no contact sheet:", e)
     print(f"[shots] {len(pngs)} shots in {shots_dir}; sheet {os.path.join(out, 'sheet.jpg')}; rig exit {r.returncode if r else 'none'}")
+    if r is None or r.returncode != 0 or not pngs:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
