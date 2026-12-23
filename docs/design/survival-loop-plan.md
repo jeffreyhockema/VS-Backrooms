@@ -1,5 +1,7 @@
 # The survival loop: design and implementation plan
 
+Finished; historical.
+
 The Backrooms should be survived from a home, in expeditions. Today they are crossed: pick a direction, sprint, and the next level arrives on its own. This plan turns the mod's existing pieces (the rings, the threshold network, the menace director, salvage, Reality Stability, the traders) into a loop where hunger sends you out, what you find decides where you go next, and every trip starts and ends in Level 0.
 
 Everything here reuses a Vintage Story system where one exists. New code is listed per phase in section 9, with the files it touches. Numbers are starting points for the tuning pass, not conclusions.

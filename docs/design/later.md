@@ -25,3 +25,12 @@ layout version (new chunks only), so it is medium to large work; not now (the us
 
 Raised by MeGustaSkibidi: a pulled fire alarm's sprinklers wet the area for 25 seconds and put out fires, but do not
 water farmland. About 20 lines (moisten farmland within the spray's radius); a niche gain, left for later.
+
+## Suburbs porch houses without laundry or medicine cabinet
+
+From layout version 14, a single-storey porch house in the Suburbs has no washer and no medicine cabinet. In
+`PlanHouse` (`src/Worldgen/WorldLayout.Level9.cs`) a porch house has `v0 = 8` and `v1 = 17`, so `mid + 4` (`mid = v0 + 5`)
+is the outside back wall, and `Put` does nothing on a tile that is not floor. About 15 % of the Porch-plan town houses are
+affected. Fix, behind the next layout version (21): place both on a floor row the short plan has (for example
+`Math.Min(mid + 4, v1 - 1)` for the cabinet, and for the laundry a free tile that is neither the bath nor a doorway).
+Released layouts (up to 20) stay as they are.

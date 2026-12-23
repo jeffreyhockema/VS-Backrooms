@@ -1,5 +1,7 @@
 # Modern Arsenal compatibility (plan, 2026-11-23)
 
+Finished; historical.
+
 Goal: with Modern Arsenal (modid `modernarsenal`, our mod, repo `../VS Arsenal`) installed, rusted gun parts, guns and old
 rounds are a rare scavenging find in Backrooms worlds without skewing balance. Target: the hotfix after `fix/0704`
 (not in the build being gated). Without Modern Arsenal, nothing changes.
@@ -50,7 +52,7 @@ rounds are a rare scavenging find in Backrooms worlds without skewing balance. T
 ## Build outline
 
 Backrooms (branch off the released 0704 commit, own worktree):
-- `src/Compat/ArsenalBridge.cs`: listen for MA's handshake (version, loot config) and noise events via
+- `src/Entities/ArsenalBridge.cs`: listen for MA's handshake (version, loot config) and noise events via
   `api.Event` bus (no assembly reference); noise -> `MenaceSystem.MakeNoise(shooter, ..., loudness, "gunshot"/"blast")`.
 - `Rewards.cs`: arsenal roll per cache break (survival, d >= 0.4, not Level 15), tiered pools above; codes resolved with
   `Make` so absence is silent; a `/backrooms rig bal arsenal` sim to set the chances.

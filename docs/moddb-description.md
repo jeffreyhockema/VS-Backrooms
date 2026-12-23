@@ -1,6 +1,6 @@
 # Backrooms: Survival Story
 
-<!-- The text of the mod database page (https://mods.vintagestory.at/backrooms), version 0.701.3. moddb-description.html is the same text with the page's styling and images; keep both in sync. To publish, open the page editor's source view (the <> button) and replace everything with moddb-description.html; every style there is inline, and it has no HTML comments because the editor shows them as text.
+<!-- The text of the mod database page (https://mods.vintagestory.at/backrooms), version 0.800.0-pre.2. moddb-description.html is the same text with the page's styling and images; keep both in sync. To publish, open the page editor's source view (the <> button) and replace everything with moddb-description.html; every style there is inline, and it has no HTML comments because the editor shows them as text.
 
 Spoiler policy (2026-11-01): the page stays around 2,500 words. Full cards, and named places, only for the rings (Levels 0 to 11 and the Snackrooms), with no creature named in a card; every level beyond the rings is a number, its name and a few words, so a reader knows which lore was built; the roster lists only what lives in the rings, what each does and no counters; no creature drops, no one-way door list, no level-by-level materials list. The player guide has the rest. -->
 
@@ -18,19 +18,23 @@ At a glance: 31 levels, 100+ ways between levels, 35+ things that live here, 1 p
 
 ---
 
-## Recent updates: 0.701.3
+## Recent updates: 0.800.0-pre.2
 
+- **Search instead of smash.** Hold right-click on a cupboard, fridge, box or desk to take what is in it and leave it standing, drawn emptied; it then breaks for materials only.
+- **Captions.** With the Closed Captions mod, every sound has a caption that never names what made it.
+- **Fishing the sea.** A line in Level 7 catches the sea's own fish, and there are fish to see.
+- **Fairer and sturdier.** Kitty's bed no longer traps anyone, ore can always be mined in Level 8, and a damaged install mends itself.
+- **For builders.** Every creature has a spawn item in creative, tall and wide props are set down whole, and furniture turns to face you.
+- **Guns, if you bring them.** With Modern Arsenal installed, its guns turn up as rare rusted relics, and gunshots are heard.
 - **0.701.3, hunters come for the noise.** Nothing that hunts you appears on ground you have just walked or where you were just looking. Make a racket and what comes is put down further off and makes for where it heard you; go quiet and slip away, and it searches an empty place.
 - **Ways out, easier to find.** Wanderers' notes in Level 7 and Level 15 mark the nearest real way out; in new worlds Level 7's ways out glow faintly and Level 15 has twice as many.
 - **Saltpeter, in reach.** For blasting powder: the 9th Road's camps sell it, and in new worlds it crusts some of Level 8's dry caves.
-- **0.701.2 and 0.701.3, smaller things.** The Hub's carved doors remember who opened them, murky water boils clean in a cooking pot, spent fire salt works as flux, Giant Spiders come out for noise in Level 8, the newer levels' furniture comes away whole under a saw, and the bedroll is a person's length.
 - **0.701.0, nine new levels.** Level 73 (the Redlands), the Basement, Level 52 (School Halls), Level 31 (Roller Rink), Level 120 (Broken Servos), Level 15 (Futuristic Halls), Level 23 (the Petrified Garden), Level 14 (the Hospital) and Level 47 (the Adderwood), all beyond the rings, each with its own ways in and out, a handbook page, wanderers' notes, sounds and dangers. Worlds from earlier versions get them in the parts nobody has reached yet.
 - **Things on the walls work.** Fire alarms and sprinklers, steam valves, breakers that put the lights out, car alarms, radios and wind-up alarm clocks; and everything that works makes a noise that hunters follow.
 - **Real models and new clothes.** Nearly every item that was a flat sprite has a model now, and there are t-shirts, jeans, hoodies, work jackets, boots, a lab coat and a rare hazmat suit.
 - **Carpet is worth cutting.** Twine costs 18 fibres, and a crouched cut lifts a whole carpet square, for carpet armour (as good as a leather jerkin, and silent), a bedroll and a four-slot bag. Pleather is gone, and what you had of it is carpet now. Metal armour is loud.
 - **Food is under pressure.** A torn box sometimes gives a scrap, and in new worlds the food shelves and fridges of Levels 1 to 5 are picked over too; a store broken open with others nearby gives more. Sprinting tires you four times as fast.
 - **The late game, eased.** Hounds in Levels 8 and 9 come about half as often, one pack at a time. The way back from the Suburbs to the city works again, and in new worlds one Level 10 barn in five has the wall that is not quite there, and you can tell which.
-- **Smaller things.** Vanilla drinks fill the water bar, washers give borax, chalk comes in four colours, and iceboxes hold cheese.
 
 Every change, with the details, is in the [changelog](https://github.com/jeffreyhockema/VS-Backrooms/blob/main/CHANGELOG.md).
 
@@ -164,7 +168,7 @@ Elevators, stairwells, vents, pools, fountains, manholes, vending machines, post
 ## Getting started
 
 1. Install the mod as usual. On a server everyone needs the same build, and the mod says so in chat if a copy differs.
-2. Create a new world and pick the **Backrooms: Survival Story** playstyle. Other playstyles and existing worlds are untouched.
+2. Create a new world and pick the **Backrooms: Survival Story** playstyle. Other playstyles and existing worlds are untouched. Leave the World width and length at the default (1,024,000); a world smaller than 102,400 by 102,400 blocks cuts off the far levels.
 3. Read the folded note in your pocket, open the two boxes beside you, and press H for the handbook. The First Steps tutorial takes you to your first blade, your bag and your first torch.
 4. Walk, don't run. Most of what lives here hears running, and a Hound charges whoever runs from it.
 
@@ -183,7 +187,7 @@ World settings, under *Survival challenges* (level size under *World generation*
 ## Notes and credits
 
 - Built for Vintage Story 1.22.
-- Version 0.701.3 is a full, playable survival game, and still in active development: expect balance changes and refinements between versions.
+- Version 0.800.0-pre.2 is a full, playable survival game, and still in active development: expect balance changes and refinements between versions.
 - In English and Spanish; the Spanish translation is by NeoB (the newest levels' Spanish is machine-made for now, awaiting a native reader).
 - The levels are generated as you walk; the first chunks of a new region take a moment.
 - Lore follows the Backrooms Wikidot wiki first, the Fandom and Miraheze wikis second, with the original photo posted in 2019 and Kane Pixels' films for Level 0's look and feel.

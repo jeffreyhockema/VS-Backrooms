@@ -12,7 +12,7 @@ It is a complete survival game built on Vintage Story's own systems. Hunger, thi
 
 - **Thirty-one levels**: Levels 0 to 11, the Snackrooms, Level 37, Level 94, seven far places and nine more (the Basement and Levels 73, 52, 31, 120, 15, 23, 14 and 47), each built to follow the Backrooms lore. (Level 36, the Airport, is built but experimental: it is not reachable in play yet.)
 - **More than a hundred kinds of threshold** between them: elevators, stairwells, pits, pools, vents, windows, barn walls that aren't quite there. Every one always leads to the same place, so you can build a travel network from what you find.
-- **Scavenger survival**: salvage furniture, lights and the building itself, then follow Vintage Story's normal path of flint, fire, pottery, copper and bronze with materials found level by level.
+- **Scavenger survival**: search cupboards, fridges and boxes, or break furniture, lights and the building itself down to salvage, then follow Vintage Story's normal path of flint, fire, pottery, copper and bronze with materials found level by level.
 - **A climb by class**: each level has a class, from 0 to 5, and a placard by every gate into a higher one says what lies past it. From Level 3 on, what lives there outruns a sprint, so armour, fire and what you carry decide the climb.
 - **Home is where you last slept**: you wake in the last bed you slept in, or else in Level 0, so everything a base needs has to be brought back.
 - **Creatures with their own behaviour**, from Smilers and Hounds to the Mangled. They're heard and glimpsed far more than fought, and each one has a counter you can learn.
@@ -39,7 +39,7 @@ It is a complete survival game built on Vintage Story's own systems. Hunger, thi
 
 1. Requires **Vintage Story 1.22** or later.
 2. Download the mod from [its page on the Vintage Story mod database](https://mods.vintagestory.at/show/mod/73380), or build it yourself (see below). Put the zip in your `Mods` folder without unpacking it.
-3. Create a new world and pick the **Backrooms: Survival Story** playstyle. Under *Survival challenges* you can set **Backrooms entities** (Off, Very low, Low, Normal, High, Very high), **Backrooms scarcity** (Plentiful, Normal, Sparse, Scarce), **Backrooms map** (Seen areas, Seen areas with no waypoints, None), and **Thirst** and **Fatigue** (both on by default, so you need water and sleep). Under *World generation* there is also **Backrooms level size** (50% to 200%, how wide the rings of levels are).
+3. Create a new world and pick the **Backrooms: Survival Story** playstyle. Under *Survival challenges* you can set **Backrooms entities** (Off, Very low, Low, Normal, High, Very high), **Backrooms scarcity** (Plentiful, Normal, Sparse, Scarce), **Backrooms map** (Seen areas, Seen areas with no waypoints, None), and **Thirst** and **Fatigue** (both on by default, so you need water and sleep). Under *World generation* there is also **Backrooms level size** (50% to 200%, how wide the rings of levels are). Leave the World width and length at the default (1,024,000): the mod is made for it, every level has room from 102,400 by 102,400 blocks up, and in a smaller world the far levels cannot be reached.
 
 The mod only affects worlds created with its playstyle. Your other worlds are untouched.
 

@@ -1,5 +1,7 @@
 # Handbook audit for 0.610.0
 
+Finished; historical.
+
 Every claim changed in the in-game handbook (tools/gen_guide.py), docs/GUIDE.md and README.md, checked against the code. Pages not listed were checked and left as they were: Rest and Sleep, Food and Water (drink values, thirst and fatigue numbers, bed quality: src/Needs/NeedsMath.cs, assets/backrooms/itemtypes), Reality Stability, the corpse paragraph (src/Corpse/CorpseSystem.cs), the ward tiers and anchors (src/Reality/Wards.cs, WorldLayout.Reality.cs:97), the Neighborhood Watch, Beast, Mangled, Dullers' Almond Water ward (AiTaskMoth.cs:463), Hound counters, the entity-setting rates (MenaceSystem.cs:130), and the threshold list apart from the rows below (checked by a second reader against src/Thresholds).
 
 Known and left alone: the Spanish files lack several guide-* keys.

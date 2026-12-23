@@ -1,5 +1,7 @@
 # Mod page audit for 0.610.0
 
+Finished; historical.
+
 Audited 2026-10-26: `docs/moddb-description.md` and `.html` against CHANGELOG.md (0.610.0 section), README.md, docs/GUIDE.md, worldconfig.json and its lang file, `src/Entities/Roster.cs`, the progression, needs and traders design notes, and the testing plan. Version 0.610.0 and the "22 levels / 70+ ways / 25+ creatures" counts check out. Both files carry every change. `python tools/moddb_preview.py` ran and rendered the page (7 tiles).
 
 | Claim | Old | New | Source |

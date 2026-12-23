@@ -114,7 +114,7 @@
   </Target>
 
   <PropertyGroup>
-    <Version>0.800.0-pre.1</Version>
+    <Version>0.800.0-pre.2</Version>
   </PropertyGroup>
 
 </Project>

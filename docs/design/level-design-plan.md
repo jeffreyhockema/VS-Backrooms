@@ -1,5 +1,7 @@
 # Level layout redesign: review and implementation plan
 
+Finished; historical.
+
 The levels are built from the right materials and the right props, but most of them do not *read* as places. Level 0 is wall confetti; Level 6 is a one-block maze in the dark; Level 3 is a single 8-block lattice stamped to the horizon. This plan reviews every level's layout against the code, the renders and the Wikidot lore, names the one structural mistake that most of them share, and lays out the work to fix it, level by level, with numbers that can be measured before and after.
 
 Numbers are starting points for tuning. Renders before and after are in `docs/level-review/`.

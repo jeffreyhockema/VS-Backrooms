@@ -1,5 +1,7 @@
 # Wanderers who trade: who they are, what they say, what they deal in
 
+Finished; historical.
+
 The wanderers who trade used to be one vanilla trader with one trade list and vanilla's dialogue ("You just wake up?"). They now have the Backrooms' lore and the place they keep to. Each wanderer has a **site**, and the site sets three things: the trade list, a name from that site's list (only for wanderers put down from now on), and the site's lines in a dialogue written for the Backrooms. The lore behind all of it, with sources, is in [lore.md](lore.md).
 
 **Status (2026-10-25):** built on branch `pt/traders`. The trade lists, the site keys and the dialogue file were checked on a headless server, and the dialogue by `tools/gen_dialogue.py --check`. Nobody has seen the conversation in a client yet.

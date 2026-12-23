@@ -1,5 +1,7 @@
 # Graphics pass: bringing the mod's own art up to vanilla fidelity
 
+Finished; historical.
+
 Written 2026-10-13. Owner: the user. Planning and gate reviews: a Fable session. The work: Opus sessions, one per
 batch, following [prompts.md](prompts.md). Progress: [tracker.md](tracker.md).
 

@@ -1,5 +1,7 @@
 # Testing stack: less play-testing, same quality
 
+Finished; historical.
+
 Written 2026-10-25 from the user's note ("so many things need testing after our changes; how far can we push past
 human testing without degrading the output; I want to keep using my computer") and their answers the same evening.
 Branch `testing`, worktree `../VS Backrooms-testing`. Lives beside the harness docs in DEVELOPING.md.

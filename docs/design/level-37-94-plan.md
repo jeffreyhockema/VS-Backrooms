@@ -1,5 +1,7 @@
 # Levels 37 and 94: research, design and integration plan
 
+Finished; historical.
+
 Two new levels. **Level 37, "Sublimity" (the Poolrooms)** is an endless white-tiled water complex with no entities, where the danger is the dark and the depth. **Level 94, "Motion"** is a stop-motion diorama of round green hills, 1950s houses and a castle on a glass mountain. Its days are safe; its nights belong to the Animations.
 
 This is a design only; nothing is implemented yet. Section 9 lists the decisions for the user, each with a recommendation.
