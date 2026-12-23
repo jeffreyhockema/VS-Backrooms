@@ -20,12 +20,12 @@ wash and its drips and laps.
 """
 import json
 import os
-import shutil
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import emptied_owned  # noqa: E402
 import matlib as M  # noqa: E402
 import texlib  # noqa: E402
 
@@ -50,9 +50,9 @@ SILT = (66, 62, 48)
 
 
 def fresh(path):
-    if os.path.isdir(path):
-        shutil.rmtree(path)
-    os.makedirs(path)
+    """An empty folder, but for the emptied looks in it, which are gen_emptied_b.py's (tools/emptied_owned.py)."""
+    emptied_owned.clear(path)
+    os.makedirs(path, exist_ok=True)
 
 
 def save(img, name):

@@ -28,6 +28,7 @@ import sys
 from PIL import Image, ImageEnhance
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import emptied_owned  # noqa: E402
 import gen_stripped as gs  # noqa: E402
 
 ASSETS = gs.ASSETS
@@ -1226,6 +1227,8 @@ def gs_has_variants(job):
 
 
 def main():
+    # gen_run.py's clear-up keeps these by this list: one missing from it would be deleted
+    assert set(TEXTURES) == set(emptied_owned.TEXTURES), "tools/emptied_owned.py TEXTURES differs from this script's"
     for rel, fn in TEXTURES.items():
         gs.save_png(fn(), tuple((rel + ".png").split("/")))
     for job in JOBS:

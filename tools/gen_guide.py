@@ -208,7 +208,7 @@ A minute at zero ends in a blackout, from any cause (a dark pocket, a Reality Sh
 - Putting a [temporal gear](item-gear-temporal) in your left hand, a knife in your main hand and holding {rightmouse} will transfer stability from the gear to you, but consumes the gear and some of your health. Gears are very rare here.
 
 **Reality Shifts**
-About once every 30 in-game hours (an hour of play) the lights fail everywhere for 2 to 4 in-game hours. Everything beyond a few steps is lost in black, every place drains you while it lasts (even the safe ones), and what lives in the dark comes out, even into the heart of the Lobby. None comes in your first 30 hours. When the lights go: stop, light a torch or a candle, drink Almond Water if the gear runs low, and wait it out somewhere with a door. It ramps up and down over a few minutes, so you have a moment's warning.
+About once every 30 in-game hours (an hour of play) the lights fail everywhere for 2 to 4 in-game hours. Everything beyond a few steps is lost in black (not where the light is the sky's, as in the fields of Level 10), every place drains you while it lasts (even the safe ones), and what lives in the dark comes out, even into the heart of the Lobby. None comes in your first 30 hours. When the lights go: stop, light a torch or a candle, drink Almond Water if the gear runs low, and wait it out somewhere with a door. It ramps up and down over a few minutes, so you have a moment's warning.
 
 **Going without**
 Go without sleep long enough, or let your water run dry, and the place drains you wherever you stand, more the longer it goes on. [Rest and Sleep](backrooms-rest) and [Food and Water](backrooms-food) say what each costs.
@@ -1673,7 +1673,7 @@ BRIDGES["beehivekiln"] = """
 """
 
 BRIDGES["shipbuilding"] = """
-**In the Backrooms:** the only sea is Level 7's, under a concrete ceiling (in worlds made from 0.514.0 a high one, thirty-six blocks over the water; before, only a few blocks above it), and nobody has yet found whether a sailboat fits under it. The raft from a waterlogged crate is the Backrooms' boat. Logs and boards exist (the trees of Levels 9 to 11{{level:94}} and 94{{/level}}, a saw), and rope comes from crates and toolboxes.
+**In the Backrooms:** the only sea is Level 7's, under a concrete ceiling (in worlds made from 0.514.0 a high one, thirty-six blocks over the water; before, only a few blocks above it), and nobody has yet found whether a sailboat fits under it. The raft from a waterlogged crate is the Backrooms' boat. Logs and boards exist (the trees of Levels 9 to 11{{level:94}} and 94{{/level}}, a saw), and rope comes from crates and toolboxes. The raft will not move without an oar: a crude oar is 2 logs and 2 rope, and the posts under Level 7's jetties are oak logs.
 """
 
 BRIDGES["mountableanimals"] = """

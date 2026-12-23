@@ -120,33 +120,6 @@ def adder_strike():
     return 0.9 * whoosh / np.std(whoosh) * 0.12 + snap
 
 
-def adder_slither():
-    rng = np.random.default_rng(4740)
-    length = 4.0
-    n = int(length * RATE)
-    t = np.arange(n) / RATE
-    swish = band(rng.normal(size=n), 80, 700) + 0.6 * band(rng.normal(size=n), 700, 2200)
-    # Periodic in 4 s (the filters are circular too): a body dragging, the loudness rising and falling
-    am = 0.6 + 0.25 * np.sin(2 * np.pi * 3 * t / length + 1) + 0.15 * np.sin(2 * np.pi * 7 * t / length)
-    sig = swish * am
-    clicks = np.zeros(n)
-    for _ in range(int(length * 70)):
-        at = int(rng.integers(0, n))
-        w = int(rng.uniform(0.004, 0.02) * RATE)
-        k = np.arange(w) / RATE
-        lo, hi = rng.uniform(1200, 3000), rng.uniform(4000, 9000)
-        g = band(rng.normal(size=w + 64), lo, hi)[:w] * np.exp(-k * rng.uniform(200, 600))
-        g *= rng.uniform(0.15, 1.0) * (0.4 + 1.2 * am[at])
-        clicks[(np.arange(w) + at) % n] += g * 0.9
-    for _ in range(int(length * 6)):
-        at = int(rng.integers(0, n))
-        w = int(0.06 * RATE)
-        k = np.arange(w) / RATE
-        g = band(rng.normal(size=w + 64), 150, 1200)[:w] * np.exp(-k * 50) * rng.uniform(0.5, 1.2) * 0.6
-        clicks[(np.arange(w) + at) % n] += g
-    return sig / np.std(sig) * 0.5 + clicks / max(1e-9, np.std(clicks)) * 0.5
-
-
 def adder_swallow():
     rng = np.random.default_rng(4750)
     out = np.zeros(int(1.5 * RATE))
@@ -347,7 +320,6 @@ def main():
         write("creature", "adderhiss%d" % i, adder_hiss(i), 0.85)
     write("creature", "adderroar", adder_roar(), 0.85)
     write("creature", "adderstrike", adder_strike(), 0.9)
-    write("creature", "adderslither", adder_slither(), 0.7, fade=False)
     write("creature", "adderswallow", adder_swallow(), 0.85)
     for i in (1, 2, 3, 4):
         write("ambient", "crow%d" % i, bird_take(i, "crow"), 0.6)

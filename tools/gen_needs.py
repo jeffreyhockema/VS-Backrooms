@@ -112,7 +112,6 @@ LANG = {
     "iteminfo-stability": "Stability: {0}%",
     "drink-clean": "Cool and clean. You feel better.",
     "drink-tainted": "It tastes of old pipes and dust.",
-    "drink-sick": "Your stomach turns.",
     "drink-salt": "It's brine. Your throat burns.",
     "drink-scald": "The water is scalding!",
     "dispenser-restocks-slowly": "Sold out. It restocks once a fortnight.",

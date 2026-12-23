@@ -165,14 +165,17 @@ class LangIndex:
                 self.prefix[k[:-1]] = v
             else:
                 self.regex.append((re.compile("^" + re.escape(k).replace(r"\*", "(.*)") + "$"), v))
+        # For match(): which lengths prefixes come in, and each one's place in the file (the first that fits wins)
+        self.lengths = sorted({len(p) for p in self.prefix})
+        self.order = {p: n for n, p in enumerate(self.prefix)}
 
     def match(self, key):
         """The text the game would show for `key` (GetMatching), or None."""
         if key in self.exact:
             return self.exact[key]
-        for p, v in self.prefix.items():
-            if key.startswith(p):
-                return v
+        fits = [key[:n] for n in self.lengths if n <= len(key) and key[:n] in self.prefix]
+        if fits:
+            return self.prefix[min(fits, key=self.order.__getitem__)]
         for rx, v in self.regex:
             if rx.match(key):
                 return v

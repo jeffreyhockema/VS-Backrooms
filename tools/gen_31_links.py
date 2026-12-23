@@ -261,7 +261,7 @@ def merge_lang():
         m = re.match(r'^\t"([^"]+)"\s*:', l)
         if m:
             where[m.group(1)] = i
-    anchor = where["l31-skates-on"]
+    anchor = where["l31-card-have"]
     new = []
     for k, v in C.LANG.items():
         entry = "\t" + json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False)

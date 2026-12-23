@@ -552,7 +552,6 @@ def words():
         "l31-coach-stay-2": "The Coach sits down beside you. \"{0}. When did you last eat? When did you last talk to anyone who wasn't me? Go on, now. Find the door.\"",
         "l31-card-got": "The machine whirs and a green card drops into the tray.",
         "l31-card-have": "You already have a card. The machine's button does not press.",
-        "l31-skates-on": "The skates hum on the smooth floor.",
     })
 
 

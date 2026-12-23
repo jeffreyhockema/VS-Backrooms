@@ -504,16 +504,6 @@
 						"tags": "voice"
 					},
 					{
-						"match": "backrooms:sounds/ambient/fun/hostupset.ogg",
-						"captionKey": "backrooms:cc-an-upset-voice",
-						"tags": "voice"
-					},
-					{
-						"match": "backrooms:sounds/ambient/fun/hostweep.ogg",
-						"captionKey": "backrooms:cc-someone-weeping",
-						"tags": "voice"
-					},
-					{
 						"match": "backrooms:sounds/ambient/fun/partydistant.ogg",
 						"captionKey": "backrooms:cc-a-distant-party",
 						"tags": "ambience"
@@ -646,11 +636,6 @@
 						"match": "backrooms:sounds/creature/47/adderroar.ogg",
 						"captionKey": "backrooms:cc-a-deep-roar",
 						"tags": "danger,enemy"
-					},
-					{
-						"match": "backrooms:sounds/creature/47/adderslither.ogg",
-						"captionKey": "backrooms:cc-something-large-slithering",
-						"tags": "enemy"
 					},
 					{
 						"match": "backrooms:sounds/creature/47/adderstrike.ogg",

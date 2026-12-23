@@ -291,30 +291,6 @@ def hostbreath():
     write(AMB, "hostbreath", out, 0.4, fade=False)
 
 
-def hostweep():
-    rng = np.random.default_rng(1512)
-    n = int(3.0 * RATE)
-    out = np.zeros(n)
-    for k, at in enumerate((0.1, 0.9, 1.6)):
-        ln = 0.6
-        t = seconds(ln)
-        f0 = 120 * (1.2 - 0.3 * t / ln)
-        place(out, vowel(t, f0, ((400, 100, 1), (800, 120, 0.5)), 0.4, rng) * np.sin(np.pi * t / ln), at)
-    for k in range(5):  # drips
-        t = seconds(0.15)
-        f = 700 * (1 + 2 * np.minimum(t, 0.02) / 0.02)
-        place(out, 0.4 * np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 50), rng.uniform(0.3, 2.8))
-    write(AMB, "hostweep", reverb(out, decay=0.7), 0.45)
-
-
-def hostupset():
-    rng = np.random.default_rng(1513)
-    t = seconds(4.0)
-    f0 = 70 * (1 + 0.4 * np.sin(np.pi * t / 4.0)) * (1 + 0.03 * np.sin(2 * np.pi * 4 * t))
-    wail = vowel(t, f0, ((500, 140, 1), (850, 160, 0.7), (2400, 300, 0.2)), 0.3, rng) * np.sin(np.pi * t / 4.0) ** 0.7
-    write(AMB, "hostupset", reverb(wail, decay=0.9), 0.55)
-
-
 # ======================= Carnivorous Balloons
 
 def cballoon_sting():
@@ -414,8 +390,6 @@ def main():
     popper()
     singing()
     hostbreath()
-    hostweep()
-    hostupset()
     cballoon_sting()
     cballoon_gas()
     steps()

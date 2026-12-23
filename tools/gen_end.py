@@ -2565,8 +2565,6 @@ def lang():
         "enddistortion-through": "You fall forward into the wall, and through it.",
         "endfake-door": "The door opens onto somewhere real.",
         "endfake-shut": "The door is painted shut. It was never a door.",
-        "endjunkie-nojuice": "\"Got any juice? No? Then what are you doing here.\"",
-        "endjunkie-greet": "\"Oh, you have some. Sit down. Stay a while.\"",
         "waypoint-note-endexit": "A way out of The End (from a catalogue card)",
         "note-endexit-1": "The card is typed: EXIT, {0}, about {1} paces. Someone has underlined it twice.",
         "note-endexit-2": "A catalogue card, filed under E: \"Exit: see {0}, {1} paces.\"",

@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import detail_kit as K
+import emptied_owned
 from detail_kit import ASSETS, CLOTH, GLASS, LANG, METAL, ROTATE, SIDES, STONE, WOOD, T, bx, seed_of, turn, write_json
 from gen_deep import TRANSFORMS, drops, threshold
 import gen_detail
@@ -2340,10 +2341,10 @@ def lang():
 
 
 def clean():
-    """Removes what an earlier run of this script wrote (only this level's own folders), so renamed blocks leave nothing behind."""
-    import shutil
+    """Removes what an earlier run of this script wrote (only this level's own folders), so renamed blocks leave nothing behind.
+    The emptied looks in these folders are gen_emptied_c.py's and stay (tools/emptied_owned.py)."""
     for rel in (("shapes", "block", TAG), ("blocktypes", TAG), ("textures", "block", TAG)):
-        shutil.rmtree(os.path.join(ASSETS, *rel), ignore_errors=True)
+        emptied_owned.clear(os.path.join(ASSETS, *rel))
 
 
 def prune_lang():
@@ -2352,10 +2353,11 @@ def prune_lang():
     path = os.path.join(ASSETS, "lang", "en.json")
     with open(path, encoding="utf-8") as f:
         lines = f.read().split(NL)
+    theirs = emptied_owned.lang_keys()  # the emptied looks' names, merged in by gen_emptied_c.py
     keep = []
     for line in lines:
         m = re.match(r'^\t"(block-run-[^"]*|level-141|levelhint-141)":', line)
-        if m and m.group(1) not in LANG:
+        if m and m.group(1) not in LANG and m.group(1) not in theirs:
             continue
         keep.append(line)
     text = NL.join(keep)

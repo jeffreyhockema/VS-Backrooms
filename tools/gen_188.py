@@ -21,10 +21,10 @@ import json
 import math
 import os
 import re
-import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import emptied_owned  # noqa: E402
 from gen_188_kit import (  # noqa: E402
     ALL, ASSETS, CLOTH, COUNT, GLASS, GRASS, GRAVEL, LANG, METAL, PARTS, ROTATE, SIDES, STONE, WOOD, WRITTEN,
     block, bx, bxa, bxf, clip, cube, cube_block, cuboid, cyl, drops, facing_faces, merge_lang, mirror_x, reg,
@@ -915,11 +915,10 @@ def check(sounds_written):
 
 
 def clean():
-    """Empties Level 188's own block, shape and item folders (only those), so renamed codes leave nothing stale."""
+    """Empties Level 188's own block, shape and item folders (only those), so renamed codes leave nothing stale. The emptied
+    looks in them are gen_emptied_c.py's and stay (tools/emptied_owned.py)."""
     for sub in (("blocktypes", "188"), ("shapes", "block", "188"), ("itemtypes", "188")):
-        p = os.path.join(ASSETS, *sub)
-        if os.path.isdir(p):
-            shutil.rmtree(p)
+        emptied_owned.clear(os.path.join(ASSETS, *sub))
 
 
 def main():

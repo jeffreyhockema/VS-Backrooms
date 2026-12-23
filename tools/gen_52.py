@@ -27,6 +27,7 @@ import re
 import numpy as np
 from PIL import Image
 
+import emptied_owned
 import gen_52_tex as T
 import gen_52_r3 as R3
 import gen_52_r4 as R4
@@ -750,9 +751,11 @@ def expand(data):
 
 
 def remove_stale():
+    """Deletes what this run did not write, but for gen_emptied_c.py's emptied looks (tools/emptied_owned.py)."""
+    keep = emptied_owned.paths()
     for folder, ext, key in ((BLOCKS, ".json", "blocktypes"), (SHAPES, ".json", "shapes"), (TEX, ".png", "textures")):
         for name in sorted(os.listdir(folder)):
-            if name.endswith(ext) and name not in WRITTEN[key]:
+            if name.endswith(ext) and name not in WRITTEN[key] and not emptied_owned.owns(os.path.join(folder, name), keep):
                 os.remove(os.path.join(folder, name))
                 print("removed stale", os.path.relpath(os.path.join(folder, name), ROOT))
 
@@ -761,7 +764,10 @@ def check():
     problems = []
     defined = []
     refs = set()
+    theirs = emptied_owned.paths()  # not this generator's to check
     for name in sorted(os.listdir(BLOCKS)):
+        if emptied_owned.owns(os.path.join(BLOCKS, name), theirs):
+            continue
         with open(os.path.join(BLOCKS, name), encoding="utf-8") as f:
             data = json.loads(strip_comment(f.read()))
         defined += expand(data)
@@ -769,6 +775,8 @@ def check():
         for m in re.finditer(r'"(?:backrooms:)?block/52/([^"]+)"', text):
             refs.add(m.group(1))
     for name in sorted(os.listdir(SHAPES)):
+        if emptied_owned.owns(os.path.join(SHAPES, name), theirs):
+            continue
         with open(os.path.join(SHAPES, name), encoding="utf-8") as f:
             data = json.load(f)
         for k, v in data["textures"].items():
