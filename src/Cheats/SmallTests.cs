@@ -31,7 +31,7 @@ public partial class CheatSystem
             .BeginSubCommand("smalltest")
                 .WithDescription("Dev test: 'ore <level> [sites] [radius]' counts ore blocks (borax, saltpeter) round some spots of a level (the first try loads chunks); 'placed set|check [x z y]' pours water of different classes into barrels and set-down buckets and bowls and takes it out into bowls ('set' sets them down by a dummy, prints where and leaves two full for 'check', which after a restart reads their classes back); 'pour' pours water between a bucket, jug and bowls and fills one bowl of a stack of bowls, and checks which water class (stack attribute backrooms:waterclass) each ends up with; 'sip <liquid code> [sips] [container]' has the first straw dummy drink a liquid from a bowl through the game's drinking code and reports its hydration; 'rain <level> [sites] [days]' samples the game's rain amount on a level, with and without the no-rain patch; 'turn' counts the block types that turn to face whoever sets them down; 'roof <level> [sites] [radius]' counts the ore and rock in a level's roof and how much of each cannot be broken; 'kittyspawn' sets your spawn point where you stand (as Kitty's bed did before 0.707.3); 'fish [bait item code]' casts a bobber onto the nearest open water as your fishing pole would; 'fishcheck' says how it is doing and reels it in; 'widegallery' sets every wide prop and two-block bed down whole in rows north of you, as you would by hand; 'widelook <row>' stands you before a row of it; 'search set|check [x z y]' searches props as a straw dummy would (the fridge, a prop with no emptied block, a full inventory, breaking before and after) and leaves a searched dresser for 'check' to read back after a restart; 'fixes' checks what sawing a full or searched prop pays, a stripped prop set down, a popper gift searched, and drinking from a stack of filled bowls")
                 .WithArgs(parsers.Word("what"), parsers.OptionalWord("a"), parsers.OptionalInt("b", -1), parsers.OptionalInt("c", -1), parsers.OptionalWord("ignored"))
-                .HandleWith(OnSmallTest)
+                .HandleWith(DevCommands.Only(OnSmallTest))
             .EndSubCommand();
     }
 
@@ -667,7 +667,7 @@ public partial class CheatSystem
                 if (st.Collectible.Code.ToString() != "game:cloth-plain") loot++;
         Check("an unsearched dresser breaks into everything as before", loot > 0, $" ({loot} loot stacks in {rolls} breaks)");
 
-        // 3. A full inventory: what does not fit falls at the prop
+        // 3. A full inventory: what does not fit falls at the searcher's feet
         BlockPos fpos = at.AddCopy(3, 0, 0);
         int seen = 0;
         var fgiven = new List<ItemStack>();
@@ -675,13 +675,13 @@ public partial class CheatSystem
         {
             fgiven.Clear();
             ba.SetBlock(fridge.Id, fpos);
-            int items0 = sapi.World.GetEntitiesAround(Centre(fpos), 2, 2, e => e is EntityItem).Length;
+            int items0 = sapi.World.GetEntitiesAround(actor.Pos.XYZ, 1.2f, 2, e => e is EntityItem).Length;
             search.Search(fpos, actor, null, _ => false, fgiven);
-            int items1 = sapi.World.GetEntitiesAround(Centre(fpos), 2, 2, e => e is EntityItem).Length;
+            int items1 = sapi.World.GetEntitiesAround(actor.Pos.XYZ, 1.2f, 2, e => e is EntityItem).Length;
             seen = fgiven.Count > 0 ? items1 - items0 : 0;
             if (fgiven.Count > 0 && seen <= 0) break;
         }
-        Check("with no room, the loot drops at the prop", seen > 0 && fgiven.Count > 0, $" ({fgiven.Count} stacks found, {seen} item entities set down)");
+        Check("with no room, the loot drops at the searcher's feet", seen > 0 && fgiven.Count > 0, $" ({fgiven.Count} stacks found, {seen} item entities set down)");
         Check("the prop stays, emptied, all the same", ba.GetBlock(fpos).Id == ajar.Id);
 
         // 4. An unsearched fridge breaks as before: its food and its materials

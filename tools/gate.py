@@ -32,6 +32,8 @@ import threading
 import time
 import zipfile
 
+os.environ.setdefault("BACKROOMS_DEV", "1")  # (the servers started here answer the mod's test commands: src/Cheats/DevCommands.cs)
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGES = ["generators", "lang", "build", "boot", "mapgen", "scorecard", "oldworld", "harness", "zip"]
 FAST = ["generators", "lang", "build", "boot", "harness"]

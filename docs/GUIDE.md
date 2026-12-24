@@ -561,7 +561,7 @@ An endless sea under a concrete ceiling (12 °C, 6 °C below the surface). It ge
 - **Old jetties** run out from the ledges over the water and simply stop. Driftwood and buoys float in the shallows; kelp rises from the twilight zone.
 - **Things grow** where the water is shallow: seagrass, seaweed and wrack sway round the islands and ledges. Between the kelp of the twilight zone stands a dead reef, bleached coral and nothing else; the midnight zone and the abyss are bare. Shells and boulders lie on the island rims.
 - Saltwater and reef fish swim here, near the surface. Boats work as in vanilla, and so does fishing, except that a line in this sea gets a bite every ten seconds or so from the sea's own fish (on a bare hook the young fish, perch and reef fish; with worms or meat the big ones too), and a spot is fished out and recovers.
-- **A raft needs an oar.** The raft a waterlogged crate sometimes gives does not move without one. A crude oar is 2 logs and 2 rope, and the posts under the sea's jetties are oak logs (chop one with an axe).
+- **A raft needs an oar.** The raft a waterlogged crate sometimes gives does not move without one. Now and then a crate holds an oar too; a crude oar is 2 logs and 2 rope, and the posts under the sea's jetties are oak logs (chop one with an axe).
 
 ## Level 8: Cave Systems
 

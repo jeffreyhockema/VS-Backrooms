@@ -19,6 +19,8 @@ import tempfile
 import threading
 import time
 
+os.environ.setdefault("BACKROOMS_DEV", "1")  # (the servers started here answer the mod's test commands: src/Cheats/DevCommands.cs)
+
 LEVEL = "6"          # a dark level (no lamps)
 ENTITY = "hound"
 

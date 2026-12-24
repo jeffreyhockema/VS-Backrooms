@@ -43,6 +43,8 @@ import subprocess
 import sys
 import time
 
+os.environ.setdefault("BACKROOMS_DEV", "1")  # (the servers started here answer the mod's test commands: src/Cheats/DevCommands.cs)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 GAME = os.environ.get("VINTAGE_STORY", os.path.join(os.environ.get("APPDATA", ""), "Vintagestory"))

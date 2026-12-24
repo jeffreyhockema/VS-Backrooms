@@ -201,7 +201,8 @@ class Server:
         w = dict(world or {})
         wt, ps = w.pop("worldType", "backrooms"), w.pop("playStyle", "backrooms")
         extra = ", ".join("%s: '%s'" % kv for kv in w.items())
-        cfg = "{ Port: %d, WorldConfig: { Seed: '%s', WorldType: '%s', PlayStyle: '%s'%s } }" % (
+        # (ClientConnectionTimeout: on a busy machine the client takes longer to load than the 150 s after which the game drops it)
+        cfg = "{ Port: %d, ClientConnectionTimeout: 900, WorldConfig: { Seed: '%s', WorldType: '%s', PlayStyle: '%s'%s } }" % (
             port, seed, wt, ps, (", WorldConfiguration: { %s }" % extra) if extra else "")
         if os.environ.get("BACKROOMS_RIG_AUTOSAVE") != "1":
             # No autosave (BACKROOMS_RIG_AUTOSAVE=1 turns it back on): every autosave pauses the server for a moment and, when a

@@ -79,6 +79,14 @@
 		},
 		{
 			"type": "item",
+			"code": "game:oar-crude-aged",
+			"quantity": {
+				"avg": 0.12,
+				"var": 0
+			}
+		},
+		{
+			"type": "item",
 			"code": "game:fishingpole-simple-wood",
 			"quantity": {
 				"avg": 0.08,

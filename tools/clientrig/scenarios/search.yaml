@@ -1,76 +1,86 @@
-description: "Searching by hand (0.707.7): in Level 0 a fridge set down and held with right-click for 1.9 s (the real mouse button, ShotBot use) is searched: it turns into the fridge ajar. A 0.4 s click leaves a second fridge as it was. A dresser held the same way becomes the bare dresser. Level 188's wardrobe searched by its lower half goes bare top and bottom (the upper half, with nothing of its own to find, follows)."
+description: "Searching by hand, in Level 10's open field (Level 0 may put a wall in the way; searchgallery clears the grass ahead, which would take the click). A fridge held with right-click for 1.9 s (the real mouse button, ShotBot use) is searched and becomes the fridge ajar, and the hold going on past the search says nothing of there being nothing left. A 0.4 s click leaves a full fridge as it was and says to keep holding. The emptied fridge leaves right-click to what is in hand: a cobblestone goes down against it. A dresser becomes the bare dresser. Level 188's wardrobe searched by its lower half goes bare top and bottom."
 steps:
   - expect_no_startup_issues: ""
   - bot: closeguis
   - bot: hud on
   - cmd: /time set lunch
   - cmd: /backrooms director off
-  - cmd: /backrooms goto 0
-  - bot: wait 4000
+  - cmd: /backrooms goto 10 timeout=60
+  - bot: movewait
   - bot: ready 48
   - bot: daylight
+  - bot: cmd /giveblock game:cobblestone-granite 4 eXception386
   - bot: slot 8
   # A held right-click: searched
   - bot: look 0 0
   - bot: wait 600
+  - cmd: /backrooms searchgallery 0
+  - expect_chat: "gallery 0:"
   - cmd: /backrooms rig setdown fridge-north
   - expect_chat: rig-setdown placed
   - face: fridge-
   - bot: wait 600
   - shot: search-fridge-before
-  - bot: use 1900
-  - bot: wait 800
+  - bot: use 2300
+  - shot: search-fridge-after
   - expect_log: "searching: eXception386 let go after"
   - cmd: /backrooms rig face fridgeajar
   - expect_chat: rig-face fridgeajar
-  - shot: search-fridge-after
-  # A short click: nothing happens
-  - bot: look 180 0
-  - bot: wait 600
-  - cmd: /backrooms rig setdown fridge-north
-  - expect_chat: rig-setdown placed
+  # A click on the gallery's full fridge, further off: it stays full, and the screen says to keep holding
   - face: fridge-
   - bot: wait 600
   - bot: use 400
-  - bot: wait 1500
+  - bot: wait 200
+  - shot: search-click-hint
+  - bot: wait 1000
   - cmd: /backrooms rig face fridge-
   - expect_chat: rig-face fridge-
-  # A dresser (no door: its emptied look is drawn bare), somewhere fresh: the floor round the first spot is uneven
-  - cmd: /backrooms goto 0
-  - bot: wait 3000
-  - bot: ready 48
-  - bot: look 0 0
+  # The emptied fridge leaves right-click to what is in hand (hotbar 1: the starting note has slot 0)
+  - face: fridgeajar
+  - bot: slot 1
   - bot: wait 600
-  - cmd: /backrooms rig setdown dresser-north
-  - expect_chat: rig-setdown placed
-  - face: dresser-
-  - bot: wait 600
-  - bot: use 1900
+  - bot: use 200
   - bot: wait 800
-  - cmd: /backrooms rig face dresserbare
-  - expect_chat: rig-face dresserbare
-  - shot: search-dresser-after
-  # Level 188's wardrobe: its lower half is searched, and the upper half (nothing of its own to find) goes bare with it
-  # (in Level 10's open field: two blocks of clear height in Level 0 are often a wall's)
+  - cmd: /backrooms rig face cobblestone
+  - expect_chat: rig-face cobblestone
+  - shot: search-place-against
+  - bot: slot 8
+  # A dresser (no door: its emptied look is drawn bare). A fresh spot in the field each time, and no "face", which steps the
+  # player about: on this uneven ground that ended with the crosshair on the grass
   - cmd: /backrooms goto 10 timeout=60
   - bot: movewait
-  - bot: ready 48
-  - bot: daylight
   - bot: look 0 0
   - bot: wait 600
-  # (the gallery's fridges clear the grass ahead, which would take the click; they stand off to the sides)
+  - cmd: /backrooms searchgallery 0
+  - expect_chat: "gallery 0:"
+  - cmd: /backrooms rig setdown dresser-north
+  - expect_chat: "rig-setdown placed"
+  - bot: look 0 -25
+  - bot: wait 600
+  - bot: use 2300
+  - bot: wait 800
+  - shot: search-dresser-after
+  - expect_log: "began on backrooms:dresser-"
+  - cmd: /backrooms rig face dresserbare
+  - expect_chat: rig-face dresserbare
+  # Level 188's wardrobe: its lower half is searched, and the upper half (nothing of its own to find) goes bare with it
+  - cmd: /backrooms goto 10 timeout=60
+  - bot: movewait
+  - bot: look 0 0
+  - bot: wait 600
   - cmd: /backrooms searchgallery 0
   - expect_chat: "gallery 0:"
   - cmd: /backrooms rig setdown l188-wardrobe-lower-north
   - expect_chat: "over it backrooms:l188-wardrobe-upper-"
-  - face: l188-wardrobe-lower
+  - bot: look 0 -25
   - bot: wait 600
-  - bot: use 1900
+  - bot: use 2300
   - bot: wait 800
+  - shot: search-wardrobe-after
+  - expect_log: "began on backrooms:l188-wardrobe-"
   - cmd: /backrooms rig face l188-wardrobebare-upper
   - expect_chat: rig-face l188-wardrobebare-upper
   - cmd: /backrooms rig face l188-wardrobebare-lower
   - expect_chat: rig-face l188-wardrobebare-lower
-  - shot: search-wardrobe-after
   - expect_no_log: "Exception while"
   - expect_no_log: Unhandled exception

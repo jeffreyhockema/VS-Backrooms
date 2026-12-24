@@ -735,7 +735,7 @@ def level7():
     prop("wreckcrate", "Waterlogged Crate", wreck_crate(),  # (B10)
          box=(0.06, 0, 0.06, 0.94, 0.82, 0.94), oriented=False, sounds=WOOD,
          extra={"drops": drops(("game:plank-aged", 2, 1), ("game:rope", 0.6, 0.4), ("game:metalnailsandstrips-iron", 0.5, 0.4),
-                                ("game:boat-raft-aged", 0.06, 0), ("game:fishingpole-simple-wood", 0.08, 0), ("cannedbeans", 0.5, 0.5))})
+                                ("game:boat-raft-aged", 0.06, 0), ("game:oar-crude-aged", 0.12, 0), ("game:fishingpole-simple-wood", 0.08, 0), ("cannedbeans", 0.5, 0.5))})
     # Layout version 9: the chest in a sunken room on the seabed (WorldLayout.AddSunkenRoom), its loot better the deeper
     # it lies. The twilight zone's is a sailor's sea chest of what the drowned carried; the midnight zone's a riveted
     # strongbox of the kind expeditions sealed their best in (metal, the good tools, temporal gears)
