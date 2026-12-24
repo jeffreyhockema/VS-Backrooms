@@ -1,0 +1,35 @@
+description: "Level 7's deepest sunken rooms (run with --seed 12345, on an older build and on this one to compare): the lamp of a room more than 37 blocks down lights the room (0.800.0-pre.2; before, it was dark). The chat says how deep each room is."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud off
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 7 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: tp 508473.5 225 506168.5
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms feature sunkenroom timeout=60
+  - bot: wait 5000
+  - bot: ready 48
+  - bot: look 45 -25
+  - bot: wait 1500
+  - shot: deep-1-roof
+  - bot: look 90 0
+  - bot: wait 1500
+  - shot: deep-1-wall
+  - bot: tp 508900.5 225 506168.5
+  - bot: wait 3000
+  - bot: ready 48
+  - cmd: /backrooms feature sunkenroom timeout=60
+  - bot: wait 5000
+  - bot: ready 48
+  - bot: look 45 -25
+  - bot: wait 1500
+  - shot: deep-2-roof
+  - bot: look 90 0
+  - bot: wait 1500
+  - shot: deep-2-wall
+  - expect_no_log: Unhandled exception

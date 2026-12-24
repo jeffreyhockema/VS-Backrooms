@@ -13,4 +13,14 @@ steps:
   - bot: wait 3500
   - expect_chat: "Abordando"
   - shot: lang-l36
+  # A note read: its banner and map mark (the search for somewhere to mark runs in the background)
+  - cmd: /backrooms goto 0 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - cmd: /backrooms note read door
+  - bot: wait 1200
+  - shot: lang-note-banner
+  - bot: wait 5000
+  - cmd: /waypoint list
+  - expect_chat: "(una nota)"
   - expect_no_log: Unhandled exception
