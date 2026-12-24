@@ -171,7 +171,7 @@ The gear on the HUD shows how firmly this place has hold of you. It is Vintage S
   - Bad places: Level 0's blackout zones and above all its Red Rooms, Level 2, Level 3 (worst in its flooded tunnels), the hotel corridors and above all the boiler halls, Level ! outside the Safe Zone, all of Level Fun (and its Party Fever lowers your cap), The End away from its middle and after two hours there, Kitty's House after 18 hours, Level 3999's failing neon and its Neon Blackout (3999.1), Level 188's corridors, courtyard and roof (most of all near a beckoning window).
 - **Almond Water** restores some stability when you drink it (Blue and Green too; see Water above).
 - **Going without** sleep or water drains it too: see Water and Rest above. Exhaustion and an empty water bar drain you wherever you stand.
-- **Reality Shifts:** about once every 30 in-game hours the lights fail for a few hours. Everything beyond a few steps is lost in black, except where the light is the sky's (Levels 10, 94, 52, 73 and 47); stability drains everywhere. A minute at zero in one is a blackout (see Classes and placards).
+- **Reality Shifts:** about once every 30 in-game hours the lights fail for a few hours. Everything beyond a few steps is lost in black, except where the light is the sky's (Levels 10, 94, 52, 73 and 47, and Level 11's streets, not its subway); stability drains everywhere. A minute at zero in one is a blackout (see Classes and placards).
 
 ### Classes and placards
 

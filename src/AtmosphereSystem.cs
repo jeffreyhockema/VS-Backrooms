@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Linq;
 using Backrooms.Reality;
 using Backrooms.Worldgen;
@@ -146,9 +147,10 @@ public partial class AtmosphereSystem : ModSystem
     /// Level 7 from layout version 9, under its high ceiling: the lore's "dim natural light" from nowhere, the same at every
     /// hour (the light comes in through the ceiling and the world is held at half its brightness), and a thin grey-blue sea
     /// haze over the water that takes the far distance, the mist lying on the surface. The sky sphere (L10Sky) takes the
-    /// band of sky that would otherwise show between the sea and the ceiling past the view distance.
+    /// band of sky that would otherwise show between the sea and the ceiling past the view distance. No clouds: the
+    /// game's layer lies about as high as the ceiling, and by day it showed below it as pale, sliding patches.
     /// </summary>
-    private static readonly Atmosphere HighSea = new(0.011f, 0.19f, 0.23f, 0.27f, -0.25f, scene: 0.5f, fogMin: 0.06f);
+    private static readonly Atmosphere HighSea = new(0.011f, 0.19f, 0.23f, 0.27f, -0.25f, scene: 0.5f, clouds: 0f, cloudBrightness: 0f, fogMin: 0.06f);
 
     /// <summary>Level 37.1, the Sanguine Reservoir: close, dark and red.</summary>
     private static readonly Atmosphere Reservoir = new(0.03f, 0.18f, 0.02f, 0.03f, 0f);
@@ -298,6 +300,7 @@ public partial class AtmosphereSystem : ModSystem
         capi.Ambient.CurrentModifiers[ModifierKey] = fog;
 
         tickListener = capi.Event.RegisterGameTickListener(OnTick, 50);
+        L7LightStart();
     }
 
     public override void Dispose()
@@ -306,6 +309,7 @@ public partial class AtmosphereSystem : ModSystem
         {
             if (tickListener != 0) capi.Event.UnregisterGameTickListener(tickListener);
             if (fog != null) capi.Ambient.CurrentModifiers.Remove(ModifierKey);
+            L7LightStop();
         }
         // Every loop the levels may have running, so none is left playing after the world closes
         foreach (ILoadedSound sound in new[]
@@ -421,7 +425,7 @@ public partial class AtmosphereSystem : ModSystem
         flicker += (flickerTarget - flicker) * Math.Min(1f, dt * (flickerTarget > flicker ? 6f : 1.5f));
         if (flicker < 0.01f) flicker = 0f;
         // (The shift's blackout only where the lights are what lights the place: RealityShift.LightsFailIn)
-        float shift = Math.Max(Reality.RealityShift.LightsFailIn(level) ? (float)(reality?.ShiftStrength ?? 0) : 0f, flicker);
+        float shift = Math.Max(Reality.RealityShift.LightsFailIn(level, pos.Y < geometry.CityFloorY - 1) ? (float)(reality?.ShiftStrength ?? 0) : 0f, flicker);
         // (A shift already under way when the player joins makes no sound)
         if (!shiftSeen) { shiftWasActive = shift > 0; shiftSeen = true; }
         if (shift > 0 && !shiftWasActive)
@@ -552,6 +556,7 @@ public partial class AtmosphereSystem : ModSystem
         fog.CloudBrightness.Weight = cloudWeight;
         // (Level 7 too: its ceiling ends at the view distance, and the sky past it would show as a bright band on the horizon)
         L10Sky(k, level is 10 or 7);
+        onHighSea = level == 7 && layout.Version >= 9;
 
         fog.FlatFogDensity.Value += (groundFog - fog.FlatFogDensity.Value) * Math.Max(k, Math.Min(1f, dt * 2f));
         // Flat fog height is relative to sea level, which the server sets to the floor; compute it absolutely anyway
@@ -670,17 +675,51 @@ public partial class AtmosphereSystem : ModSystem
         bool first = lastLevelKey < 0;
         lastLevelKey = key;
         double now = capi.World.ElapsedMilliseconds / 1000.0;
+        CutTitleShort();
         if (titleShownAt.TryGetValue(key, out double shown) && now - shown < TitleCooldownSeconds) return;
         titleShownAt[key] = now;
         // On joining, wait a moment so the title is not lost behind the loading screen
         capi.Event.RegisterCallback(_ =>
         {
+            // (Somewhere else already, as when crossing a doorway between two places: this one is not announced, nor counted as it)
+            if (lastLevelKey != key)
+            {
+                if (titleShownAt.TryGetValue(key, out double at) && at == now) titleShownAt.Remove(key);
+                return;
+            }
             string name = key == RedRoomsKey ? "redrooms" : key.ToString();
             string text = Lang.Get("backrooms:level-" + name);
             string hintKey = "backrooms:levelhint-" + name;
             if (Lang.HasTranslation(hintKey)) text += "\n" + Lang.Get(hintKey);
             capi.TriggerIngameDiscovery(this, "backrooms-level", text);
+            titleFromMs = capi.InWorldEllapsedMilliseconds;
         }, first ? 3000 : 400);
+    }
+
+    /// <summary>When the last title was put up (in-world milliseconds), or -1 when it has been taken down.</summary>
+    private long titleFromMs = -1;
+
+    /// <summary>How long the game shows a title, and how long before its end it is on its way out.</summary>
+    private const int TitleMs = 6000, TitleFadeMs = 300;
+
+    /// <summary>
+    /// Fades out the title of the place just left. The game shows every title for its six seconds, one after another, so
+    /// whoever left a place at once read its name in the next one, and that one's own name only after it (a player's
+    /// report). There is no call for this: the title's clock is moved on, and if a later game keeps it elsewhere the title
+    /// just runs its time as before.
+    /// </summary>
+    private void CutTitleShort()
+    {
+        long now = capi.InWorldEllapsedMilliseconds;
+        if (titleFromMs < 0 || now - titleFromMs > TitleMs - TitleFadeMs) return;
+        titleFromMs = -1;
+        foreach (GuiDialog gui in capi.Gui.LoadedGuis)
+        {
+            if (gui.GetType().Name != "HudIngameDiscovery") continue;
+            FieldInfo since = gui.GetType().GetField("textActiveMs", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (since?.GetValue(gui) is long at && at > 0) since.SetValue(gui, Math.Min(at, now - (TitleMs - TitleFadeMs)));
+            return;
+        }
     }
 
     /// <summary>

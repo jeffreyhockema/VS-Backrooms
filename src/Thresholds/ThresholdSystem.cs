@@ -49,6 +49,8 @@ public partial class ThresholdSystem : ModSystem
     internal const string SaveKey = "backrooms-thresholds";
     private const string Channel = "backrooms-thresholds";
     private const int CooldownMs = 4000;
+    /// <summary>How long after landing somewhere a window can be climbed through (see <see cref="IsWindow"/>).</summary>
+    private const int WindowHoldMs = 500;
 
     /// <summary>
     /// Player attribute: until when (world milliseconds) a fall cannot kill them. It is set while they drop through a
@@ -92,7 +94,9 @@ public partial class ThresholdSystem : ModSystem
     private readonly Dictionary<string, long> deadDropUntilMs = new();
 
     // Where each player was at the last tick, to notice them walking through a gate into another level
-    private readonly Dictionary<string, (int Level, double X, double Z)> lastSpot = new();
+    private readonly Dictionary<string, (int Level, double X, double Y, double Z)> lastSpot = new();
+    // When each player was last put down somewhere (ElapsedMilliseconds)
+    private readonly Dictionary<string, long> landedMs = new();
 
     public override void Start(ICoreAPI api)
     {
@@ -153,6 +157,7 @@ public partial class ThresholdSystem : ModSystem
                 offStairsFirst.Remove(player.PlayerUID);
                 deadDropUntilMs.Remove(player.PlayerUID);
                 lastSpot.Remove(player.PlayerUID);
+                landedMs.Remove(player.PlayerUID);
             };
         });
     }
@@ -319,13 +324,28 @@ public partial class ThresholdSystem : ModSystem
 
             int mx = WorldLayout.MacroOf(x), mz = WorldLayout.MacroOf(z);
             int level = layout.LevelAt(mx, mz);
-            bool justJoined = !lastSpot.ContainsKey(player.PlayerUID); // (before NoticeGate writes it down)
+            bool justJoined = !lastSpot.TryGetValue(player.PlayerUID, out var before); // (before NoticeGate writes it down)
             NoticeGate(player, level, pos, busy);
             if (level is 2 or 3 or 8) continue;
 
             // (The layout's own cell cache serves this: it is the same cell, built once for everyone)
             Tile tile = layout.TileAt(x, z);
             double rel = pos.Y - geometry.FloorFor(level);
+
+            // A window climbed through (Level 188's, and those into it) is not held up by the cooldown either: the sill is a
+            // block up, so nobody is carried back over it by the step they arrived with, and there is only a sealed room
+            // behind the glass for someone who turned round at once and was let through. The sill is a block deep, which a
+            // runner can cross between two ticks: the way walked since the last one is looked over for it
+            bool window = IsWindow(tile);
+            if (!window && !justJoined && before.Level == level && WindowBetween(before.X, before.Z, pos.X, pos.Z) is { } sill)
+            {
+                window = true;
+                (x, z) = sill;
+                tile = layout.TileAt(x, z);
+                rel = Math.Max(pos.Y, before.Y) - geometry.FloorFor(level);
+            }
+            bool climbing = window && !player.Entity.Teleporting
+                && (!landedMs.TryGetValue(player.PlayerUID, out long landed) || sapi.World.ElapsedMilliseconds - landed >= WindowHoldMs);
 
             // Dropping into a hole in the floor: whatever comes of it, the fall will not kill (see FallGraceKey). And a
             // drop is never held up by the cooldown after a trip, which is there so nobody bounces straight back through
@@ -342,10 +362,10 @@ public partial class ThresholdSystem : ModSystem
                 offStairsFirst.Remove(player.PlayerUID);
                 stepOff = false;
             }
-            if (busy && !dropping || stepOff) continue;
+            if (busy && !dropping && !climbing || stepOff) continue;
 
             if (level is 0 or 11) PreloadNearbyDrop(player, x, z, rel);
-            if (dropping && deadDropUntilMs.TryGetValue(player.PlayerUID, out long until) && sapi.World.ElapsedMilliseconds < until) continue;
+            if ((dropping || climbing) && deadDropUntilMs.TryGetValue(player.PlayerUID, out long until) && sapi.World.ElapsedMilliseconds < until) continue;
 
             Passage passage = network.Walked(x, z, tile, rel);
             if (passage == null) continue;
@@ -359,8 +379,8 @@ public partial class ThresholdSystem : ModSystem
                 && L36MayPass(player, passage) && L15MayPass(player, passage) && L23MayPass(player, passage)
                 && L14MayPass(player, passage) && L47MayPass(player, passage))) continue;
             Link? destination = network.Take(passage, passage.TwoWay ? network.HomeFor(passage) : null);
-            if (destination == null && dropping) deadDropUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 6000;
-            Go(player, passage, destination, dropping ? "fall" : "walk");
+            bool went = Go(player, passage, destination, dropping ? "fall" : "walk");
+            if (!went && (dropping || climbing)) deadDropUntilMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds + 6000;
         }
     }
 
@@ -371,6 +391,29 @@ public partial class ThresholdSystem : ModSystem
         int level = layout.LevelAt(WorldLayout.MacroOf(x), WorldLayout.MacroOf(z));
         if (level is 2 or 3 or 8) return false;
         return network.Walked(x, z, layout.TileAt(x, z), y - geometry.FloorFor(level)) != null;
+    }
+
+    /// <summary>A window climbed through into another level: Level 188's ground-storey ones, and those into it elsewhere.</summary>
+    private static bool IsWindow(in Tile tile) => tile.Under switch
+    {
+        Unders.L188LinkWindow => tile.Level == WorldLayout.Level188,
+        Unders.HubWindow188 => tile.Level == WorldLayout.Hub,
+        Unders.L188Entrance => tile.Level != WorldLayout.Level188,
+        _ => false,
+    };
+
+    /// <summary>A window tile on the straight way between two spots a tick apart (a few blocks at most: further is being taken), or null.</summary>
+    private (int X, int Z)? WindowBetween(double fromX, double fromZ, double toX, double toZ)
+    {
+        double dx = toX - fromX, dz = toZ - fromZ, length = Math.Sqrt(dx * dx + dz * dz);
+        if (length is < 0.7 or > 4) return null;
+        int steps = (int)Math.Ceiling(length / 0.25);
+        for (int i = 1; i < steps; i++)
+        {
+            int x = (int)Math.Floor(fromX + dx * i / steps), z = (int)Math.Floor(fromZ + dz * i / steps);
+            if (IsWindow(layout.TileAt(x, z))) return (x, z);
+        }
+        return null;
     }
 
     /// <summary>A hole in the floor that a person falls down (a dry one: those into water need no softening).</summary>
@@ -477,7 +520,7 @@ public partial class ThresholdSystem : ModSystem
         // The last spot is kept up to date even while busy (just after an arrival), so a gate walked through in that
         // window is not compared against a stale position later; only the marking waits
         bool known = lastSpot.TryGetValue(player.PlayerUID, out var last);
-        lastSpot[player.PlayerUID] = (level, pos.X, pos.Z);
+        lastSpot[player.PlayerUID] = (level, pos.X, pos.Y, pos.Z);
         if (busy || !known || last.Level == level) return;
         double dx = pos.X - last.X, dz = pos.Z - last.Z;
         if (dx * dx + dz * dz > 6 * 6) return; // taken, not walked
@@ -568,6 +611,8 @@ public partial class ThresholdSystem : ModSystem
         // Put down in front of a door or an elevator built as the way back, they face away from it, as if just come out
         WayBack? wayBack = source is { } from ? network.WayBackOf(from) : null;
         if (!onStairs && away == null && wayBack is { } built) away = WayBackFacing(built);
+        // Climbed through a window: put down with the one they came by behind them, as the message says
+        if (!onStairs && away == null && source is { } climbed && IsWindow(layout.TileAt(climbed.X, climbed.Z))) away = AwayFromWindow(ax, az);
         // The place is loaded (and if need be generated) before the player is moved; a thin spot, the way back
         // from a place with no threshold of its own, is left there once it is
         SendTransition(player, TransitionPhase.Begin, style);
@@ -575,6 +620,7 @@ public partial class ThresholdSystem : ModSystem
         player.Entity.TeleportToDouble(link.X, link.Y + drop, link.Z, () =>
         {
             SendTransition(player, TransitionPhase.End, style);
+            landedMs[player.PlayerUID] = sapi.World.ElapsedMilliseconds;
             // (The game clears Teleporting only after this returns: a throw here would leave them unable to use anything)
             try
             {
@@ -594,6 +640,17 @@ public partial class ThresholdSystem : ModSystem
             }
         });
         return true;
+    }
+
+    /// <summary>The way from the nearest window (within three blocks) to an arrival spot beside it, or null if there is none.</summary>
+    private (int Dx, int Dz)? AwayFromWindow(int x, int z)
+    {
+        (int Dx, int Dz)? best = null;
+        for (int dz = -3; dz <= 3; dz++)
+            for (int dx = -3; dx <= 3; dx++)
+                if ((dx != 0 || dz != 0) && (best is not { } b || dx * dx + dz * dz < b.Dx * b.Dx + b.Dz * b.Dz) && IsWindow(layout.TileAt(x + dx, z + dz)))
+                    best = (-dx, -dz);
+        return best;
     }
 
     /// <summary>

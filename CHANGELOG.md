@@ -1,5 +1,14 @@
 ﻿# Changelog
 
+## 0.800.0-pre.3 — a player's five notes
+All five from RedCougar3758's report on the mod database. Worlds already started keep their layout.
+- A glass shiv, a scraper and a glass spear lie against a tool rack, as the game's own knives and spears do. They used to float in front of it.
+- Climbing out of Level 188 through a window no longer announces "The Hotel" on the way. A place you have already left again is no longer announced at all, and the title of a place fades out as you leave it, where it used to stay up in the next one and hold back that one's own.
+- A window into or out of Level 188 always carries whoever climbs through it. For the first four seconds after arriving it did not, so turning round at once led through the glass into the sealed room behind it; so could sprinting through. You are now put down with the window behind you, as the message says.
+- Level 7: the sun no longer shows itself. It could not be seen, but it laid a golden glint on the water at dawn and dusk, and by day the clouds it lit showed below the ceiling as pale, moving patches. The light is now the same at every hour.
+- A Reality Shift no longer blacks out Level 11's streets, which have a sky of their own, as it already spared the other levels under one. The subway still goes dark.
+- For developers: `src/AtmosphereSystem.L7.cs`; `RealityShift.LightsFailIn(level, subway)`; ShotBot's `turn <degrees>` and `cross <ms> [about] <keys>`; rig scenario `fixes-pre3.yaml`.
+
 ## 0.800.0-pre.2 — a look at every corner
 A review of the whole mod: what was found broken is mended. Worlds already started keep their layout.
 - A world made with a World width or length of its own now works. Its levels were laid out round one middle and its creatures, notes and level names went by another, so you woke in Level 0 with "Level 10" on the screen, no note in your pocket and nothing about. New worlds of any size are right from the start, and one made before is put right when it is loaded, as long as nobody has yet travelled far in it. Worlds of the default size were never affected.

@@ -36,11 +36,13 @@ namespace ShotBot;
 ///   focus                   brings the game window to the front
 ///   slot n                  selects hotbar slot n (0-9), e.g. to hold a lit torch
 ///   daylight [off]          a clear day over the level's own air (Level 9's night, Level 10's overcast), this client only
+///   turn deg [pitch]      turns clockwise from the way you face now (180 = about face)
 ///   hold ms key...          holds hotkeys (e.g. walkforward sprint) down for ms, as if pressed, then lets go (immersive mouse mode on meanwhile, so sprint counts unfocused)
 ///   wait ms
 ///   waitchat [ms]           wait until a chat line has arrived since the last cmd (its reply), at most ms (default 30000), then 0.5 s
 ///   approach text [dist]    teleports to dist blocks (default 3) from the nearest entity whose code contains text, on the near side
 ///   lookat text             turns to the nearest entity (not a player) within 64 blocks whose code contains text
+///   cross <ms> [about] <hotkeys>  holds the keys until a threshold has carried the player off, ms at most (about: turns round first)
 ///   movewait                waits until something (a goto, a threshold) has moved the player more than 50 blocks, at most 60 s
 ///   fps seconds [label] [bg]  samples the frame times for that long and logs and chats one "#fps" line (frames, fps, mean/p50/p95/p99/max ms, entities loaded on this client); used to compare levels
 ///   mark name               append "name x y z heading pitch" (where the player stands now) to marks.txt and chat.txt
@@ -414,6 +416,18 @@ public class ShotBotSystem : ModSystem, IRenderer
                 Wait(150);
                 break;
             }
+            case "turn":
+            {
+                // turn <degrees> [pitch]: turns clockwise from the way you face now (180 = about face), without a trip to the server
+                float yaw = GameMath.Mod((float)(capi.Input.MouseYaw - D(p[1]) * Math.PI / 180), (float)(Math.PI * 2));
+                float pitch = (float)(Math.PI - (p.Length > 2 ? D(p[2]) : 0) * Math.PI / 180);
+                capi.Input.MouseYaw = yaw; capi.Input.MousePitch = pitch;
+                e.Pos.Yaw = yaw; e.Pos.Pitch = pitch;
+                e.BodyYaw = yaw; e.BodyYawServer = yaw;
+                e.Pos.HeadYaw = 0; e.Pos.HeadPitch = 0;
+                Wait(100);
+                break;
+            }
             case "camyaw":
             {
                 // Turns only the camera (heading, pitch as for look), leaving the body as it faces: in the overhead camera
@@ -677,6 +691,32 @@ public class ShotBotSystem : ModSystem, IRenderer
                 holdUntil = DateTime.UtcNow.AddMilliseconds(ms);
                 Log("hold " + string.Join(",", p.Skip(2)) + " = keys " + string.Join(",", holdKeys) + " for " + ms + " ms");
                 Wait(ms + 500);
+                break;
+            }
+            case "cross":
+            {
+                // cross <ms> [about] <hotkey...>: holds the keys until something (a threshold) has moved the player more than 50
+                // blocks, or for ms at most; `about` turns right round first. In one step, so a test can turn back the moment it lands
+                bool about = p.Length > 2 && p[2] == "about";
+                if (about)
+                {
+                    float yaw = GameMath.Mod((float)(capi.Input.MouseYaw + Math.PI), (float)(Math.PI * 2));
+                    capi.Input.MouseYaw = yaw; capi.Input.MousePitch = (float)Math.PI;
+                    e.Pos.Yaw = yaw; e.Pos.Pitch = (float)Math.PI;
+                    e.BodyYaw = yaw; e.BodyYawServer = yaw;
+                    e.Pos.HeadYaw = 0; e.Pos.HeadPitch = 0;
+                }
+                holdKeys = p.Skip(about ? 3 : 2).Select(code => capi.Input.GetHotKeyByCode(code)?.CurrentMapping?.KeyCode ?? -1).ToArray();
+                holdImmersive ??= capi.Settings.Bool["immersiveMouseMode"];
+                capi.Settings.Bool["immersiveMouseMode"] = true;
+                int ms = (int)D(p[1]);
+                holdUntil = DateTime.UtcNow.AddMilliseconds(ms);
+                double sx = e.Pos.X, sz = e.Pos.Z;
+                WaitFor("crossed", () => Math.Abs(e.Pos.X - sx) + Math.Abs(e.Pos.Z - sz) > 50, ms, () =>
+                {
+                    holdUntil = DateTime.UtcNow;
+                    Log($"crossed to {e.Pos.X:0.0} {e.Pos.Y:0.0} {e.Pos.Z:0.0}");
+                });
                 break;
             }
             case "use":

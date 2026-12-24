@@ -1,6 +1,6 @@
 # Backrooms: Survival Story
 
-<!-- The text of the mod database page (https://mods.vintagestory.at/backrooms), version 0.800.0-pre.2. moddb-description.html is the same text with the page's styling and images; keep both in sync. To publish, open the page editor's source view (the <> button) and replace everything with moddb-description.html; every style there is inline, and it has no HTML comments because the editor shows them as text.
+<!-- The text of the mod database page (https://mods.vintagestory.at/backrooms), version 0.800.0-pre.3. moddb-description.html is the same text with the page's styling and images; keep both in sync. To publish, open the page editor's source view (the <> button) and replace everything with moddb-description.html; every style there is inline, and it has no HTML comments because the editor shows them as text.
 
 Spoiler policy (2026-11-01): the page stays around 2,500 words. Full cards, and named places, only for the rings (Levels 0 to 11 and the Snackrooms), with no creature named in a card; every level beyond the rings is a number, its name and a few words, so a reader knows which lore was built; the roster lists only what lives in the rings, what each does and no counters; no creature drops, no one-way door list, no level-by-level materials list. The player guide has the rest. -->
 
@@ -18,7 +18,7 @@ At a glance: 31 levels, 100+ ways between levels, 35+ things that live here, 1 p
 
 ---
 
-## Recent updates: 0.800.0-pre.2
+## Recent updates: 0.800.0-pre.3
 
 - **Search instead of smash.** Hold right-click on a cupboard, fridge, box or desk to take what is in it and leave it standing, drawn emptied; it then breaks for materials only.
 - **Captions.** With the Closed Captions mod, every sound has a caption that never names what made it.
@@ -187,7 +187,7 @@ World settings, under *Survival challenges* (level size under *World generation*
 ## Notes and credits
 
 - Built for Vintage Story 1.22.
-- Version 0.800.0-pre.2 is a full, playable survival game, and still in active development: expect balance changes and refinements between versions.
+- Version 0.800.0-pre.3 is a full, playable survival game, and still in active development: expect balance changes and refinements between versions.
 - In English and Spanish; the Spanish translation is by NeoB (the newest levels' Spanish is machine-made for now, awaiting a native reader).
 - The levels are generated as you walk; the first chunks of a new region take a moment.
 - Lore follows the Backrooms Wikidot wiki first, the Fandom and Miraheze wikis second, with the original photo posted in 2019 and Kane Pixels' films for Level 0's look and feel.

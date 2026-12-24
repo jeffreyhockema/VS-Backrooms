@@ -1,0 +1,136 @@
+description: "0.800.0-pre.3, a player's five reports. Level 7 through a day: no glint on the sea, no moving patches of light on the ceiling. The glass shiv, scraper and glass spear lie against a tool rack as a flint knife does. In and out of a Level 188 window at once, six times: it always carries (never into the sealed room), and no Hotel title on the way out. A Reality Shift leaves Level 11's streets lit."
+steps:
+  - expect_no_startup_issues: ""
+  - bot: closeguis
+  - bot: hud on
+  - cmd: /time set lunch
+  - cmd: /backrooms director off
+  - cmd: /backrooms goto 0 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - cmd: /backrooms feature l0window timeout=90
+  - bot: wait 4000
+  - bot: ready 48
+  - face: l188-entrywindow
+  - bot: wait 1500
+  - shot: win-0-before
+  - bot: cross 20000 walkforward jump
+  - bot: cross 20000 about walkforward jump
+  - bot: cross 20000 about walkforward jump
+  - bot: cross 20000 about walkforward jump
+  - bot: wait 600
+  - shot: win-title-out1
+  - bot: wait 1200
+  - shot: win-title-out2
+  - cmd: /backrooms where
+  - expect_chat: "Level 0"
+  - face: l188-entrywindow
+  - bot: wait 800
+  - bot: cross 20000 walkforward jump
+  - bot: wait 3000
+  - cmd: /backrooms where
+  - expect_chat: "Level 188"
+  - bot: ready 48
+  - shot: win-in-188
+  - face: l188-window-scene-l0
+  - bot: wait 800
+  - shot: win-188-back
+  - bot: cross 20000 walkforward sprint jump
+  - bot: wait 600
+  - shot: win-title-out3
+  - bot: wait 4000
+  - cmd: /backrooms where
+  - expect_chat: "Level 0"
+  - cmd: /backrooms goto 10 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - bot: daylight
+  - bot: cmd /giveitem backrooms:glassshiv 1 eXception386
+  - bot: cmd /giveitem backrooms:scraper 1 eXception386
+  - bot: cmd /giveitem game:knife-generic-flint 1 eXception386
+  - bot: cmd /giveitem backrooms:glassspear 1 eXception386
+  - bot: look 0 0
+  - bot: wait 600
+  - cmd: /backrooms searchgallery 0
+  - cmd: /backrooms rig place game:rock-granite@0,-3
+  - cmd: /backrooms rig place game:toolrack-north@0,-2
+  - bot: slot 1
+  - bot: look -6 -22
+  - bot: wait 400
+  - bot: use 150
+  - bot: slot 2
+  - bot: look 6 -22
+  - bot: wait 400
+  - bot: use 150
+  - bot: slot 3
+  - bot: look -6 -32
+  - bot: wait 400
+  - bot: use 150
+  - bot: slot 4
+  - bot: look 6 -32
+  - bot: wait 400
+  - bot: use 150
+  - bot: slot 8
+  - bot: look 0 -26
+  - bot: wait 800
+  - bot: hud off
+  - bot: fov 40
+  - shot: rack-front
+  - cmd: /tp ~-1.5 ~ ~-1
+  - bot: look 47 -30
+  - bot: wait 1200
+  - shot: rack-side
+  - bot: fov 70
+  - bot: daylight off
+  - cmd: /backrooms goto 11 timeout=60
+  - bot: movewait
+  - bot: ready 100
+  - shot: l11-before
+  - cmd: /backrooms shift 3
+  - bot: wait 5000
+  - shot: l11-shift
+  - cmd: /backrooms shift 0
+  - cmd: /backrooms goto 7 timeout=60
+  - bot: movewait
+  - bot: ready 48
+  - cmd: /backrooms feature l7island timeout=60
+  - bot: wait 6000
+  - bot: ready 100
+  - server: /time set 5:30
+  - bot: look 90 4
+  - bot: wait 2000
+  - shot: sea-0530
+  - server: /time set 6:30
+  - bot: look 90 4
+  - bot: wait 2000
+  - shot: sea-0630
+  - server: /time set 7:30
+  - bot: look 90 4
+  - bot: wait 2000
+  - shot: sea-0730
+  - server: /time set 9:00
+  - bot: look 120 4
+  - bot: wait 2000
+  - shot: sea-0900
+  - server: /time set 12:00
+  - bot: look 180 4
+  - bot: wait 2000
+  - shot: sea-1200
+  - server: /time set 15:00
+  - bot: look 240 4
+  - bot: wait 2000
+  - shot: sea-1500
+  - server: /time set 17:30
+  - bot: look 270 4
+  - bot: wait 2000
+  - shot: sea-1730
+  - server: /time set 19:00
+  - bot: look 270 4
+  - bot: wait 2000
+  - shot: sea-1900
+  - server: /time set 23:00
+  - bot: look 90 4
+  - bot: wait 2000
+  - shot: sea-2300
+  - expect_no_log: "Exception while"
+  - expect_no_log: Unhandled exception

@@ -463,7 +463,7 @@ public partial class MenaceSystem : ModSystem
             a.NearWanderer = false;
         }
         a.Flickering = watch.FlickerUntilHours > sapi.World.Calendar.TotalHours;
-        a.Shift = (reality?.ShiftStrength ?? 0) > 0 && Reality.RealityShift.LightsFailIn(a.Level);
+        a.Shift = (reality?.ShiftStrength ?? 0) > 0 && Reality.RealityShift.LightsFailIn(a.Level, a.Subway);
         a.Dark = a.Flickering || Senses.InDark(target);
         a.OutHours = TimeOut(target, watch, a);
         a.Noise = watch.Noise;

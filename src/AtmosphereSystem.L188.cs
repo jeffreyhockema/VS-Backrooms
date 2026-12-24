@@ -26,15 +26,22 @@ public partial class AtmosphereSystem
     private const int NotLooked = -2;
     private int l188FunWindow = NotLooked;
 
-    /// <summary>Where the player is in the building: the courtyard (or out over it), the roof, or inside.</summary>
+    /// <summary>
+    /// Where the player is in the building: the courtyard (or out over it), the roof, or inside. The sill of a window that
+    /// leads elsewhere counts as the courtyard it is climbed from: counted as inside, it announced the hotel to someone
+    /// who was on their way out of the level.
+    /// </summary>
     private (bool Court, bool Roof) L188Where(EntityPos pos)
     {
         var c = layout.L188CellAtWorld((int)Math.Floor(pos.X), (int)Math.Floor(pos.Z));
         double rel = pos.Y - geometry.FloorFor(WorldLayout.Level188);
-        bool court = c.Part is Part.Court or Part.Void;
+        bool court = c.Part is Part.Court or Part.Void || c.Part == Part.Facade && L188OnLinkSill(pos, rel);
         bool roof = !court && rel >= WorldLayout.L188RoofRel + 0.5;
         return (court, roof);
     }
+
+    private bool L188OnLinkSill(EntityPos pos, double rel) =>
+        rel < 4 && layout.TileAt((int)Math.Floor(pos.X), (int)Math.Floor(pos.Z)).Under == Unders.L188LinkWindow;
 
     private void L188Air(float dt, EntityPos pos, ref Atmosphere target, ref int titleKey)
     {

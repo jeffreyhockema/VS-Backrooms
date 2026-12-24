@@ -16,6 +16,7 @@
 	],
 	attributes: {
 		knifeHitBlockAnimation: "knifecut", knifeHitEntityAnimation: "knifestab",
+		toolrackTransform: { translation: { x: -0.38, y: 0.56, z: -0.03 }, rotation: { x: 90, y: 0, z: 0 }, origin: { x: 0.5, y: 0, z: 0.5 }, scale: 1.5 },
 		groundStorageTransform: { translation: { x: -0.056, y: 0.042, z: 0 }, rotation: { x: -90, y: 0, z: 90 }, origin: { x: 0.556, y: 0.023, z: 0.5 }, scale: 1 }
 	},
 	heldTpHitAnimation: "knifestab",
