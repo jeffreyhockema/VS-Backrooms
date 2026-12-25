@@ -16,6 +16,8 @@ At a glance: 31 levels, 100+ ways between levels, 35+ things that live here, 1 p
 
 **Requires Vintage Story 1.22 or later.** Backrooms worlds are created with the **Backrooms: Survival Story** playstyle; your normal worlds are untouched, and updating the mod never rearranges a world you have already started.
 
+**AI Disclosure:** I make my mods with AI. Claude wrote the code and most of the models, textures and text under my direction. The source is open. Details are at the bottom of the page.
+
 ---
 
 ## Recent updates: 0.800.0-pre.3
@@ -184,6 +186,16 @@ World settings, under *Survival challenges* (level size under *World generation*
 
 ---
 
+## More mods by eXception386
+
+- [Modern Power Tools](https://mods.vintagestory.at/modernpowertools): Ten petrol and cordless tools, from chainsaw to jackhammer.
+- [Modern Arsenal](https://mods.vintagestory.at/modernarsenal): Thirty real firearms. You cast, prime and load every round.
+- [Modern Vehicles](https://mods.vintagestory.at/modernvehicles): Dirt bikes, buggies, a pickup and trailers on real suspension.
+- [Real World](https://mods.vintagestory.at/realworld): The real West Coast at full size, a hundred years after people.
+- [Real World: Flora & Fauna](https://mods.vintagestory.at/realworldassets): The West Coast's trees, plants, birds and animals, in any world.
+
+---
+
 ## Notes and credits
 
 - Built for Vintage Story 1.22.
@@ -192,6 +204,26 @@ World settings, under *Survival challenges* (level size under *World generation*
 - The levels are generated as you walk; the first chunks of a new region take a moment.
 - Lore follows the Backrooms Wikidot wiki first, the Fandom and Miraheze wikis second, with the original photo posted in 2019 and Kane Pixels' films for Level 0's look and feel.
 - Open source: the code is GPL-3.0, and the textures, models, sounds and text are CC BY-SA 4.0. Level and creature lore is adapted from the Backrooms wikis under CC BY-SA; credits are in the README.
-- Yes, this was "Built by AI", but it didn't do it alone.
 
 Bug reports, screenshots of what you found, and notes from your own expeditions are very welcome.
+
+---
+
+## Development & AI Transparency
+
+I use AI extensively to develop my mods. Claude, by Anthropic, writes the code and creates most of the models, textures and written content.
+
+I come up with the ideas, decide how things should work, and spend a lot of time in-game testing and refining them. Features often go through several rounds of changes before they feel right.
+
+For anyone curious about what developing a mod this way involves, here are the numbers for this one.
+
+- **189+** Prompts: ideas, feedback and fixes
+- **34+** Days of development: days I worked on it with Claude
+- **48** Versions: including development builds
+- **68+** Hours of Claude working: writing, building and testing
+
+Counted from the project's history on 24 December 2026, at version 0.800.0-pre.3. The earliest history is no longer available, so a + marks a minimum.
+
+Feedback, bug reports and suggestions are always welcome, and the complete source code is available for anyone who wants to look under the hood or develop their own fork.
+
+[Source code](https://github.com/jeffreyhockema/VS-Backrooms) · [Report a bug](https://github.com/jeffreyhockema/VS-Backrooms/issues) · [Changelog](https://github.com/jeffreyhockema/VS-Backrooms/blob/HEAD/CHANGELOG.md)
