@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+## 1.0.0
+The same mod as 0.800.0-pre.3, under its release number. Worlds already started keep their layout.
+
 ## 0.800.0-pre.3 — a player's five notes
 All five from RedCougar3758's report on the mod database. Worlds already started keep their layout.
 - A glass shiv, a scraper and a glass spear lie against a tool rack, as the game's own knives and spears do. They used to float in front of it.
