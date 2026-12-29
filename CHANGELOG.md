@@ -1,7 +1,8 @@
 ﻿# Changelog
 
 ## 1.0.0
-The same mod as 0.800.0-pre.3, under its release number. Worlds already started keep their layout.
+All of 0.800.0-pre.3, and one thing more. Worlds already started keep their layout.
+- With Modern Arsenal, a Simple Ammo world (the default for new worlds from its 0.700.0) finds corroded rounds and spent brass its guns can use: pistol and rifle ones, in the caches from Level 4 down and with the wanderers. Such worlds got no corroded rounds before, and brass that fitted nothing. Where Modern Arsenal's special loads are turned off, no corroded rounds are given, since no gun would take them.
 
 ## 0.800.0-pre.3 — a player's five notes
 All five from RedCougar3758's report on the mod database. Worlds already started keep their layout.

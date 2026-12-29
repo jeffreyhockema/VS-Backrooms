@@ -46,7 +46,8 @@ public class ArsenalBridge : ModSystem
     public const string NoteTrack = "arsenal-shot", NoteKey = "arsenal-1";
 
     /// <summary>What Modern Arsenal said over the bridge, or null if it did not answer (not installed, or too old).</summary>
-    public sealed record Info(int Bridge, string Version, bool RustedLoot, double LootMult, HashSet<string> DisabledGuns, bool Corroded, string[] Calibers);
+    public sealed record Info(int Bridge, string Version, bool RustedLoot, double LootMult, HashSet<string> DisabledGuns, bool Corroded, string[] Calibers,
+        bool SimpleAmmo = false, string[] AmmoKeys = null);
 
     /// <summary>The danger the arsenal loot starts at (Level 4), the steel guns (Level 8) and the heavies and grenades (Level 9 and the like).</summary>
     public const double LootDanger = 0.4, SteelDanger = 0.74, HeavyDanger = 0.82;
@@ -80,6 +81,20 @@ public class ArsenalBridge : ModSystem
         ("762x39", 12, SteelDanger, 3, 8), ("556", 10, SteelDanger, 3, 8), ("3030", 6, SteelDanger, 2, 5), ("3006", 6, SteelDanger, 2, 5), ("762x51", 6, SteelDanger, 2, 5),
         ("50ae", 4, SteelDanger, 2, 4), ("50bmg", 1, HeavyDanger, 1, 2),
     };
+
+    /// <summary>The calibers that share "pistol" rounds in a Simple Ammo world; the .22, 12 gauge and .50 BMG keep their own, the rest are "rifle".</summary>
+    private static readonly HashSet<string> PistolClass = new(StringComparer.Ordinal) { "9mm", "45acp", "357", "50ae", "762x25" };
+
+    /// <summary>
+    /// The key a caliber's rounds and casings have in this world, or null if it has none. In a Simple Ammo world (Modern Arsenal 0.600.0-pre.1
+    /// on, the default of new worlds from 0.700.0-pre.1) the guns take class rounds only, so a 9 mm find is a pistol round.
+    /// </summary>
+    internal static string KeyOf(Info info, string cal)
+    {
+        if (!info.SimpleAmmo) return cal;
+        string key = info.AmmoKeys.Contains(cal) ? cal : PistolClass.Contains(cal) ? "pistol" : "rifle";
+        return info.AmmoKeys.Contains(key) ? key : null;
+    }
 
     private static ArsenalBridge instance;
     private ICoreServerAPI sapi;
@@ -135,8 +150,12 @@ public class ArsenalBridge : ModSystem
         if (bridge < 1) return null;
         string[] disabled = (tree["disabledGuns"] as StringArrayAttribute)?.value ?? Array.Empty<string>();
         string[] calibers = (tree["calibers"] as StringArrayAttribute)?.value ?? Array.Empty<string>();
+        string[] keys = (tree["ammoCalibers"] as StringArrayAttribute)?.value ?? Array.Empty<string>();
+        bool simple = tree.GetBool("simpleAmmo") && keys.Length > 0;
+        // (Corroded rounds are a special load: where Modern Arsenal has those turned off, no gun takes them)
+        bool corroded = (simple || tree.GetBool("corrodedAmmo", tree.GetBool("corroded"))) && tree.GetBool("ammoTypes", true);
         return new Info(bridge, tree.GetString("version", "?"), tree.GetBool("rustedLoot", true), tree.TryGetFloat("lootMult") ?? 1f,
-            new HashSet<string>(disabled.Select(s => s?.Trim().ToLowerInvariant()), StringComparer.Ordinal), tree.GetBool("corrodedAmmo", tree.GetBool("corroded")), calibers);
+            new HashSet<string>(disabled.Select(s => s?.Trim().ToLowerInvariant()), StringComparer.Ordinal), corroded, calibers, simple, keys);
     }
 
     // ================= Noise =================
@@ -178,8 +197,8 @@ public class ArsenalBridge : ModSystem
             if (Roll(d >= SteelDanger ? DeepGunChance : GunChance) && PickGun(info, d, rand) is { } gun && Make("rustedgun-" + gun, 1) is { } g) give(g, true);
             if (d >= HeavyDanger && Roll(HeavyChance) && PickHeavy(info, rand) is { } heavy && Make("rustedgun-" + heavy, 1) is { } h) give(h, true);
             if (Roll(PartChance) && Make(rand.Next(2) == 0 ? "rustedpart-mechanism" : "rustedpart-barrel", 1) is { } part) give(part, true);
-            if (Roll(BrassChance) && PickCaliber(info, d, rand, brass: true) is { } bc && Make(bc.Cal == "12ga" ? "hull-12ga" : "casing-" + bc.Cal, 4 + rand.Next(9)) is { } casings) give(casings, true);
-            if (info.Corroded && Roll(RoundsChance) && PickCaliber(info, d, rand, brass: false) is { } rc && Make("ammocorroded-" + rc.Cal, rc.Min + rand.Next(rc.Max - rc.Min + 1)) is { } rounds) give(rounds, true);
+            if (Roll(BrassChance) && PickCaliber(info, d, rand, brass: true) is { } bc && Make(bc.Cal == "12ga" ? "hull-12ga" : "casing-" + KeyOf(info, bc.Cal), 4 + rand.Next(9)) is { } casings) give(casings, true);
+            if (info.Corroded && Roll(RoundsChance) && PickCaliber(info, d, rand, brass: false) is { } rc && Make("ammocorroded-" + KeyOf(info, rc.Cal), rc.Min + rand.Next(rc.Max - rc.Min + 1)) is { } rounds) give(rounds, true);
             if (d >= HeavyDanger && Roll(GrenadeChance) && Make(rand.Next(3) == 0 ? "grenade-flash" : "grenade-frag", 1) is { } grenade) give(grenade, true);
         }
         // The note is Backrooms' own: dropped until its finder has read it (the rig, with no player, counts it every time)
@@ -214,6 +233,7 @@ public class ArsenalBridge : ModSystem
             if (d < c.Danger) continue;
             // (.22 is rimfire: no casing to find. Corroded rounds only of the calibers Modern Arsenal says it has)
             if (brass ? c.Cal == "22lr" : info.Calibers.Length > 0 && !info.Calibers.Contains(c.Cal)) continue;
+            if (KeyOf(info, c.Cal) == null) continue;
             pool.Add((c.Cal, c.Weight));
         }
         string cal = Pick(pool, rand);
@@ -271,14 +291,14 @@ public class ArsenalBridge : ModSystem
             selling.Add(Ware("gunpart-lens", 1, 0.5f, 4, 1));
             if (info.Corroded)
             {
-                selling.Add(Ware("ammocorroded-9mm", 5, 1, 3, 0.75f));
+                selling.Add(Ware("ammocorroded-" + KeyOf(info, "9mm"), 5, 1, 3, 0.75f));
                 selling.Add(Ware("ammocorroded-22lr", 10, 1, 2, 0.5f));
                 selling.Add(Ware("ammocorroded-12ga", 3, 1, 3, 0.75f));
             }
         }
-        foreach (string cal in new[] { "9mm", "45acp", "357", "556", "762x51", "3006" }) buying.Add(Ware("casing-" + cal, 10, 2, 1, 0.25f));
+        foreach (string cal in new[] { "9mm", "45acp", "357", "556", "762x51", "3006" }.Select(c => KeyOf(info, c)).Distinct()) buying.Add(Ware("casing-" + cal, 10, 2, 1, 0.25f));
         buying.Add(Ware("hull-12ga", 6, 2, 1, 0.25f));
-        if (info.Corroded) foreach (string cal in new[] { "9mm", "45acp", "12ga" }) buying.Add(Ware("ammocorroded-" + cal, 6, 1, 1, 0.25f));
+        if (info.Corroded) foreach (string cal in new[] { "9mm", "45acp", "12ga" }.Select(c => KeyOf(info, c)).Distinct()) buying.Add(Ware("ammocorroded-" + cal, 6, 1, 1, 0.25f));
         props.Selling.List = Append(props.Selling.List, selling);
         props.Buying.List = Append(props.Buying.List, buying);
         return props;
@@ -319,7 +339,7 @@ public class ArsenalBridge : ModSystem
             Info info = Query();
             if (info == null) return TextCommandResult.Success(sapi.ModLoader.IsModEnabled(ModId) ? "Modern Arsenal is installed but did not answer the bridge (too old?)." : "Modern Arsenal is not installed.");
             return TextCommandResult.Success($"Modern Arsenal {info.Version}, bridge {info.Bridge} (this side speaks {Contract}); rusted loot {(info.RustedLoot ? "on" : "off")} x{info.LootMult.ToString("0.##", CultureInfo.InvariantCulture)}; "
-                + $"disabled guns: {(info.DisabledGuns.Count == 0 ? "none" : string.Join(", ", info.DisabledGuns))}; corroded rounds: {(info.Corroded ? string.Join(", ", info.Calibers) : "no")}");
+                + $"disabled guns: {(info.DisabledGuns.Count == 0 ? "none" : string.Join(", ", info.DisabledGuns))}; corroded rounds: {(info.Corroded ? string.Join(", ", info.SimpleAmmo ? info.AmmoKeys : info.Calibers) : "no")}{(info.SimpleAmmo ? " (Simple Ammo)" : "")}");
         }
         if (last == null) return TextCommandResult.Error("Modern Arsenal did not answer the bridge: nothing to roll.");
         string levelArg = args[1] as string;

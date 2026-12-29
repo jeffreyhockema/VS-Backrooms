@@ -2205,6 +2205,12 @@ def t_arsenal_sim(c):
     ok = ok and " 0 gave something" in sims["3"] and " 0 gave something" in sims["15"]
     ok = ok and not shallow and 40000 / 140 < g4 < 40000 / 45
     ok = ok and any(g in deep for g in ("m9", "mp5", "sw27", "marlin336", "model70", "spas12", "deagle", "ump45"))
+    # A Simple Ammo world's rounds and casings are per class; any other world's per caliber
+    simple = "(Simple Ammo)" in text
+    keys = set(re.findall(r"(?:ammocorroded|casing)-(\w+):", sims["9"]))
+    classes = {"pistol", "rifle"}
+    ok = ok and (classes <= keys <= classes | {"22lr", "12ga", "50bmg"} if simple else bool(keys) and not keys & classes)
+    out.append("%s, L9 rounds and brass: %s" % ("Simple Ammo" if simple else "per caliber", ", ".join(sorted(keys)) or "none"))
     out.append("L4 non-iron guns: %s; L4 one gun per %s caches; L9 guns: %s" % (shallow or "none", 40000 // g4 if g4 else "-", ", ".join(sorted(set(deep)))))
     return ok, "; ".join(out)
 
